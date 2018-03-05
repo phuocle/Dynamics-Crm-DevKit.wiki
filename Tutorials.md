@@ -1,1 +1,1 @@
-* [[Project Plugin|Tutorial-1]]
+* [[Tutorial 1: Project Plugin|Tutorial-1]]
