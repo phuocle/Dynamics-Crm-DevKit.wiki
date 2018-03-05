@@ -1,4 +1,4 @@
-# Welcome to Dynamics Crm DevKit Wiki
+**Dynamics Crm DevKit** contains:
 
 * [[26 projects/items template.|Projects and Items Template]]
 * [[Integrated with Visual Studio|Integrated with Visual Studio]] that easy deploy WebResource.
