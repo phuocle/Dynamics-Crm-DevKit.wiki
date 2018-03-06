@@ -12,9 +12,14 @@ A service provider **Wooow** implement a project **Kool** with these requirement
 7. All unit tests should passed and code coverage above 80%
 8. DevOps
 
-# Dynamics 365 Crm
+# Setup Dynamics 365 Crm
 * Publisher: **Wooow** - prefix: **wo** - Option Value Prefix: **50,000**
-* Solution reference to **Wooow** publisher with Name: **Kool**  
+* Solution Name: **Kool** (reference to **Wooow** publisher)
+
+# Setup Visual Studio 2015 or 2017
+* Create a blank solution **Wooow.Kool.sln**
 
 # Tutorials
+All projects of tutorials should be add to solution **Wooow.Kool.sln**
+
 * [[Tutorial 1: Project Plugin|Tutorial-1]]
