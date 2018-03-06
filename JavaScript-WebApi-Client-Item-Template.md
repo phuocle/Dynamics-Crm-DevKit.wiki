@@ -1,0 +1,1 @@
+JavaScript WebApi Client Item Template
