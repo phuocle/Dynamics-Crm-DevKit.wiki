@@ -4,9 +4,9 @@
     * A popup form opened. 
     * Click button ```><``` (right of Project Name) to create a Dynamics 365 connection. After connected. Click OK to confirm used this connection.
       * PL.DynamicsCrm.DevKit loaded all entities and bind to dropdown project name.
-    * Select entity ```Account``` in the project name dropdown.
+    * Select **```Account```** in the project name dropdown.
     * Select Crm Sdk Version
-      * PL.DynamicsCrm.DevKit get all ```Microsoft.CrmSdk.CoreAssemblies``` version from NuGet
+      * PL.DynamicsCrm.DevKit get all **```Microsoft.CrmSdk.CoreAssemblies```** version from NuGet
       * Click right button ```><``` to make default select.
     * Select .Net version
       * 4.5.2 or 4.6.2
@@ -34,3 +34,19 @@
 13. Open **```Plugin Registration Tool```** and verify plugin deployed or not !
 14. Open Crm solution **```Kool```** and verify plugin **```Wooow.Kool.Plugin.Account```** added to **``` Plug-in Assemblies```** node and step **```Wooow.Kool.Plugin.Account.PreAccountCreateSynchronous```** added to **``` Sdk Message Processing Steps```** node.
 15. Add PL.DynamicsCrm.DevKit > [21. C# Late Bound Class](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) to **```Entities```** folder of **```Wooow.Kool.Shared```** project.
+    * A popup form opened. 
+    * Select saved connection or create new connection.
+      * PL.DynamicsCrm.DevKit load all entities and bind to dropdown Class.
+    * Select **```Account```** in the class dropdown.
+    * Click OK and waiting. 2 files generated.
+      * **```Account.cs```** you can edit/update your code here because it is a partial class.
+      * **```Account.generated.cs```** _**DON'T**_ changes this file, it lost when you re-generated **```Account```** entity.
+16. Rebuild solution and get an error missing **```EntityBase```* class
+17. Add PL.DynamicsCrm.DevKit > [22. C# EntityBase.cs](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-EntityBase-Item-Template) to **```Lib```** folder of **```Wooow.Kool.Shared```** project.
+18. Rebuild solution without errors.
+19. Back to class: **```PreAccountCreateSynchronous```*** and beginning code here
+    * Go to line 30, remove comment code, edit fixed it like below
+```C#
+var target = (Entity)Plugin.Context.InputParameters["Target"];
+```
+       
