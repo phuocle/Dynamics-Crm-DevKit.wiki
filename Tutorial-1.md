@@ -1,1 +1,32 @@
-aa
+1. Add PL.DynamicsCrm.DevKit > [15. C# Shared Project](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Shared-Project-Template) to solution.
+    * PL.DynamicsCrm.DevKit created [shared project](https://www.crmanswers.net/2015/07/visual-studio-2015-crm-plugins.html) name: **```Wooow.Kool.Shared```**
+2. Add PL.DynamicsCrm.DevKit > [14. C# Plugin Project](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Plugin-Project-Template) to solution.
+    * A popup form opened. 
+    * Click button ```><``` (right of Project Name) to create a Dynamics 365 connection. After connected. Click OK to confirm used this connection.
+      * PL.DynamicsCrm.DevKit loaded all entities and bind to dropdown project name.
+    * Select entity ```Account``` in the project name dropdown.
+    * Select Crm Sdk Version
+      * PL.DynamicsCrm.DevKit get all ```Microsoft.CrmSdk.CoreAssemblies``` version from NuGet
+      * Click right button ```><``` to make default select.
+    * Select .Net version
+      * 4.5.2 or 4.6.2
+      * Click right button ```><``` to make default select.
+    * Click OK
+    * PL.DynamicsCrm.DevKit created plugin project name: **```Wooow.Kool.Plugin.Account```**
+3. Rebuild solution to restore NugGet packages and check solution rebuild all succeeded.
+4. Add PL.DynamicsCrm.DevKit > [08. C# Plugin Class](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template) to project **```Wooow.Kool.Plugin.Account```**
+    * A popup form opened. 
+    * Select saved connection or create new connection.
+      * PL.DynamicsCrm.DevKit load all messages plugin for entity ```Account``` and bind to dropdown Message.
+    *  Select Message: **```Create```** - Stage: **```PreOperation```**. (It automatic selected **```Synchronous```** execution and not allow you change)
+    * Click OK
+    * PL.DynamicsCrm.DevKit created plugin class: **```PreAccountCreateSynchronous```**
+5. Rebuild solution and received errors.
+6. Add PL.DynamicsCrm.DevKit > [20. C# PluginCore.cs](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-PluginCore-Item-Template) to **```Lib```** of **```Wooow.Kool.Shared```** project.
+7. Back to **```PreAccountCreateSynchronous```** class and add missing using.
+8. Rebuild solution without errors.
+9. Open Windows Explorer, go to current solution folder, then goto **```packages\tools\PL.DynamicsCrm.DevKit.Cli.[version]```** folder. Copy file: **```PL.DynamicsCrm.DevKit.Cli.json```** to solution root folder.
+10. Check solution root folder and you see 2 files: **```PL.DynamicsCrm.DevKit.json```** and **```PL.DynamicsCrm.DevKit.Cli.json```**
+11. Open file **```PL.DynamicsCrm.DevKit.Cli.json```** by Notepad and edit these information in section: ```plugins.profile = "DEBUG"```
+    * ```plugins.solution = "Kool"```
+    * ```plugins.includefiles = "Wooow.*.dll"```
