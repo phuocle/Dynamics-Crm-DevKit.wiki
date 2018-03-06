@@ -1,6 +1,6 @@
-# abc
-
-# Implement
+# Task
+* Account Name always uppercase ~~and don't allow user edit it.~~
+# Coding
 1. Add PL.DynamicsCrm.DevKit > [15. C# Shared Project](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Shared-Project-Template) to solution.
     * PL.DynamicsCrm.DevKit created [shared project](https://www.crmanswers.net/2015/07/visual-studio-2015-crm-plugins.html) name: **```Wooow.Kool.Shared```**
 2. Add PL.DynamicsCrm.DevKit > [14. C# Plugin Project](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Plugin-Project-Template) to solution.
@@ -64,4 +64,8 @@ if (account.Name != null)
 22. Go to Dynamics Crm test by create Account.
 23. Check-in all files to your source control.
 24. You finished this tutorial.
+
+Your **Solution Explorer** after you finished this tutorial
+
+![Finished Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/1/finished.png)
       
