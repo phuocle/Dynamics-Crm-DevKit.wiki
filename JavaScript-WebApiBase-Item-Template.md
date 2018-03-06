@@ -1,0 +1,1 @@
+JavaScript WebApiBase Item Template
