@@ -1,3 +1,6 @@
+# abc
+
+# Implement
 1. Add PL.DynamicsCrm.DevKit > [15. C# Shared Project](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Shared-Project-Template) to solution.
     * PL.DynamicsCrm.DevKit created [shared project](https://www.crmanswers.net/2015/07/visual-studio-2015-crm-plugins.html) name: **```Wooow.Kool.Shared```**
 2. Add PL.DynamicsCrm.DevKit > [14. C# Plugin Project](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Plugin-Project-Template) to solution.
@@ -45,7 +48,7 @@
 17. Add PL.DynamicsCrm.DevKit > [22. C# EntityBase.cs](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-EntityBase-Item-Template) to **```Lib```** folder of **```Wooow.Kool.Shared```** project.
 18. Rebuild solution without errors.
 19. Back to class: **```PreAccountCreateSynchronous```** and beginning code here
-    * Always remember check the comment section in the plugin class that PL.DynamicsCrm.DevKit help you for **```InputParameters```** and **```OutputParameters```** It help you known the **```Key```** and **```Data Type```**. 
+    * Always remember check the comment section in the plugin class that PL.DynamicsCrm.DevKit help you for **```InputParameters```** and **```OutputParameters```**. It help you known the **```Key```** and **```Data Type```**. 
     * Go to line 30, remove comment code, edit fixed it like below
 ```csharp
 var target = (Entity)Plugin.Context.InputParameters["Target"];
@@ -57,8 +60,8 @@ var account = new Account(target);
 if (account.Name != null)
     account.Name = account.Name.ToUpper();
 ```
-21. run **```deploy.bat```** again to deploy new code to your Dynamics Crm. (No need build project)
+21. run **```deploy.bat```** again to deploy new code to your Dynamics Crm.
 22. Go to Dynamics Crm test by create Account.
-23. Check-in everything to your source control.
+23. Check-in all files to your source control.
 24. You finished this tutorial.
       
