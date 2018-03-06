@@ -49,4 +49,4 @@
 ```C#
 var target = (Entity)Plugin.Context.InputParameters["Target"];
 ```
-       
+    * Always remember check the comment section in the plugin class that PL.DynamicsCrm.DevKit help you for **```InputParameters```** and **```OutputParameters```** It help you known the **```Key```** and **```Data Type```**.       
