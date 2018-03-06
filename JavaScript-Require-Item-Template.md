@@ -1,0 +1,1 @@
+JavaScript Require Item Template
