@@ -22,7 +22,7 @@
     * Click OK
     * PL.DynamicsCrm.DevKit created plugin class: **```PreAccountCreateSynchronous```**
 5. Rebuild solution and received errors.
-6. Add PL.DynamicsCrm.DevKit > [20. C# PluginCore.cs](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-PluginCore-Item-Template) to **```Lib```** of **```Wooow.Kool.Shared```** project.
+6. Add PL.DynamicsCrm.DevKit > [20. C# PluginCore.cs](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-PluginCore-Item-Template) to **```Lib```** folder of **```Wooow.Kool.Shared```** project.
 7. Back to **```PreAccountCreateSynchronous```** class and add missing using.
 8. Rebuild solution without errors.
 9. Open Windows Explorer, go to current solution folder, then goto **```packages\tools\PL.DynamicsCrm.DevKit.Cli.[version]```** folder. Copy file: **```PL.DynamicsCrm.DevKit.Cli.json```** to solution root folder.
@@ -30,3 +30,7 @@
 11. Open file **```PL.DynamicsCrm.DevKit.Cli.json```** by Notepad and edit these information in section: ```plugins.profile = "DEBUG"```
     * ```plugins.solution = "Kool"```
     * ```plugins.includefiles = "Wooow.*.dll"```
+12. Open command-line, go to **```Wooow.Kool.Plugin.Account```** folder, then run **```deploy.bat```** and waiting **```PL.DynamicsCrm.DevKit.Cli```** deploy to Dynamics Crm.
+13. Open **```Plugin Registration Tool```** and verify plugin deployed or not !
+14. Open Crm solution **```Kool```** and verify plugin **```Wooow.Kool.Plugin.Account```** added to **``` Plug-in Assemblies```** node and step **```Wooow.Kool.Plugin.Account.PreAccountCreateSynchronous```** added to **``` Sdk Message Processing Steps```** node.
+15. Add PL.DynamicsCrm.DevKit > [21. C# Late Bound Class](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) to **```Entities```** folder of **```Wooow.Kool.Shared```** project.
