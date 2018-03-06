@@ -1,0 +1,1 @@
+CSharp Late Bound Class Item Template
