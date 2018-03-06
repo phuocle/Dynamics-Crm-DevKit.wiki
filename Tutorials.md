@@ -11,4 +11,9 @@ Scenario: a service provider **Wooow** implement a project **Kool** with these r
 7. All unit tests should passed and code coverage above 80%
 8. DevOps
 
+# Dynamics 365 Crm
+* Publisher: **Wooow** - prefix: **wo** - Option Value Prefix: **50,000**
+* Solution reference to **Wooow** publisher with Name: **Kool**  
+
+# Tutorials
 * [[Tutorial 1: Project Plugin|Tutorial-1]]
