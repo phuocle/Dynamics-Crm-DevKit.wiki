@@ -44,9 +44,21 @@
 16. Rebuild solution and get an error missing **```EntityBase```* class
 17. Add PL.DynamicsCrm.DevKit > [22. C# EntityBase.cs](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-EntityBase-Item-Template) to **```Lib```** folder of **```Wooow.Kool.Shared```** project.
 18. Rebuild solution without errors.
-19. Back to class: **```PreAccountCreateSynchronous```*** and beginning code here
+19. Back to class: **```PreAccountCreateSynchronous```** and beginning code here
+    * Always remember check the comment section in the plugin class that PL.DynamicsCrm.DevKit help you for **```InputParameters```** and **```OutputParameters```** It help you known the **```Key```** and **```Data Type```**. 
     * Go to line 30, remove comment code, edit fixed it like below
-```C#
+```csharp
 var target = (Entity)Plugin.Context.InputParameters["Target"];
 ```
-    * Always remember check the comment section in the plugin class that PL.DynamicsCrm.DevKit help you for **```InputParameters```** and **```OutputParameters```** It help you known the **```Key```** and **```Data Type```**.       
+20. Continue write your code
+```csharp
+//YOUR PLUGIN-CODE GO HERE
+var account = new Account(target);
+if (account.Name != null)
+    account.Name = account.Name.ToUpper();
+```
+21. run **```deploy.bat```** again to deploy new code to your Dynamics Crm. (No need build project)
+22. Go to Dynamics Crm test by create Account.
+23. Check-in everything to your source control.
+24. You finished this tutorial.
+      
