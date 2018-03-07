@@ -10,8 +10,9 @@ A service provider **Wooow** implement a project **Kool** with these requirement
 5. End user want view Owner Primary Email on the fly when open Account form (edit mode only). And they don't want this field save to CRM system. (this is like a reference field)
 6. In the Account form, if Industry field is [Accounting or Consumer Services] selected, field SIC Code required. Otherwise, none.
 7. All unit tests should passed and code coverage above 80%. [Link1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2), [Link2](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-4)
-8. On Account form, field Annual Revenue always locked in header. Need a ribbon button Refresh Annual Revenue on Account form. When click this button, it automatic update latest value from Finance System for this Account to this field.
-9. DevOps
+8. On Account form, field Annual Revenue always locked in header. Need a ribbon button Refresh Annual Revenue on Account form. When click this button, it automatic update latest value from Finance System for this Account to this field. (End user manually force update data for this field)
+9. Every day, at 12:00:01 run batch jobs update Annual Revenue for all Account.
+10. DevOps
 
 # Setup Dynamics 365 Crm
 * Publisher: **Wooow** - prefix: **wo** - Option Value Prefix: **50,000**
