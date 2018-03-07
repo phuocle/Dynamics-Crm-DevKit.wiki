@@ -21,7 +21,18 @@
     * PL.DynamicsCrm.DevKit created **```crm.intellisense.js```** file in **```entities```** folder.
 7. Add PL.DynamicsCrm.DevKit > [02. JavaScript webapi.intellisense.js](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-WebApi-Intellisense-Item-Template) to **```entities```** folder of **```Wooow.Kool.WebResource```** project.
     * PL.DynamicsCrm.DevKit created **```webapi.intellisense.js```** file in **```entities```** folder.
-
+8. Add PL.DynamicsCrm.DevKit > [07. JavaScript WebApi](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-WebApi-Item-Template) to **```entities```** folder of **```Wooow.Kool.WebResource```** project.
+    * A popup form opened.
+    * Select saved connection or create new connection.
+      * PL.DynamicsCrm.DevKit load all entities and bind to dropdown Class.
+    * Select **```Account```**
+    * Click **```OK```**
+    * PL.DynamicsCrm.DevKit created **```5```** JavaScript files
+      * **```Account.js```** write your JavaScript code here. **Deploy** this file to Dynamics Crm.
+      * **```Account.form.js```** _**DON'T**_ changes this file, it will be lost when you re-generate. **Deploy** this file to Dynamics Crm.  
+      * **```Account.form.intellisense.js```** _**DON'T**_ changes this file, it will be lost when you re-generate. _**DON'T**_ **deploy** this file to Dynamics Crm.
+      * **```Account.webapi.js```** _**DON'T**_ changes this file, it will be lost when you re-generate. **Deploy** this file to Dynamics Crm.
+      * **```Account.webapi.intellisense.js```** _**DON'T**_ changes this file, it will be lost when you re-generate. _**DON'T**_ **deploy** this file to Dynamics Crm.
 
 
 Your **```Solution Explorer```** after you finished this tutorial
