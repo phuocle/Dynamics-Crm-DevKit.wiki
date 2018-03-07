@@ -35,7 +35,7 @@
       * **```Account.webapi.intellisense.js```** _**DON'T**_ changes this file, it will be lost when you re-generate. _**DON'T**_ **deploy** this file to Dynamics Crm.
 9. If you are using **```Visual Studio 2017```** please **```turn off```** **```Enable the new JavaScript language service```** in the **```Tools```** -> **```Options```** -> **```Text Editor```** -> **```JavaScript/TypeScript```** -> **```Language Service```** and restart **```Visual Studio```**
 
-![Turn Off](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/4/turn-off-new-javascript-language-service.png)
+![Turn Off](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/7/turn-off-new-javascript-language-service.png)
 
 10. Go to **```Account.js```** line 5 and typing these code bellow
 ```javascript
@@ -50,7 +50,7 @@ else if (account.FormType == OptionSet.FormType.Update ||
 ```
 _**DON'T**_ copy/paste code. Typing to get your intellisense experience.
 
-![Intellisense](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/4/intellisense.gif)
+![Intellisense](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/7/intellisense.gif)
 
 11. Open file **```PL.DynamicsCrm.DevKit.Cli.json```** by Notepad and edit these information in section: ```webresources.profile = "DEBUG"```
     * ```webresources.solution= "Kool"```
@@ -58,7 +58,7 @@ _**DON'T**_ copy/paste code. Typing to get your intellisense experience.
     * ```webresources.dependencies.dependencies == "wo_/lib/require.js"```
 12. Open command-line, go to **```Wooow.Kool.WebResource```** folder, then run **```deploy.bat```** and waiting **```PL.DynamicsCrm.DevKit.Cli```** deploy to Dynamics Crm.
 
-![Deploy](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/4/deploy.gif)
+![Deploy](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/7/deploy.gif)
 
 13. Verify all web-resource files deployed to solution **```Kool```**
 14. If you are using **```Dynamics 365 (v.9)```**. Verify **```wo_/entities/Account.js```** dependencies **```wo_/lib/require.js```**
@@ -78,4 +78,4 @@ and Add function **```onLoad```** to section **```Event Handlers```**. Make sure
 
 Your **```Solution Explorer```** after you finished this tutorial
 
-![Finished Tutorial 4](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/4/finished.png)
+![Finished Tutorial 7](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/7/finished.png)
