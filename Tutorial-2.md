@@ -78,4 +78,4 @@ public void PreAccountCreate_Test_AccountName_UpperCase()
 
 Your **```Solution Explorer```** after you finished this tutorial
 
-![Finished Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/2/finished.png)
+![Finished Tutorial 2](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/2/finished.png)
