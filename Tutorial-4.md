@@ -36,6 +36,7 @@
 9. If you are using **```Visual Studio 2017```** please **```turn off```** **```Enable the new JavaScript language service```** in the **```Tools```** -> **```Options```** -> **```Text Editor```** -> **```JavaScript/TypeScript```** -> **```Language Service```** and restart **```Visual Studio```**
 
 ![Turn Off](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/4/turn-off-new-javascript-language-service.png)
+
 10. Go to **```Account.js```** line 5 and typing these code bellow
 ```javascript
 var account = new Kool.Form.Account(executionContext);
@@ -47,8 +48,31 @@ else if (account.FormType == OptionSet.FormType.Update ||
     account.Body.Name.Disabled = true;
 }
 ```
-    * _**DON'T**_ copy/paste code. Typing to get your intellisense experience.
+_**DON'T**_ copy/paste code. Typing to get your intellisense experience.
 
 ![Intellisense](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/4/intellisense.gif)
+
+11. Open file **```PL.DynamicsCrm.DevKit.Cli.json```** by Notepad and edit these information in section: ```webresources.profile = "DEBUG"```
+    * ```webresources.solution= "Kool"```
+    * ```webresources.prefix= "wo_"```
+    * ```webresources.dependencies.dependencies == "wo_/lib/require.js"```
+12. Open command-line, go to **```Wooow.Kool.WebResource```** folder, then run **```deploy.bat```** and waiting **```PL.DynamicsCrm.DevKit.Cli```** deploy to Dynamics Crm.
+
+![Deploy](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/4/deploy.gif)
+
+13. Verify all web-resource files deployed to solution **```Kool```**
+14. If you are using **```Dynamics 365 (v.9)```**. Verify **```wo_/entities/Account.js```** dependencies **```wo_/lib/require.js```**
+15. Open **```Main Account Form```** design. Click **```Form Properties```** 
+    * If you are using **```Dynamics 365 (v.9)```**:
+      * Add library: **```wo_/entities/Account.js```** to section: **```Form Libraries```**
+and Add function **```onLoad```** to section **```Event Handlers```**. Make sure you checked **```Pass execution context as first parameter```**
+    * If you are **not** using **```Dynamics 365 (v.9)```**:
+      * Add library: **```wo_/lib/require.js```** to section: **```Form Libraries```**
+      * Add library: **```wo_/entities/Account.js```** to section: **```Form Libraries```**
+and Add function **```onLoad```** to section **```Event Handlers```**. Make sure you checked **```Pass execution context as first parameter```**
+16. Save then Publish form
+17. Go to Crm, press **```Ctrl+F5```** to force reload data from server to browser.
+18. Go to **```Account```**, create new **```Account```** record and verify field Name **```no locked```**. Then open an existing **```Account```** record, verify field Name **```locked```** 
+
 
 Your **```Solution Explorer```** after you finished this tutorial
