@@ -65,7 +65,7 @@ if (account.Name != null)
 23. Check-in all files to your source control.
 24. You finished this tutorial.
 
-Your **Solution Explorer** after you finished this tutorial
+Your **```Solution Explorer```** after you finished this tutorial
 
 ![Finished Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/1/finished.png)
       
