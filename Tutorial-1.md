@@ -17,7 +17,7 @@
     * Click **```OK```**
     * PL.DynamicsCrm.DevKit created plugin project name: **```Wooow.Kool.Plugin.Account```**
 3. Rebuild solution to restore **```NuGet```** packages and check solution rebuild all succeeded.
-4. Add PL.DynamicsCrm.DevKit > [08. C# Plugin Class](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template) to project **```Wooow.Kool.Plugin.Account```**
+4. Add PL.DynamicsCrm.DevKit > [08. C# Plugin Class](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template) to **```Wooow.Kool.Plugin.Account```** project.
     * A popup form opened. 
     * Select saved connection or create new connection.
       * PL.DynamicsCrm.DevKit load all messages plugin for entity **```Account```** and bind to dropdown Message.
