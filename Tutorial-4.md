@@ -72,7 +72,10 @@ and Add function **```onLoad```** to section **```Event Handlers```**. Make sure
 and Add function **```onLoad```** to section **```Event Handlers```**. Make sure you checked **```Pass execution context as first parameter```**
 16. Save then Publish form
 17. Go to Crm, press **```Ctrl+F5```** to force reload data from server to browser.
-18. Go to **```Account```**, create new **```Account```** record and verify field Name **```no locked```**. Then open an existing **```Account```** record, verify field Name **```locked```** 
-
+18. Go to **```Account```** entity, create new **```Account```** record and verify field Name **```no locked```**. Then open an existing **```Account```** record, verify field Name **```locked```** 
+19. Check-in all files to your source control.
+20 .You finished this tutorial.
 
 Your **```Solution Explorer```** after you finished this tutorial
+
+![Finished Tutorial 4](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/4/finished.png)
