@@ -1,6 +1,6 @@
 # Scenario 
 A service provider **Wooow** implement a project **Kool** with these requirements
-1. Account Name always uppercase and don't allow user edit it.
+1. [Account Name always uppercase](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1) and don't allow user edit it.
 2. Automatic create Contact record when Account created with these mapping
 * Contact First Name = Account Name
 * Contact Telephone1 = Account Telephone 1
@@ -24,3 +24,4 @@ All projects of tutorials should be add to solution **Wooow.Kool.sln**
 
 * [[Tutorial 1: Plugin|Tutorial-1]]
 * [[Tutorial 2: Unit Test|Tutorial-2]]
+* [[Tutorial 3: Custom Workflow|Tutorial-3]]
