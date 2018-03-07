@@ -23,6 +23,7 @@ A service provider **Wooow** implement a project **Kool** with these requirement
 All projects of tutorials should be add to solution **Wooow.Kool.sln**
 
 * [[Tutorial 1: Plugin|Tutorial-1]]
-* [[Tutorial 2: Unit Test|Tutorial-2]]
+* [[Tutorial 2: Unit Test Plugin|Tutorial-2]]
 * [[Tutorial 3: Custom Workflow|Tutorial-3]]
-* [[Tutorial 4: WebResources|Tutorial-4]]
+* [[Tutorial 4: Unit Test Custom Workflow|Tutorial-4]]
+* [[Tutorial 5: WebResources|Tutorial-5]]
