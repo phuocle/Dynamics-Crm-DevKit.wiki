@@ -33,6 +33,22 @@
       * **```Account.form.intellisense.js```** _**DON'T**_ changes this file, it will be lost when you re-generate. _**DON'T**_ **deploy** this file to Dynamics Crm.
       * **```Account.webapi.js```** _**DON'T**_ changes this file, it will be lost when you re-generate. **Deploy** this file to Dynamics Crm.
       * **```Account.webapi.intellisense.js```** _**DON'T**_ changes this file, it will be lost when you re-generate. _**DON'T**_ **deploy** this file to Dynamics Crm.
+9. If you are using **```Visual Studio 2017```** please **```turn off```** **```Enable the new JavaScript language service```** in the **```Tools```** -> **```Options```** -> **```Text Editor```** -> **```JavaScript/TypeScript```** -> **```Language Service```** and restart **```Visual Studio```**
 
+![Turn Off](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/4/turn-off-new-javascript-language-service.png)
+10. Go to **```Account.js```** line 5 and typing these code bellow
+```javascript
+var account = new Kool.Form.Account(executionContext);
+if (account.FormType == OptionSet.FormType.Create) {
+    account.Body.Name.Disabled = false;
+}
+else if (account.FormType == OptionSet.FormType.Update ||
+    account.FormType == OptionSet.FormType.BulkEdit) {
+    account.Body.Name.Disabled = true;
+}
+```
+    * _**DON'T**_ copy/paste code. Typing to get your intellisense experience.
+
+![Intellisense](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/4/intellisense.gif)
 
 Your **```Solution Explorer```** after you finished this tutorial
