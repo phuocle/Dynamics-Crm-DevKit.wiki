@@ -9,7 +9,7 @@
     * ```PL.DynamicsCrm.DevKit``` created plugin class: **```PostAccountCreateSynchronous```**
 2. Add [```21. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) **```Contact```** to **```Entities```** folder of **```Wooow.Kool.Shared```** project.
     * ```PL.DynamicsCrm.DevKit``` created 2 files: **```Contact.js```** and **```Contact.generated.cs```**
-4. Add ```PL.DynamicsCrm.DevKit``` > [```C# Date.cs```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Date-Item-Template) to **```Lib```** folder of **```Wooow.Kool.Shared```** project.
+4. Add ```PL.DynamicsCrm.DevKit``` > [```19. C# Date.cs```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Date-Item-Template) to **```Lib```** folder of **```Wooow.Kool.Shared```** project.
 5. Rebuild solution without errors.
 6. Continue coding
 ```csharp
