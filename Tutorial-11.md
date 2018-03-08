@@ -1,0 +1,39 @@
+# Task
+* Every day, at 12:00:01 run batch jobs update **```Annual Revenue```** for all **```Account```**
+# Coding
+1. Add ```PL.DynamicsCrm.DevKit``` -> [```12. C# Console Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Console-Project-Template) to solution.
+    * A popup form opened.
+    * Select saved connection or create new connection.
+    * Leave blank in project name.
+    * Click **```OK```**
+    * ```PL.DynamicsCrm.DevKit``` created console project name: **```Wooow.Kool.Console```**
+2. Open **```Program.cs```** and edit code here
+```csharp
+namespace Wooow.Kool.Console
+{
+    public class Program
+    {
+        static void Main(string[] args)
+        {
+            var fetchXml = $@"
+<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>
+  <entity name='account'>
+    <attribute name='accountid'/>
+    <attribute name='accountnumber'/>
+    <order attribute='accountnumber' descending='false'/>
+  </entity>
+</fetch>
+";
+            var rows = AppSettings.CrmService.RetrieveMultiple(new FetchExpression(fetchXml));
+            foreach(var entity in rows.Entities)
+            {
+                var account = new Account(entity);
+                if (account.AccountNumber == null) continue;
+                var request = new OrganizationRequest("wo_AnnualRevenue");
+                request["AccountNumber"] = account.AccountNumber;
+                var response = AppSettings.CrmService.Execute(request);
+            }
+        }
+    }
+}
+``` 
