@@ -32,5 +32,6 @@ All projects of tutorials should be add to solution **Wooow.Kool.sln**
 * [[Tutorial 5: Custom Action|Tutorial-5]]
 * [[Tutorial 6: Unit Test Custom Action|Tutorial-6]]
 * [[Tutorial 7: WebResources|Tutorial-7]]
-* [[Tutorial 8: Update Plugin|Tutorial-8]]
+* [[Tutorial 8: Update Plugin|Tutorial-8]] from [[Tutorial 1: Plugin|Tutorial-1]]
+* [[Tutorial 9: Update Unit Test Plugin|Tutorial-9]] from [[Tutorial 2: Unit Test Plugin|Tutorial-2]]
 
