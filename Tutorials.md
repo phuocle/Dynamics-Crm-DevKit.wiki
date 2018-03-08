@@ -1,7 +1,7 @@
 # Scenario 
 A service provider **Wooow** implement a project **Kool** with these requirements
 1. [Account Name always uppercase](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1) and [don't allow user edit it](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-7).
-2. Automatic create Contact record when Account created with these mapping
+2. [Automatic create Contact record when Account created with these mapping](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-8)
 * Contact First Name = Account Name
 * Contact Telephone1 = Account Telephone 1
 * Contact Address Type 1 always Other
