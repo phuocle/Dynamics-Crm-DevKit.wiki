@@ -51,3 +51,7 @@ public void PostAccountCreate_Test_Create_Contact()
     Assert.AreEqual(Address1_AddressTypeCode.Other, contact.Address1_AddressTypeCode);
 }
 ```
+
+Your **```Solution Explorer```** after you finished this tutorial
+
+![Finished Tutorial 9](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/9/finished.png)
