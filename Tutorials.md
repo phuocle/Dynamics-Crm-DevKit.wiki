@@ -15,6 +15,7 @@ A service provider **Wooow** implement a project **Kool** with these requirement
 10. DevOps
 
 # Setup Dynamics 365 Crm
+* A default Dynamics 365 Trial instance
 * Publisher: **Wooow** - prefix: **wo** - Option Value Prefix: **50,000**
 * Solution Name: **Kool** (reference to **Wooow** publisher)
 
