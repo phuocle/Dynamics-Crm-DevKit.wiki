@@ -5,20 +5,20 @@
 
 ![Custom Action](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/5/action.png)
 
-2. Add PL.DynamicsCrm.DevKit > [13. C# Custom Action Project](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Custom-Action-Project-Template) to solution.
+2. Add ```PL.DynamicsCrm.DevKit``` > [```13. C# Custom Action Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Custom-Action-Project-Template) to solution.
     * A popup form opened.
     * Select saved connection or create new connection.
     * Leave blank in the Project Name
     * Click **```OK```**
-    * PL.DynamicsCrm.DevKit created custom action project name: **```Wooow.Kool.CustomAction```**
-3. Add PL.DynamicsCrm.DevKit > [09. C# Custom Action Class](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Custom-Action-Item-Template) to **```Wooow.Kool.CustomAction```** project.
+    * ```PL.DynamicsCrm.DevKit``` created custom action project name: **```Wooow.Kool.CustomAction```**
+3. Add ```PL.DynamicsCrm.DevKit``` > [```09. C# Custom Action Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Custom-Action-Item-Template) to **```Wooow.Kool.CustomAction```** project.
     * A popup form opened. 
     * Select saved connection or create new connection.
-      * PL.DynamicsCrm.DevKit load all custom action bind to dropdown Message.
+      * ```PL.DynamicsCrm.DevKit``` load all custom action bind to dropdown Message.
     * Select **```wo_AnnualRevenue```**
     * Click **```OK```**
-      * PL.DynamicsCrm.DevKit created custom action class: **```PostAccountwo_AnnualRevenueSynchronous```**
-      * Always check PL.DynamicsCrm.DevKit created comment in your custom action class with **```InputParameters```** and **```OutputParameters```**
+      * ```PL.DynamicsCrm.DevKit``` created custom action class: **```PostAccountwo_AnnualRevenueSynchronous```**
+      * Always check ```PL.DynamicsCrm.DevKit``` created comment in your custom action class with **```InputParameters```** and **```OutputParameters```**
 
 ![Comment](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/5/comment.png)
 
