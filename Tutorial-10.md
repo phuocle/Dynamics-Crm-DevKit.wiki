@@ -30,8 +30,8 @@ _**DON'T**_ copy/paste code. Typing to get your intellisense experience.
 ![Intellisense](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/10/intellisense.gif)
 
 2. Right click on **```Visual Studio```** and select **```PL.DynamicsCrm.DevKit - Publish WebResource```**
-   * You received error.
-   * Open file **```PL.DynamicsCrm.DevKit.json```** in the root folder of solution **```Wooow.Kool```*** and edit ```"SolutionPrefix":null,``` to ```"SolutionPrefix":"wo_",```
+   * You receive error.
+   * Open file **```PL.DynamicsCrm.DevKit.json```** in the root folder of solution **```Wooow.Kool```** and edit ```"SolutionPrefix":null,``` to ```"SolutionPrefix":"wo_",```
    * Right click deploy again
 3. Go to Crm, press **```Ctrl+F5```** force reload browser.
 4. Your result 
