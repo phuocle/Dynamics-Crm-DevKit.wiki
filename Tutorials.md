@@ -18,6 +18,7 @@ A service provider **Wooow** implement a project **Kool** with these requirement
 * A default Dynamics 365 Trial instance
 * Publisher: **Wooow** - prefix: **wo** - Option Value Prefix: **50,000**
 * Solution Name: **Kool** (reference to **Wooow** publisher)
+* A managed solution: [ViewFetchXML_1_2_managed.zip](https://github.com/phuocle/View-FetchXML/blob/master/Solutions/ViewFetchXML_1_2_managed.zip), download and install to your Dynamics 365 Trial
 
 # Setup Visual Studio 2015 or 2017
 * Create a blank solution **Wooow.Kool.sln**
