@@ -2,7 +2,7 @@
 Create Unit Test project for plugin: **```Wooow.Kool.Plugin.Account```**
 # Coding
 1. Add ```PL.DynamicsCrm.DevKit``` > [```26. C# ProxyTypes Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/ProxyTypes-Project-Template) to your solution.
-    * This project use by **```FakeXrmEasy```**
+    * Project used **```FakeXrmEasy```**
     * A popup form opened.
     * Select saved connection or create new connection.
     * Click **```OK```**
