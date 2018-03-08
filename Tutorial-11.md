@@ -37,3 +37,9 @@ namespace Wooow.Kool.Console
     }
 }
 ``` 
+3. Rebuild solution without errors.
+4. Build solution in **```Release```** mode.
+5. Upload all file in folder: **```\Release\exe\Wooow.Kool.Console\*.*``** to production server.
+6. Setup window scheduler for this console app.
+
+Your **```Solution Explorer```** after you finished this tutorial
