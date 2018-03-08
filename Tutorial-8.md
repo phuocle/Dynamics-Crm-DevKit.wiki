@@ -7,9 +7,11 @@
 1. Add [```08. C# Plugin Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template) to **```Wooow.Kool.Plugin.Account```** project
     * Message: **```Create```** - Stage: **```PostOperation```** - Execution: **```Synchronous```**
     * ```PL.DynamicsCrm.DevKit``` created plugin class: **```PostAccountCreateSynchronous```**
-2. Add [```21. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) **```Contact```** to **```Lib```** folder of **```Wooow.Kool.Shared```** project.
+2. Add [```21. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) **```Contact```** to **```Entities```** folder of **```Wooow.Kool.Shared```** project.
     * ```PL.DynamicsCrm.DevKit``` created 2 files: **```Contact.js```** and **```Contact.generated.cs```**
-3. Continue coding
+4. Add ```PL.DynamicsCrm.DevKit``` > [```C# Date.cs```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Date-Item-Template) to **```Lib```** folder of **```Wooow.Kool.Shared```** project.
+5. Rebuild solution without errors.
+6. Continue coding
 ```csharp
 public override void Execute()
 {
@@ -32,10 +34,10 @@ public override void Execute()
     Plugin.Service.Create(contact.GetCreateEntity());
 }
 ```
-4. Run **```deploy.bat```** in **```Wooow.Kool.Plugin.Account```** to deploy plugin.
-5. Go to Dynamics Crm, create new Account to check plugin worked or not.
-6. Check-in all files to your source control.
-7. You finished this tutorial.
+7. Run **```deploy.bat```** in **```Wooow.Kool.Plugin.Account```** to deploy plugin.
+8. Go to Dynamics Crm, create new Account to check plugin worked or not.
+9. Check-in all files to your source control.
+10. You finished this tutorial.
 
 Your **```Solution Explorer```** after you finished this tutorial
 
