@@ -1,5 +1,5 @@
 # Task
-* Create Unit Test project for plugin: **```Wooow.Kool.CustomAction.Test```**
+* Create Unit Test project for custom action: **```Wooow.Kool.CustomAction```**
 # Coding
 > This is your exercise.
 ```csharp
