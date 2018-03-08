@@ -1,18 +1,18 @@
 # Task
 * End user add/edit Contact record which Job Title field have text: **developer**, automatic send an email to: admin@xxx.yyy.com 
 # Coding
-1. Add PL.DynamicsCrm.DevKit > [18. C# Workflow Project](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Workflow-Project-Template) to solution.
+1. Add ```PL.DynamicsCrm.DevKit``` > [```18. C# Workflow Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Workflow-Project-Template) to solution.
     * A popup form opened.
     * Select saved connection or create new connection. 
-      * PL.DynamicsCrm.DevKit load all entities and bind to dropdown Project Name.
+      * ```PL.DynamicsCrm.DevKit``` load all entities and bind to dropdown Project Name.
     * Select **```Contact```**
     * Click **```OK```**
-    * PL.DynamicsCrm.DevKit created custom workflow project name: **```Wooow.Kool.Workflow.Contact```**
-2. Add PL.DynamicsCrm.DevKit > [10. C# Workflow Class](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Workflow-Item-Template) to **```Wooow.Kool.Workflow.Contact```** project.
+    * ```PL.DynamicsCrm.DevKit``` created custom workflow project name: **```Wooow.Kool.Workflow.Contact```**
+2. Add ```PL.DynamicsCrm.DevKit``` > [```10. C# Workflow Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Workflow-Item-Template) to **```Wooow.Kool.Workflow.Contact```** project.
     * A popup form opened.
     * Enter: **```ValidateRegex```** in the Class Name
     * Click **```OK```**
-    * PL.DynamicsCrm.DevKit created class: **```WooowKoolWorkflowContact_ValidateRegex```**
+    * ```PL.DynamicsCrm.DevKit``` created class: **```WooowKoolWorkflowContact_ValidateRegex```**
 3. Coding
 ```csharp
 [Input("String To Validate")]
