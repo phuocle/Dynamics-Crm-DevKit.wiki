@@ -11,7 +11,7 @@ A service provider **Wooow** implement a project **Kool** with these requirement
 6. [In the Account form, if Industry field is [Accounting or Consumer Services] selected, field SIC Code required. Otherwise, none.](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-10)
 7. All unit tests should passed and code coverage above 80%. [Link1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2), [Link2](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-4), [Link3](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-6)
 8. On Account form, field Annual Revenue always locked in header. Need a ribbon button Refresh Annual Revenue on Account form. When click this button, it [automatic update latest value from Finance System for this Account to this field](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-5). (End user manually force update data for this field)
-9. Every day, at 12:00:01 run batch jobs update Annual Revenue for all Account.
+9. [Every day, at 12:00:01 run batch jobs update Annual Revenue for all Account.](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-11)
 10. DevOps
 
 # Setup Dynamics 365 Crm
