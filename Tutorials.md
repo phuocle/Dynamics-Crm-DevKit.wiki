@@ -12,7 +12,7 @@ A service provider **Wooow** implement a project **Kool** with these requirement
 7. All unit tests should passed and code coverage above 80%. [Link1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2), [Link2](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-4), [Link3](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-6)
 8. [On Account form, field Annual Revenue always locked in header. End user want manually force update data for this field. Create a ribbon button Refresh Annual Revenue. When click this button, it automatic update latest value from Finance System for this Account to this field.](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-5) 
 9. [Every day, at 12:00:01 run batch jobs update Annual Revenue for all Account.](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-11)
-10. DevOps
+10. [DevOps](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-12)
 
 # Setup Dynamics 365 Crm
 * A default Dynamics 365 Trial instance
@@ -37,3 +37,4 @@ All projects of tutorials should be add to solution **Wooow.Kool.sln**
 * [[Tutorial 9: Update Unit Test Plugin|Tutorial-9]] from [[Tutorial 2: Unit Test Plugin|Tutorial-2]]
 * [[Tutorial 10: Update WebResource|Tutorial-10]] from [[Tutorial 7: WebResource|Tutorial-7]]
 * [[Tutorial 11: Console|Tutorial-11]]
+* [[Tutorial 12: DevOps|Tutorial-12]]
