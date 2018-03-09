@@ -39,7 +39,9 @@ namespace Wooow.Kool.Console
 ``` 
 3. Rebuild solution without errors.
 4. Build solution in **```Release```** mode.
-5. Upload all file in folder: **```\Release\exe\Wooow.Kool.Console\*.*``** to production server.
-6. Setup window scheduler for this console app.
+5. Upload all file in folder: **```\Release\exe\Wooow.Kool.Console\*.*```** to production server.
+6. Setup **```Task Scheduler```** for this console app run everyday at 12:00:01
 
 Your **```Solution Explorer```** after you finished this tutorial
+
+![Finished Tutorial 11](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/11/finished.png)
