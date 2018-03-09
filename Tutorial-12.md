@@ -1,10 +1,10 @@
 # Task
 * DevOps
 # Coding
-1. Open **```Wooow.Kool```** root folder by **```Window Explorer```**. Then create a **```release.bat```** here
+1. Open **```Wooow.Kool```** root folder by **```Window Explorer```**. Then create a **```DevOps.bat```** here
 ```bat
 @echo off
-for /f "delims=" %%d in ('dir /a:d /o:-n /s ..\packages\PL.DynamicsCrm.DevKit.Cli.* /b') do (
+for /f "delims=" %%d in ('dir /a:d /o:-n /s packages\PL.DynamicsCrm.DevKit.Cli.* /b') do (
     set PLDynamicsCrmDevKitCli=%%d
     goto break
 )
@@ -26,4 +26,6 @@ exit
       * ```webresources.rootfolder: "Wooow.Kool.WebResource",```
       * ```webresources.dependencies.dependencies: [ "wo_/lib/require.js" ],```
 3. Rebuild solution to **```Release```** mode.
-4. Run **```release.bat```** to deploy Dynamics Crm
+4. Run **```DevOps.bat```** to deploy Dynamics Crm
+5. Check-in all files to your source control.
+6. You finished this tutorial.
