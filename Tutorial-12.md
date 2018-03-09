@@ -14,6 +14,7 @@ set CrmConnection="AuthType=Office365;Url=https://xxx.crm.dynamics.com;Username=
 exit
 ```
 **NOTED** Remember change your **```Url```**, **```Username```**, **```Password```**
+
 2. Open file **```PL.DynamicsCrm.DevKit.Cli.json```** by Notepad and edit these information in section: **```RELEASE```**
     * ```plugins```
       * ```plugins.solution: "Kool",```
