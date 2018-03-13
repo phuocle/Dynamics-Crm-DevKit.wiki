@@ -5,7 +5,7 @@ A service provider **Wooow** implement a project **Kool** with these requirement
 * Contact First Name = Account Name
 * Contact Telephone1 = Account Telephone 1
 * Contact Address Type 1 always Other
-3. End user confirm Address Type 1 of Contact to Primary.
+3. End user confirm Address Type 1 of Contact to Primary and also update Account Address Type 1 to Primary.
 4. [End user add/edit Contact record which Job Title field have text: **developer**, automatic send an email to: admin@xxx.yyy.com](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3)
 5. End user want view Owner Primary Email on the fly when open Account form (edit mode only). And they don't want this field save to CRM system. (this is like a reference field)
 6. [In the Account form, if Industry field is [Accounting or Consumer Services] selected, field SIC Code required. Otherwise, none.](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-10)
