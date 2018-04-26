@@ -8,6 +8,7 @@
 * [18. C# Workflow Project](Workflow-Project-Template)
 * [26. C# ProxyTypes Project](ProxyTypes-Project-Template)
 * [27. C# Ui Test Project](Ui-Test-Project-Template)
+* [29. C# Report Project](Report-Project-Template)
 # Items Template
 * [01. JavaScript crm.intellisense.js](JavaScript-Crm-Intellisense-Item-Template)
 * [02. JavaScript webapi.intellisense.js](JavaScript-WebApi-Intellisense-Item-Template)
