@@ -1,4 +1,4 @@
-# Scenario
+##  Scenario
 A service provider **Paz** implement a project **LuckeyMonkey** with these requirements
 1. Lead can be import by Excel file and make sure the subject always uppercase after lead imported.
 2. When creating lead, subject field always uppercase. But when editing, it cannot edit.
@@ -14,3 +14,9 @@ A service provider **Paz** implement a project **LuckeyMonkey** with these requi
 6. Qualify lead don't create Opportunity, create Account and move to Account page after success qualified.
 7. Lead have 3 custom fields: LEAD_FIELD1, LEAD_FIELD2, LEAD_FIELD3 mapping correspond with 3 custom fields: ACC_FIELD1, ACC_FIELD2, ACC_FIELD3 in Account. When lead qualified, make sure 3 custom fields should copy from lead to account.
 7. When a lead qualified, send an email (with an email template) notification to all team members of the current user belong to teams.
+
+## And clients want
+1. Jvascript code, C# code should have a unit test
+2. Unit test should passed and code coverage >= 90%
+3. It better, if team has UI automation test and passed.
+4. It better, if team has DevOps for CI/CD
