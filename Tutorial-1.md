@@ -2,7 +2,7 @@
 1. **Lead** can be import by Excel file and make sure the **topic always uppercase after lead imported**.
 # Coding
 1. Create a blank solution **```Paz.LuckeyMonkey```**
-2. Add New Project [```10. C# Shared Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Shared-Project-Template) to solution **```Paz.LuckeyMonkey```**
+2. Add _```New Project```_ [```10. C# Shared Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Shared-Project-Template) to solution **```Paz.LuckeyMonkey```**
     * _```PL.DynamicsCrm.DevKit```_ created [```shared project```](https://www.crmanswers.net/2015/07/visual-studio-2015-crm-plugins.html) name: **```Paz.LuckeyMonkey.Shared```** with the following folders, files
         * ```Entities```
         * ```Lib```
@@ -11,7 +11,7 @@
             * ```Extension.cs```
             * ```PluginCore.cs```
             * ```SimpleJson.cs```
-2. Add New Project [```03. C# Plugin Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Plugin-Project-Template) to solution.
+2. Add _```New Project```_ [```03. C# Plugin Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Plugin-Project-Template) to solution.
     * A popup form _Add new Plugin Project_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * After connected _```PL.DynamicsCrm.DevKit```_ loaded all entities and bind to dropdown _Project Name_
@@ -22,7 +22,7 @@
     * Click **```OK```**
     * _```PL.DynamicsCrm.DevKit```_ created plugin project name: **```Paz.LuckeyMonkey.Plugin.Lead```**
 3. Rebuild solution to restore _```NuGet```_ packages
-4. Add [```2. C# Plugin Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template) to **```Paz.LuckeyMonkey.Plugin.Lead```** project
+4. Add _```New Item```_ [```2. C# Plugin Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template) to **```Paz.LuckeyMonkey.Plugin.Lead```** project
     * A popup form opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * _```PL.DynamicsCrm.DevKit```_ load all messages plugin for entity **```Lead```** and bind to dropdown Message.
@@ -38,7 +38,7 @@
 8. Open command-line, go to **```Paz.LuckeyMonkey.Plugin.Lead```** folder, then run **```deploy.bat```** and waiting **```PL.DynamicsCrm.DevKit.Cli```** deploy to Dynamics Crm
 9. Open **```Plugin Registration Tool```** and verify plugin deployed
 10. Open Crm solution **```LuckeyMonkey```** and verify plugin **```Paz.LuckeyMonkey.Plugin.Lead```** added to **``` Plug-in Assemblies```** node, step **```Paz.LuckeyMonkey.Plugin.Lead.PreLeadCreateSynchronous```** added to **``` Sdk Message Processing Steps```** node
-11. Add [```1. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) to **```Entities```** folder of **```Paz.LuckeyMonkey.Shared```** project.
+11. Add _```New Item```_ [```1. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) to **```Entities```** folder of **```Paz.LuckeyMonkey.Shared```** project.
     * A popup form opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * After connected _```PL.DynamicsCrm.DevKit```_ load all entities and bind to dropdown Class.
@@ -57,11 +57,16 @@ if (lead.Subject != null)
     lead.Subject = lead.Subject.ToUpper();
 }
 ```
-**Note** You can replace **```Target```** with **```InputParameters```** that _```PL.DynamicsCrm.DevKit```_ created comment above to get an other **```InputParameters```**
-13. Run **```deploy.bat```** again to deploy new code to your Dynamics Crm
-14. Go to Dynamics 365, create new **```Lead```** to check plugin worked or not.
-15. Check-in all files to your source control.
-16. You finished this tutorial.
+**```Note```** You can replace **```Target```** with **```InputParameters```** that _```PL.DynamicsCrm.DevKit```_ created comment above to get an other **```InputParameters```**
 
-
-      
+15. Run **```deploy.bat```** again to deploy new code to your Dynamics Crm
+16. Go to Dynamics 365, create new **```Lead```** to check plugin worked or not
+17. Check-in all files to your source control
+18. You finished this tutorial
+## Summary
+This tutorial, I help you know
+* Add [```10. C# Shared Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Shared-Project-Template)
+* Add [```03. C# Plugin Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Plugin-Project-Template)
+* Add [```1. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template)
+* Add [```2. C# Plugin Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template)
+* Config **```PL.DynamicsCrm.DevKit.Cli.json```**
