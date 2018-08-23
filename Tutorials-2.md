@@ -1,7 +1,7 @@
 ##  Scenario
 A service provider **Paz** implement a project **LuckeyMonkey** with these requirements
-1. Lead can be import by Excel file and make sure the subject always uppercase after lead imported.
-2. When creating lead, subject field always uppercase. But when editing, it cannot edit.
+1. Lead can be import by Excel file and make sure the topic always uppercase after lead imported.
+2. When creating lead, topic field always uppercase. But when editing, it cannot edit.
 3. When creating/editing lead, if user enter Business Phone they should be enter Mobile Phone too and vice versa. Otherwise, 2 fields can be blank.
 4. When lead created, send an email (with an email template) notification to all team members of the current user belong to teams. 
 5. Lead can qualify by a user who has security role: "Qualify Lead"
