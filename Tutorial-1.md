@@ -38,35 +38,30 @@
 8. Open command-line, go to **```Paz.LuckeyMonkey.Plugin.Lead```** folder, then run **```deploy.bat```** and waiting **```PL.DynamicsCrm.DevKit.Cli```** deploy to Dynamics Crm
 9. Open **```Plugin Registration Tool```** and verify plugin deployed
 10. Open Crm solution **```LuckeyMonkey```** and verify plugin **```Paz.LuckeyMonkey.Plugin.Lead```** added to **``` Plug-in Assemblies```** node, step **```Paz.LuckeyMonkey.Plugin.Lead.PreLeadCreateSynchronous```** added to **``` Sdk Message Processing Steps```** node
-11. Add ```PL.DynamicsCrm.DevKit``` > [```21. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) to **```Entities```** folder of **```Wooow.Kool.Shared```** project.
-    * A popup form opened. 
-    * Select saved connection or create new connection.
-      * ```PL.DynamicsCrm.DevKit``` load all entities and bind to dropdown Class.
-    * Select **```Account```** in the class.
+11. Add [```1. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) to **```Entities```** folder of **```Paz.LuckeyMonkey.Shared```** project.
+    * A popup form opened
+    * Click button **```><```** to create/select a Dynamics 365 connection
+    * After connected _```PL.DynamicsCrm.DevKit```_ load all entities and bind to dropdown Class.
+    * Select **```Lead```** in the class.
     * Click **```OK```** and waiting. 2 files generated.
-      * **```Account.cs```** you can edit/update your code here because it is a partial class.
-      * **```Account.generated.cs```** _**DON'T**_ changes this file, it will be lost when you re-generate **```Account```** entity.
-16. Rebuild solution and get an error missing **```EntityBase```** class.
-17. Add ```PL.DynamicsCrm.DevKit``` > [```22. C# EntityBase.cs```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-EntityBase-Item-Template) to **```Lib```** folder of **```Wooow.Kool.Shared```** project.
-18. Rebuild solution without errors.
-19. Back to class: **```PreAccountCreateSynchronous```** and beginning code
-    * Go to line 30, remove comment code, edit fixed it like below
-```csharp
-var target = (Entity)Plugin.Context.InputParameters["Target"];
-```
-20. Continue write your code
+      * **```Lead.cs```** you can edit/update your code here because it is a partial class.
+      * **```Lead.generated.cs```** _**DON'T**_ changes this file, it will be lost when you re-generate **```Lead```** entity.
+12. Back to class: **```PreLeadCreateSynchronous```** and beginning code
+    * Go to line 61 and code here
 ```csharp
 //YOUR PLUGIN-CODE GO HERE
-var account = new Account(target);
-if (account.Name != null)
-    account.Name = account.Name.ToUpper();
+var target = (Entity)context.InputParameters["Target"];
+var lead = new Shared.Entities.Lead(target);
+if (lead.Subject != null)
+{
+    lead.Subject = lead.Subject.ToUpper();
+}
 ```
-21. run **```deploy.bat```** again to deploy new code to your Dynamics Crm.
-22. Go to Dynamics Crm, create new **```Account```** to check plugin worked or not.
-23. Check-in all files to your source control.
-24. You finished this tutorial.
+**Note** You can replace **```Target```** with **```InputParameters```** that _```PL.DynamicsCrm.DevKit```_ created comment above to get an other **```InputParameters```**
+13. Run **```deploy.bat```** again to deploy new code to your Dynamics Crm
+14. Go to Dynamics 365, create new **```Lead```** to check plugin worked or not.
+15. Check-in all files to your source control.
+16. You finished this tutorial.
 
-Your **```Solution Explorer```** after you finished this tutorial
 
-![Finished Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/1/finished.png)
       
