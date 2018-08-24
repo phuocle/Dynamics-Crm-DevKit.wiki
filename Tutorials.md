@@ -20,7 +20,7 @@ A service provider **Paz** implement a project **LuckeyMonkey** with these requi
 * Publisher: **PAZ** - prefix: **paz_** - Option Value Prefix: **50,000**
 * Solution Name: **LuckeyMonkey** (reference to **PAZ** publisher)
 * Download managed solution: [ViewFetchXML_1_2_managed.zip](https://github.com/phuocle/View-FetchXML/blob/master/Solutions/ViewFetchXML_1_2_managed.zip) and install to your Dynamics 365 Trial
-
+* Download and install [NodeJs](https://nodejs.org/en/download/)
 # Setup Visual Studio 2015 or 2017
 * Create a blank solution **Paz.LuckeyMonkey.sln**
 
