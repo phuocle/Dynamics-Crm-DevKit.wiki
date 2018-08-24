@@ -1,7 +1,7 @@
 # Task
 Create Unit Test project for plugin: **```Paz.LuckeyMonkey.Plugin.Lead```**
 # Prerequisites
-Finish [Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
+* Finish [Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 # Coding
 1. Add _```New Project```_  [```9. C# ProxyTypes Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/ProxyTypes-Project-Template) to your solution
     * A popup form _```Add new Proxy Types Project```_ opened
