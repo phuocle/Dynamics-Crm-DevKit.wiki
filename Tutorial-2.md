@@ -1,5 +1,7 @@
 # Task
 Create Unit Test project for plugin: **```Paz.LuckeyMonkey.Plugin.Lead```**
+# Prerequisites
+Finish [Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 # Coding
 1. Add _```New Project```_  [```9. C# ProxyTypes Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/ProxyTypes-Project-Template) to your solution
     * A popup form _```Add new Proxy Types Project```_ opened
@@ -29,53 +31,34 @@ Create Unit Test project for plugin: **```Paz.LuckeyMonkey.Plugin.Lead```**
 9. Edit failed test
 ```csharp
 [TestMethod]
-public void PreAccountCreate_Test_AccountName_Is_Null()
+public void PreLeadCreate_LeadSubjectAlwaysUppercase()
 {
     //setup
     Context.ProxyTypesAssembly = Assembly.GetAssembly(typeof(ProxyTypesAssembly));
     Context.Data.Clear();
-    var target = new Shared.Entities.Account
+    var subject = "lowcase subject";
+    var target = new Entity("lead")
     {
-        AccountId = Guid.NewGuid()
+        ["leadid"] = Guid.NewGuid(),
+        ["subject"] = subject
     };
-    PluginContext.InputParameters["Target"] = target.GetCreateEntity();
+    PluginContext.InputParameters["Target"] = target;
 
     //run
-    var plugin = Context.ExecutePluginWith<PreAccountCreateSynchronous>(PluginContext);
+    Context.ExecutePluginWithConfigurations<PreLeadCreateSynchronous>(PluginContext, null, null);
 
     //result
     var resultTarget = (Entity)PluginContext.InputParameters["Target"];
-    var account = new Shared.Entities.Account(resultTarget);
-    Assert.IsNull(account.Name);
-}
-
-[TestMethod]
-public void PreAccountCreate_Test_AccountName_UpperCase()
-{
-    //setup
-    Context.ProxyTypesAssembly = Assembly.GetAssembly(typeof(ProxyTypesAssembly));
-    Context.Data.Clear();
-    var target = new Shared.Entities.Account
-    {
-        AccountId = Guid.NewGuid(),
-        Name = "Hello World"
-    };
-    PluginContext.InputParameters["Target"] = target.GetCreateEntity();
-
-    //run
-    var plugin = Context.ExecutePluginWith<PreAccountCreateSynchronous>(PluginContext);
-
-    //result
-    var resultTarget = (Entity)PluginContext.InputParameters["Target"];
-    var account = new Shared.Entities.Account(resultTarget);
-    Assert.AreEqual(account.Name, "HELLO WORLD");
+    var lead = new Shared.Entities.Lead(resultTarget);
+    Assert.AreEqual(subject.ToUpper(), lead.Subject, false);
 }
 ```
-10. **```Run All```** tests again.
-    * 6 passed tests.
-11. Check-in all files to your source control.
-12. You finished this tutorial.
-
-Your **```Solution Explorer```** after you finished this tutorial
-
-![Finished Tutorial 2](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/2/finished.png)
+10. **```Run All```** tests again
+    * 5 passed tests
+11. Check-in all files to your source control
+12. You finished this tutorial
+## Summary
+This tutorial, you know howto
+* Add [```9. C# ProxyTypes Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/ProxyTypes-Project-Template)
+* Add [```6. C# Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Test-Project-Template)
+* Add [```5. C# Test Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Item-Template)
