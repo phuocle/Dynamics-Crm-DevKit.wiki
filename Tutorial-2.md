@@ -3,7 +3,7 @@
 # Prerequisites
 * Finish [Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 # Coding
-1. Add _```New Project```_  [```9. C# ProxyTypes Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/ProxyTypes-Project-Template) to your solution
+1. Add _```New Project```_  [```09. C# ProxyTypes Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/ProxyTypes-Project-Template) to your solution
     * A popup form _```Add new Proxy Types Project```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * After connected, click **```OK```**
@@ -11,14 +11,14 @@
 2. Rebuild solution to restore **```NuGet```** packages
 3. **```Execute File```** **```run.bat```** of **```Paz.LuckeyMonkey.ProxyTypes```** project, waiting **```CrmSvcUtil```** generate code to **```GeneratedCode.cs```** file.
 4. Rebuild solution without errors
-5. Add _```New Project```_ [```6. C# Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Test-Project-Template) to your solution
+5. Add _```New Project```_ [```06. C# Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Test-Project-Template) to your solution
     * A popup form _```Add new Test Project```_ opened
     * Dropdown list all available projects test
     * Select **```Paz.LuckeyMonkey.Plugin.Lead```**
     * Click **```OK```**
     * _```PL.DynamicsCrm.DevKit```_ created test project name: **```Paz.LuckeyMonkey.Plugin.Lead.Test```**
 6. Rebuild solution to restore **```NuGet```** packages
-7. Add _```New Item```_ [```5. C# Test Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Item-Template) to **```Paz.LuckeyMonkey.Plugin.Lead.Test```** project
+7. Add _```New Item```_ [```05. C# Test Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Item-Template) to **```Paz.LuckeyMonkey.Plugin.Lead.Test```** project
     * A popup form _```Add new Test CLass```_ opened
     * Dropdown list all available test class
     * Select **```PreLeadCreateSynchronous```**
@@ -59,6 +59,6 @@ public void PreLeadCreate_LeadSubjectAlwaysUppercase()
 12. You finished this tutorial
 ## Summary
 This tutorial, you know howto
-* Add [```9. C# ProxyTypes Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/ProxyTypes-Project-Template)
-* Add [```6. C# Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Test-Project-Template)
-* Add [```5. C# Test Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Item-Template)
+* Add [```09. C# ProxyTypes Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/ProxyTypes-Project-Template)
+* Add [```06. C# Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Test-Project-Template)
+* Add [```05. C# Test Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Item-Template)
