@@ -1,30 +1,31 @@
-# Scenario 
-A service provider **Wooow** implement a project **Kool** with these requirements
-1. [Account Name always uppercase](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1) and [don't allow user edit it](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-7).
-2. [Automatic create Contact record when Account created with these mapping](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-8)
-* Contact First Name = Account Name
-* Contact Telephone1 = Account Telephone 1
-* Contact Address Type 1 always Other
-3. End user confirm Address Type 1 of Contact to Primary and also update Account Address Type 1 to Primary.
-4. [End user add/edit Contact record which Job Title field have text: **developer**, automatic send an email to: admin@xxx.yyy.com](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3)
-5. End user want view Owner Primary Email on the fly when open Account form (edit mode only). And they don't want this field save to CRM system. (this is like a reference field)
-6. [In the Account form, if Industry field is [Accounting or Consumer Services] selected, field SIC Code required. Otherwise, none.](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-10)
-7. All unit tests should passed and code coverage above 80%. [Link1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2), [Link2](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-4), [Link3](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-6)
-8. [On Account form, field Annual Revenue always locked in header. End user want manually force update data for this field. Create a ribbon button Refresh Annual Revenue. When click this button, it automatic update latest value from Finance System for this Account to this field.](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-5) 
-9. [Every day, at 12:00:01 run batch jobs update Annual Revenue for all Account.](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-11)
-10. [DevOps](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-12)
+##  Scenario
+A service provider **Paz** implement a project **LuckeyMonkey** with these requirements
+1. Lead can be import by Excel file and make sure the topic always uppercase after lead imported
+2. When creating lead, topic field always uppercase. But when editing, it cannot edit
+3. When creating/editing lead, if user enter Business Phone they should be enter Mobile Phone too and vice versa. Otherwise, 2 fields can be blank
+4. When lead created, send an email (with an email template) notification to all team members of the current user belong to teams
+5. Lead can qualify by a user who has security role: "Qualify Lead"
+6. Qualify lead don't create Opportunity, create Account and move to Account page after success qualified
+7. Lead have 3 custom fields: LEAD_FIELD1, LEAD_FIELD2, LEAD_FIELD3 mapping correspond with 3 custom fields: ACC_FIELD1, ACC_FIELD2, ACC_FIELD3 in Account. When lead qualified, make sure 3 custom fields should copy from lead to account
+7. When a lead qualified, send an email (with an email template) notification to all team members of the current user belong to teams
+
+## And
+1. Javascript code, C# code should have a unit test
+2. Unit test should passed and code coverage >= 90%
+3. It better, if team has UI automation test and passed
+4. It better, if team has DevOps for CI/CD
 
 # Setup Dynamics 365 Crm
 * A default Dynamics 365 Trial instance
-* Publisher: **Wooow** - prefix: **wo** - Option Value Prefix: **50,000**
-* Solution Name: **Kool** (reference to **Wooow** publisher)
-* A managed solution: [ViewFetchXML_1_2_managed.zip](https://github.com/phuocle/View-FetchXML/blob/master/Solutions/ViewFetchXML_1_2_managed.zip), download and install to your Dynamics 365 Trial
+* Publisher: **PAZ** - prefix: **paz_** - Option Value Prefix: **50,000**
+* Solution Name: **LuckeyMonkey** (reference to **PAZ** publisher)
+* Download managed solution: [ViewFetchXML_1_2_managed.zip](https://github.com/phuocle/View-FetchXML/blob/master/Solutions/ViewFetchXML_1_2_managed.zip) and install to your Dynamics 365 Trial
 
 # Setup Visual Studio 2015 or 2017
-* Create a blank solution **Wooow.Kool.sln**
+* Create a blank solution **Paz.LuckeyMonkey.sln**
 
 # Tutorials
-All projects of tutorials should be add to solution **Wooow.Kool.sln**
+All projects of tutorials should be add to solution **Paz.LuckeyMonkey.sln**
 
 * [[Tutorial 1: Plugin|Tutorial-1]]
 * [[Tutorial 2: Unit Test Plugin|Tutorial-2]]
