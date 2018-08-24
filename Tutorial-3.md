@@ -68,3 +68,9 @@ var formLead = (function () {
 	};
 })();
 ```
+8. Open **```Lead Form```** design. Click **```Form Properties```** 
+    * Add library: **```paz_/entities/Lead.form.js```** to section: **```Form Libraries```**
+    * Add library: **```paz_/entities/Lead.js```** to section: **```Form Libraries```**
+    * In the section **```Event Handlers```**, **```Form```** selected in the **```Control dropbox```**
+    * Add function **```formLead.OnLoad```** of library **```paz_/entities/Lead.js```** to section **```Event Handlers```**. Make sure you checked **```Pass execution context as first parameter```**
+9. Save then Publish form
