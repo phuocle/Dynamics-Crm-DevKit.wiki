@@ -5,7 +5,7 @@
 * Finish [Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 * Finish [Tutorial 2](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)
 # Coding
-1. Add _```New Project```_ [```5. C# WebResource Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/WebResource-Project-Template) to your solution
+1. Add _```New Project```_ [```05. C# WebResource Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/WebResource-Project-Template) to your solution
     * A popup form _```Add new WebResource Project```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * After connected, click **```OK```**
@@ -16,7 +16,7 @@
     * ```webresources.prefix = "paz_"```
 4. Open file **```PL.DynamicsCrm.DevKit.json```** by Notepad and edit
     * ```SolutionPrefix = "paz_"```
-5. Add _```New Item```_ [```7. JavaScript Form```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-Form-Item-Template) to **```entities```** folder of **```Paz.LuckeyMonkey.WebResource```** project
+5. Add _```New Item```_ [```07. JavaScript Form```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-Form-Item-Template) to **```entities```** folder of **```Paz.LuckeyMonkey.WebResource```** project
     * A popup form _```Add new Js Form Class```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * After connected _```PL.DynamicsCrm.DevKit```_ loaded all entities and bind to dropdown _```Entity```_
@@ -80,7 +80,7 @@ var formLead = (function () {
 13. You finished this tutorial
 ## Summary
 This tutorial, you know howto
-* Add [```5. C# WebResource Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/WebResource-Project-Template)
-* Add [```7. JavaScript Form```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-Form-Item-Template)
+* Add [```05. C# WebResource Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/WebResource-Project-Template)
+* Add [```07. JavaScript Form```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-Form-Item-Template)
 * Config _```PL.DynamicsCrm.DevKit.Cli.json```_ for **```WebResource```**
 * Config _```PL.DynamicsCrm.DevKit.json```_ for **```deploy```** **```javascript```** from **```Visual Studio```**
