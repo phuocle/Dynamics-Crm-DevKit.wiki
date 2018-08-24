@@ -10,10 +10,11 @@ A service provider **Paz** implement a project **LuckeyMonkey** with these requi
 7. When a lead qualified, send an email (with an email template) notification to all team members of the current user belong to teams
 
 # And
-1. Javascript code, C# code should have a unit test
-2. Unit test should passed and code coverage >= 90%
-3. It better, if team has UI automation test and passed
-4. It better, if team has DevOps for CI/CD
+1. Javascript code should have a unit test
+2. C# code should have a unit test ([Tutorial 2](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2))
+3. Unit test should passed and code coverage >= 90%
+4. It better, if team has UI automation test and passed
+5. It better, if team has DevOps for CI/CD
 
 # Setup Dynamics 365 Crm
 * A default Dynamics 365 Trial instance
