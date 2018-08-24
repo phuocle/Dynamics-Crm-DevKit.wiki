@@ -82,5 +82,5 @@ var formLead = (function () {
 This tutorial, you know howto
 * Add [```5. C# WebResource Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/WebResource-Project-Template)
 * Add [```7. JavaScript Form```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-Form-Item-Template)
-* Config _```PL.DynamicsCrm.DevKit.Cli.json```_ for **```WebResource```** project
+* Config _```PL.DynamicsCrm.DevKit.Cli.json```_ for **```WebResource```**
 * Config _```PL.DynamicsCrm.DevKit.json```_ for **```deploy```** **```javascript```** from **```Visual Studio```**
