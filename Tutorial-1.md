@@ -81,4 +81,4 @@ This tutorial, you know howto
 * Add [```03. C# Plugin Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Plugin-Project-Template)
 * Add [```1. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template)
 * Add [```2. C# Plugin Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template)
-* Config _```PL.DynamicsCrm.DevKit.Cli.json```_
+* Config _```PL.DynamicsCrm.DevKit.Cli.json```_ for **```Plugins```***
