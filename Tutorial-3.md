@@ -12,21 +12,23 @@
     * _```PL.DynamicsCrm.DevKit```_ created project name: **```Paz.LuckeyMonkey.WebResource```**
 2. Rebuild solution to restore **```NuGet```** packages
 3. Open file **```PL.DynamicsCrm.DevKit.Cli.json```** by Notepad and edit these information in section: **```webresources.profile = "DEBUG"```**
-    * ```webresources.solution= "LuckeyMonkey"```
-    * ```webresources.prefix= "paz_"```
-4. Add _```New Item```_ [```7. JavaScript Form```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-Form-Item-Template) to **```entities```** folder of **```Paz.LuckeyMonkey.WebResource```** project
+    * ```webresources.solution = "LuckeyMonkey"```
+    * ```webresources.prefix = "paz_"```
+4. Open file **```PL.DynamicsCrm.DevKit.json```** by Notepad and edit
+    * ```SolutionPrefix = "paz_"```
+5. Add _```New Item```_ [```7. JavaScript Form```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-Form-Item-Template) to **```entities```** folder of **```Paz.LuckeyMonkey.WebResource```** project
     * A popup form _```Add new Js Form Class```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * After connected _```PL.DynamicsCrm.DevKit```_ loaded all entities and bind to dropdown _```Entity```_
     * Select **```Lead```** in the _```Entity```_ then click **```Load Forms```** button
     * Select **```Lead```** in the list checkbox (This list load all forms **```Lead```**)
     * Click **```OK```**
-5. _```PL.DynamicsCrm.DevKit```_ created **```3```** JavaScript files
-      * **```Lead.js```** write your JavaScript code here, **deploy** this file to Dynamics 365
-      * **```Lead.form.js```** _**DON'T**_ changes this file, it will be lost when you re-generate, **deploy** this file to Dynamics 365
-      * **```Lead.intellisense.js```** _**DON'T**_ changes this file, it will be lost when you re-generate. _**DON'T**_ **deploy** this file to Dynamics 365
-6. If you are using **```Visual Studio 2017```** please **```turn off```** **```Enable the new JavaScript language service```** in the **```Tools```** -> **```Options```** -> **```Text Editor```** -> **```JavaScript/TypeScript```** -> **```Language Service```** and restart **```Visual Studio```**
-7. Open **```Lead.js```** and begin coding the task.
+6. _```PL.DynamicsCrm.DevKit```_ created **```3```** JavaScript files
+      * **```Lead.js```** write your JavaScript code here, **```deploy```** this file to Dynamics 365
+      * **```Lead.form.js```** _**```DON'T```**_ changes this file, it will be lost when you re-generate, **```deploy```** this file to Dynamics 365
+      * **```Lead.intellisense.js```** _**```DON'T```**_ changes this file, it will be lost when you re-generate. _**```DON'T```**_ **```deploy```** this file to Dynamics 365
+7. If you are using **```Visual Studio 2017```** please **```turn off```** **```Enable the new JavaScript language service```** in the **```Tools```** -> **```Options```** -> **```Text Editor```** -> **```JavaScript/TypeScript```** -> **```Language Service```** and restart **```Visual Studio```**
+8. Open **```Lead.js```** and begin coding the task.
 ```javascript
 ///<reference path='Lead.intellisense.js' />
 var formLead = (function () {
@@ -52,8 +54,8 @@ var formLead = (function () {
 	}
 	function PhoneAddOnChange(executionContext) {
 	    var form = new LuckeyMonkey.FormLead(executionContext);
-	    if (form.Body.Telephone1.Value !== null &&
-            form.Body.MobilePhone.Value !== null) {
+	    if (form.Body.Telephone1.Value !== null ||
+                form.Body.MobilePhone.Value !== null) {
 	        form.Body.Telephone1.RequiredLevel = OptionSet.FieldRequiredLevel.Required;
 	        form.Body.MobilePhone.RequiredLevel = OptionSet.FieldRequiredLevel.Required;
 	    }
@@ -68,9 +70,17 @@ var formLead = (function () {
 	};
 })();
 ```
-8. Open **```Lead Form```** design. Click **```Form Properties```** 
+9. Open **```Lead Form```** design. Click **```Form Properties```** 
     * Add library: **```paz_/entities/Lead.form.js```** to section: **```Form Libraries```**
     * Add library: **```paz_/entities/Lead.js```** to section: **```Form Libraries```**
-    * In the section **```Event Handlers```**, **```Form```** selected in the **```Control dropbox```**
     * Add function **```formLead.OnLoad```** of library **```paz_/entities/Lead.js```** to section **```Event Handlers```**. Make sure you checked **```Pass execution context as first parameter```**
-9. Save then Publish form
+10. **```Save```** then **```Publish```** form
+11. Go to Dynamics 365, create/edit **```Lead```** and check your task
+12. Check-in all files to your source control
+13. You finished this tutorial
+## Summary
+This tutorial, you know howto
+* Add [```5. C# WebResource Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/WebResource-Project-Template)
+* Add [```7. JavaScript Form```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-Form-Item-Template)
+* Config _```PL.DynamicsCrm.DevKit.Cli.json```_ for **```WebResource```** project
+* Config _```PL.DynamicsCrm.DevKit.json```_ for **```deploy```** **```javascript```** from **```Visual Studio```**
