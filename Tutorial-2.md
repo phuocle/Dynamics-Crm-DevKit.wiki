@@ -1,28 +1,28 @@
 # Task
-Create Unit Test project for plugin: **```Wooow.Kool.Plugin.Account```**
+Create Unit Test project for plugin: **```Paz.LuckeyMonkey.Plugin.Lead```**
 # Coding
-1. Add ```PL.DynamicsCrm.DevKit``` > [```26. C# ProxyTypes Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/ProxyTypes-Project-Template) to your solution.
-    * Project used **```FakeXrmEasy```**
-    * A popup form opened.
-    * Select saved connection or create new connection.
+1. Add _```New Project```_  [```9. C# ProxyTypes Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/ProxyTypes-Project-Template) to your solution
+    * A popup form _```Add new Proxy Types Project```_ opened
+    * Click button **```><```** to create/select a Dynamics 365 connection
+    * After connected, click **```OK```**
+    * _```PL.DynamicsCrm.DevKit```_ created project name: **```Paz.LuckeyMonkey.ProxyTypes```**
+2. Rebuild solution to restore **```NuGet```** packages
+3. **```Execute File```** **```run.bat```** of **```Paz.LuckeyMonkey.ProxyTypes```** project, waiting **```CrmSvcUtil```** generate code to **```GeneratedCode.cs```** file.
+4. Rebuild solution without errors
+5. Add _```New Project```_ [```6. C# Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Test-Project-Template) to your solution
+    * A popup form _```Add new Test Project```_ opened
+    * Dropdown list all available projects test
+    * Select **```Paz.LuckeyMonkey.Plugin.Lead```**
     * Click **```OK```**
-    * ```PL.DynamicsCrm.DevKit``` created project name: **```Wooow.Kool.ProxyTypes```**
-2. Rebuild solution to restore **```NuGet```** packages and check solution rebuild all succeeded.
-3. Open command-line, go to **```Wooow.Kool.ProxyTypes```** folder, then run run.bat and waiting **```CrmSvcUtil```** generate code to **```GeneratedCode.cs```** file.
-4. Rebuild solution without errors.
-5. Add ```PL.DynamicsCrm.DevKit``` > [```16. C# Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Test-Project-Template) to your solution.
-    * A popup form opened.
-    * Dropdown list all available projects test.
-    * Select **```Wooow.Kool.Plugin.Account```**
-    * Click **```OK```**
-    * ```PL.DynamicsCrm.DevKit``` created test project name: **```Wooow.Kool.Plugin.Account.Test```**
-6. Add ```PL.DynamicsCrm.DevKit``` > [```11. C# Test Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Item-Template) to **```Wooow.Kool.Plugin.Account.Test```** project. 
-    * A popup form opened.
+    * _```PL.DynamicsCrm.DevKit```_ created test project name: **```Paz.LuckeyMonkey.Plugin.Lead.Test```**
+6. Rebuild solution to restore **```NuGet```** packages
+7. Add _```New Item```_ [```5. C# Test Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Item-Template) to **```Paz.LuckeyMonkey.Plugin.Lead.Test```** project
+    * A popup form _```Add new Test CLass```_ opened
     * Dropdown list all available test class
-    * Select **```PreAccountCreateSynchronous```**
+    * Select **```PreLeadCreateSynchronous```**
     * Click **```OK```**
-    * ```PL.DynamicsCrm.DevKit``` created test class: **```PreAccountCreateSynchronousTest```**
-7. Rebuild solution without errors.
+    * _```PL.DynamicsCrm.DevKit```_ created test class: **```PreLeadCreateSynchronousTest```**
+7. Rebuild solution without errors
 8. Open **```Test Explorer```** window and **```Run All```** tests.
     * 4 passed tests.
     * 1 failed test.
