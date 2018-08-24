@@ -44,15 +44,29 @@
     * Click **```OK```** and waiting, 2 files generated
       * **```Lead.cs```** you can edit/update your code here because it is a partial class.
       * **```Lead.generated.cs```** _**DON'T**_ changes this file, it will be lost when you re-generate **```Lead```** entity
-13. Back to class: **```PreLeadCreateSynchronous```** and beginning code
-    * Go to line 61 and code here
+13. Back to class: **```PreLeadCreateSynchronous```** and edit code like bellow
 ```csharp
-//YOUR PLUGIN-CODE GO HERE
-var target = (Entity)context.InputParameters["Target"];
-var lead = new Shared.Entities.Lead(target);
-if (lead.Subject != null)
+private void ExecutePlugin(IPluginExecutionContext context, IOrganizationServiceFactory serviceFactory, IOrganizationService service, ITracingService tracing)
 {
-    lead.Subject = lead.Subject.ToUpper();
+    //var target = (???)context.InputParameters["Target"];
+    //var preEntity = (Entity)context.PreEntityImages["PreImage"];
+    //var postEntity = (Entity)context.PreEntityImages["PostImage"];
+    //YOUR PLUGIN-CODE GO HERE
+    LeadSubjectAlwaysUppercase(context, service, tracing);            
+}
+
+private void LeadSubjectAlwaysUppercase(IPluginExecutionContext context, IOrganizationService service, ITracingService tracing)
+{
+    Debugger.Trace(tracing, "BEGIN LeadSubjectAlwaysUppercase");
+
+    var target = (Entity)context.InputParameters["Target"];
+    var lead = new Shared.Entities.Lead(target);
+    if (lead.Subject != null)
+    {
+        lead.Subject = lead.Subject.ToUpper();
+    }
+
+    Debugger.Trace(tracing, "END LeadSubjectAlwaysUppercase");
 }
 ```
 **```Note```** You can replace **```Target```** with **```InputParameters```** that _```PL.DynamicsCrm.DevKit```_ created comment above to get an other **```InputParameters```**
