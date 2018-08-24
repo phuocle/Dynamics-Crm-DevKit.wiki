@@ -21,7 +21,7 @@
     * Click **```OK```**
     * _```PL.DynamicsCrm.DevKit```_ created plugin project name: **```Paz.LuckeyMonkey.Plugin.Lead```**
 4. Rebuild solution to restore _```NuGet```_ packages
-5. Add _```New Item```_ [```2. C# Plugin Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template) to **```Paz.LuckeyMonkey.Plugin.Lead```** project
+5. Add _```New Item```_ [```02. C# Plugin Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template) to **```Paz.LuckeyMonkey.Plugin.Lead```** project
     * A popup form opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * _```PL.DynamicsCrm.DevKit```_ load all messages plugin for entity **```Lead```** and bind to dropdown _```Message```_
@@ -36,7 +36,7 @@
 9. Rebuild solution then **```right-click```** on **```deploy.bat```** of project **```Paz.LuckeyMonkey.Plugin.Lead```** then select **```Execute file```** and waiting _```PL.DynamicsCrm.DevKit.Cli```_ deploy to Dynamics 365
 10. Open **```Plugin Registration Tool```** and verify plugin deployed
 11. Open Dynamics 365 solution **```LuckeyMonkey```** and verify plugin **```Paz.LuckeyMonkey.Plugin.Lead```** added to **``` Plug-in Assemblies```** node, step **```Paz.LuckeyMonkey.Plugin.Lead.PreLeadCreateSynchronous```** added to **``` Sdk Message Processing Steps```** node
-12. Add _```New Item```_ [```1. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) to **```Entities```** folder of **```Paz.LuckeyMonkey.Shared```** project.
+12. Add _```New Item```_ [```01. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) to **```Entities```** folder of **```Paz.LuckeyMonkey.Shared```** project.
     * A popup form opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * After connected _```PL.DynamicsCrm.DevKit```_ load all entities and bind to dropdown _```Class```_
@@ -79,6 +79,6 @@ private void LeadSubjectAlwaysUppercase(IPluginExecutionContext context, IOrgani
 This tutorial, you know howto
 * Add [```10. C# Shared Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Shared-Project-Template)
 * Add [```03. C# Plugin Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Plugin-Project-Template)
-* Add [```1. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template)
-* Add [```2. C# Plugin Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template)
+* Add [```01. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template)
+* Add [```02. C# Plugin Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template)
 * Config _```PL.DynamicsCrm.DevKit.Cli.json```_ for **```Plugins```**
