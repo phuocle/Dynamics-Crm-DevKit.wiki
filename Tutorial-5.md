@@ -234,10 +234,11 @@ namespace Paz.LuckeyMonkey.Workflow
 **```NOTED```** You should add these [```01. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) class: **```ActivityParty```**, **```Email```**, **```Template```** to **```Entities```** folder of **```Paz.LuckeyMonkey.Shared```** project
 
 3. Run **```deploy.bat```** of project **```Paz.LuckeyMonkey.Workflow```**
-### Real-time workflow
-1. Goto Dynamics 365 and create a **```real-time workflow```** to use 2 custom workflow
-2. Check-in all files to your source control
-3. You finished this tutorial
+### Dynamics 365 Real-time workflow
+1. Create an _```email template type```_: **```Lead```** with _```Title```_: **```Lead - New Lead```** 
+2. Create a _```real-time workflow```_ name **```Lead - New Lead```** to use 2 custom workflow
+3. Check-in all files to your source control
+4. You finished this tutorial
 ## Summary
 This tutorial, you know howto
 * Add [```04. C# Workflow Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Workflow-Project-Template)
