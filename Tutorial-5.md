@@ -79,6 +79,7 @@
     }
 ```
 **```NOTED```** Remember to use [View-FetchXML](https://github.com/phuocle/View-FetchXML) to copy/paste code
+
 6. Open file **```PL.DynamicsCrm.DevKit.Cli.json```** by Notepad and edit these information in section: **```workflows.profile = "DEBUG"```**
     * ```workflows.solution = "LuckeyMonkey"```
     * ```workflows.includefiles = "Paz.LuckeyMonkey.*.dll"```
