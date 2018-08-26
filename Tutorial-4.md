@@ -1,54 +1,17 @@
 # Task
-* Create Unit Test project for custom workflow: **```Wooow.Kool.Workflow.Contact```**
+* Create Javascript Unit Test for project **```Paz.LuckeyMonkey.WebResource```**
+# Prerequisites
+* Finish [Tutorial 1: Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
+* Finish [Tutorial 2: Unit Test Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)
+* Finish [Tutorial 3: WebResource](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3)
 # Coding
-> This is your exercise.
-
-```csharp
-[TestClass]
-public class WooowKoolWorkflowContact_ValidateRegexTest
-{
-    public static XrmFakedContext Context { get; set; }
-    public static XrmFakedWorkflowContext WorkflowContext { get; set; }
-
-    [ClassInitialize()]
-    public static void ClassInit(TestContext context)
-    {
-        Context = new XrmFakedContext();
-        WorkflowContext = Context.GetDefaultWorkflowContext();
-    }
-
-    [TestMethod]
-    public void WooowKoolWorkflowContact_ValidateRegex_Return_True()
-    {
-        //setup 
-        var inputs = new Dictionary<string, object>() {
-            { "StringToValidate", "334-867-5309" },
-            { "MatchPattern", @"^[2-9]\d{2}-\d{3}-\d{4}$" }
-        };
-        //run
-        var result = Context.ExecuteCodeActivity<WooowKoolWorkflowContact_ValidateRegex>(WorkflowContext, inputs);
-
-        //result
-        Assert.AreEqual(result["Valid"], "1");
-    }
-
-    [TestMethod]
-    public void WooowKoolWorkflowContact_ValidateRegex_Return_False()
-    {
-        //setup 
-        var inputs = new Dictionary<string, object>() {
-            { "StringToValidate", "A334-867-5309" },
-            { "MatchPattern", @"^[2-9]\d{2}-\d{3}-\d{4}$" }
-        };
-        //run
-        var result = Context.ExecuteCodeActivity<WooowKoolWorkflowContact_ValidateRegex>(WorkflowContext, inputs);
-
-        //result
-        Assert.AreEqual(result["Valid"], "0");
-    }
-}
-```
-
-Your **```Solution Explorer```** after you finished this tutorial
-
-![Finished Tutorial 4](https://github.com/phuocle/Dynamics-Crm-DevKit/blob/master/wiki/images/tutorials/4/finished.png)
+1. Add _```New Item```_ [```09. JavaScript Test```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-Test-Item-Template) to **```test```** folder of **```Paz.LuckeyMonkey.WebResource```** project
+    * A popup form _```Add new Js Test Class```_ opened
+    * Click button **```><```** to create/select a Dynamics 365 connection
+    * After connected _```PL.DynamicsCrm.DevKit```_ loaded all entities and bind to dropdown _```Entity```_
+    * Select **```Lead```** in the _```Entity```_
+    * Click **```OK```**
+2. _```PL.DynamicsCrm.DevKit```_ created **```Lead.test.js```** file under folder **```test```**
+3. Rebuild solution to restore **```NuGet```** packages
+4. Make sure you have **```node_modules```** in the project **```Paz.LuckeyMonkey.WebResource```**, if **```NOT```** you should run **```npm install```** in the **```Command Windows Promt```** of the project folder **```Paz.LuckeyMonkey.WebResource```**
+5. 
