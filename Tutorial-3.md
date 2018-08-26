@@ -28,7 +28,7 @@
       * **```Lead.form.js```** _**```DON'T```**_ changes this file, it will be lost when you re-generate, **```deploy```** this file to Dynamics 365
       * **```Lead.intellisense.js```** _**```DON'T```**_ changes this file, it will be lost when you re-generate. _**```DON'T```**_ **```deploy```** this file to Dynamics 365
 7. If you are using **```Visual Studio 2017```** please **```turn off```** **```Enable the new JavaScript language service```** in the **```Tools```** -> **```Options```** -> **```Text Editor```** -> **```JavaScript/TypeScript```** -> **```Language Service```** and restart **```Visual Studio```**
-8. Open **```Lead.js```** and begin coding the task.
+8. Open **```Lead.js```** and begin coding. Please **```DON'T```** copy/paste code. Try **```typing```** to get **```intellisense```** that _```PL.DynamicsCrm.DevKit```_ support
 ```javascript
 ///<reference path='Lead.intellisense.js' />
 var formLead = (function () {
