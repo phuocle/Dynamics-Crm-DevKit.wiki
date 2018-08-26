@@ -16,8 +16,7 @@
     * _```Name```_: **```function```**, _```Type```_: **```String```**, _```Required```_: **```Required```**, _```Direction```_: **```Input```**
     * _```Name```_: **```jsonInput```**, _```Type```_: **```String```**, _```Required```_: **```Optional```**, _```Direction```_: **```Input```**
     * _```Name```_: **```jsonOutput```**, _```Type```_: **```String```**, _```Required```_: **```Required```**, _```Direction```_: **```Output```**
-
-1. Add _```New Project```_ [```02. C# Custom Action Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Custom-Action-Project-Template) to solution.
+2. Add _```New Project```_ [```02. C# Custom Action Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Custom-Action-Project-Template) to solution.
     * A popup form _```Add new Custom Action Project```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * Keep the text box _```Project Name```_ empty
@@ -25,12 +24,12 @@
     * Select **```4.5.2```** in the _```.Net version```_     
     * Click **```OK```**
     * _```PL.DynamicsCrm.DevKit```_ created workflow project name: **```Paz.LuckeyMonkey.CustomAction```**
-2. Rebuild solution to restore _```NuGet```_ packages
-3. Add _```New Item```_ [```04. C# Custom Action Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Custom-Action-Item-Template) to **```Paz.LuckeyMonkey.CustomAction```** project
+3. Rebuild solution to restore _```NuGet```_ packages
+4. Add _```New Item```_ [```04. C# Custom Action Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Custom-Action-Item-Template) to **```Paz.LuckeyMonkey.CustomAction```** project
     * A popup form opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * After connected _```PL.DynamicsCrm.DevKit```_ loaded all entities and bind to dropdown _```Message```_
     * Select **```paz_Ajax```**
     * Click **```OK```**
     * _```PL.DynamicsCrm.DevKit```_ created custom action class: **```PostNonepaz_AjaxSynchronous```**
-4. 
+5. 
