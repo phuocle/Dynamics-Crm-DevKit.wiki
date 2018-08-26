@@ -31,8 +31,8 @@ All projects of tutorials should be add to solution **Paz.LuckeyMonkey.sln**
 
 * [[Tutorial 1: Plugin|Tutorial-1]]
 * [[Tutorial 2: Unit Test Plugin|Tutorial-2]]
-* [[Tutorial 3: Custom Workflow|Tutorial-3]]
-* [[Tutorial 4: Unit Test Custom Workflow|Tutorial-4]]
+* [[Tutorial 3: WebResource|Tutorial-3]]
+* [[Tutorial 4: Unit Test WebResource|Tutorial-4]]
 * [[Tutorial 5: Custom Action|Tutorial-5]]
 * [[Tutorial 6: Unit Test Custom Action|Tutorial-6]]
 * [[Tutorial 7: WebResource|Tutorial-7]]
