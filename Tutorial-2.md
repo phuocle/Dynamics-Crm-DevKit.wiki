@@ -1,5 +1,5 @@
 # Task
-* Create Unit Test project for plugin: **```Paz.LuckeyMonkey.Plugin.Lead```**
+* Create Unit Test Plugin
 # Prerequisites
 * Finish [Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 # Coding
