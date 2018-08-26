@@ -9,6 +9,7 @@
 ### Break down tasks
 * A custom workflow get all team members of the current user belong to teams (Custom workflow: **```RetrieveUsers```**)
 * A custom workflow send email with email template for all team members of current record (Custom workflow **```SendUsersMail```**)
+* Create a **```real-time workflow```** when **```Lead create```** and use 2 custom workflow **```RetrieveUsers```**, **```SendUsersMail```**
 ### RetrieveUsers
 1. Add _```New Project```_ [```04. C# Workflow Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Workflow-Project-Template) to solution.
     * A popup form _```Add new Workflow Project```_ opened
@@ -128,7 +129,7 @@ namespace Paz.LuckeyMonkey.Workflow
 
         private void ExecuteWorkflow(CodeActivityContext executionContext, IWorkflowContext workflowContext, IOrganizationServiceFactory serviceFactory, IOrganizationService service, ITracingService tracing)
         {
-            Debugger.Trace(tracing, "Begin Execute Workflow: SendMail");
+            Debugger.Trace(tracing, "Begin Execute Workflow: SendUsersMail");
             //YOUR CUSTOM-WORKFLOW-CODE GO HERE
             var templateId = GetTemplateId(executionContext, service);
             if (templateId == Guid.Empty) return;
@@ -157,9 +158,9 @@ namespace Paz.LuckeyMonkey.Workflow
                     TrackingToken = $"[CRM-TRACKING]-{objectId}",
                     IssueSend = true
                 };
-                //service.Execute(sendRequest);
+                service.Execute(sendRequest);
             }
-            Debugger.Trace(tracing, "End Execute Workflow: SendMail");
+            Debugger.Trace(tracing, "End Execute Workflow: SendUsersMail");
         }
 
         private List<ActivityParty> GetToEmail(CodeActivityContext executionContext)
@@ -231,3 +232,14 @@ namespace Paz.LuckeyMonkey.Workflow
 }
 ```
 **```NOTED```** You should add these [```01. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) class: **```ActivityParty```**, **```Email```**, **```Template```** to **```Entities```** folder of **```Paz.LuckeyMonkey.Shared```** project
+
+3. Run **```deploy.bat```** of project **```Paz.LuckeyMonkey.Workflow```**
+### Real-time workflow
+1. Goto Dynamics 365 and create a **```real-time workflow```** to use 2 custom workflow
+2. Check-in all files to your source control
+3. You finished this tutorial
+## Summary
+This tutorial, you know howto
+* Add [```04. C# Workflow Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Workflow-Project-Template)
+* Add [```03. C# Workflow Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Workflow-Item-Template)
+* Config _```PL.DynamicsCrm.DevKit.Cli.json```_ for **```Workflows```**
