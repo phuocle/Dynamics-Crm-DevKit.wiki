@@ -5,7 +5,7 @@ A service provider **Paz** implement a project **LuckeyMonkey** with these requi
 3. When creating/editing lead, if user enter Business Phone they should be enter Mobile Phone too and vice versa. Otherwise, 2 fields can be blank ([Tutorial 3](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3))
 4. When lead created, send an email (with an email template) notification to all team members of the current user belong to teams ([Tutorial 5](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-5))
 5. Lead can qualify by a user who has security role: "Qualify Lead" ([Tutorial 6](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-6))
-6. Qualify lead don't create Opportunity, create Account and move to Account page after success qualified
+6. Qualify lead don't create Opportunity, create Account and move to Account page after success qualified ([Tutorial 7](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-7))
 7. Lead have 3 custom fields: LEAD_FIELD1, LEAD_FIELD2, LEAD_FIELD3 mapping correspond with 3 custom fields: ACC_FIELD1, ACC_FIELD2, ACC_FIELD3 in Account. When lead qualified, make sure 3 custom fields should copy from lead to account
 7. When a lead qualified, send an email (with an email template) notification to all team members of the current user belong to teams
 
@@ -36,12 +36,12 @@ A service provider **Paz** implement a project **LuckeyMonkey** with these requi
 * [[Tutorial 4: Unit Test WebResource|Tutorial-4]]
 * [[Tutorial 5: Custom Workflow|Tutorial-5]]
 * [[Tutorial 6: WebApiClient|Tutorial-6]]
-
+* [[Tutorial 7: Custom Action|Tutorial-7]]
 
 
 aaa
 
-* [[Tutorial 7: WebResource|Tutorial-7]]
+
 * [[Tutorial 8: Update Plugin|Tutorial-8]] from [[Tutorial 1: Plugin|Tutorial-1]]
 * [[Tutorial 9: Update Unit Test Plugin|Tutorial-9]] from [[Tutorial 2: Unit Test Plugin|Tutorial-2]]
 * [[Tutorial 10: Update WebResource|Tutorial-10]] from [[Tutorial 7: WebResource|Tutorial-7]]
