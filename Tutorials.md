@@ -3,7 +3,7 @@ A service provider **Paz** implement a project **LuckeyMonkey** with these requi
 1. Lead can be import by Excel file and make sure the topic always uppercase after lead imported ([Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1))
 2. When creating lead, topic field always uppercase. But when editing, it cannot edit ([Tutorial 3](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3))
 3. When creating/editing lead, if user enter Business Phone they should be enter Mobile Phone too and vice versa. Otherwise, 2 fields can be blank ([Tutorial 3](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3))
-4. When lead created, send an email (with an email template) notification to all team members of the current user belong to teams
+4. When lead created, send an email (with an email template) notification to all team members of the current user belong to teams ([Tutorial 5](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-5))
 5. Lead can qualify by a user who has security role: "Qualify Lead"
 6. Qualify lead don't create Opportunity, create Account and move to Account page after success qualified
 7. Lead have 3 custom fields: LEAD_FIELD1, LEAD_FIELD2, LEAD_FIELD3 mapping correspond with 3 custom fields: ACC_FIELD1, ACC_FIELD2, ACC_FIELD3 in Account. When lead qualified, make sure 3 custom fields should copy from lead to account
