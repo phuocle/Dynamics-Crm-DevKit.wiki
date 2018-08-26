@@ -22,6 +22,7 @@ A service provider **Paz** implement a project **LuckeyMonkey** with these requi
 * Solution Name: **LuckeyMonkey** (reference to **PAZ** publisher)
 * Download managed solution: [ViewFetchXML_1_2_managed.zip](https://github.com/phuocle/View-FetchXML/blob/master/Solutions/ViewFetchXML_1_2_managed.zip) and install to your Dynamics 365 Trial
 * Download and install [NodeJs](https://nodejs.org/en/download/)
+* Download and install Chrome Extensions [Dynamics CRM Power Pane](https://chrome.google.com/webstore/detail/dynamics-crm-power-pane/eadknamngiibbmjdfokmppfooolhdidc)
 # Setup Visual Studio 2015 or 2017
 * Create a blank solution **Paz.LuckeyMonkey.sln**
 
