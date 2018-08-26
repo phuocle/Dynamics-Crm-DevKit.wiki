@@ -1,5 +1,5 @@
 # Task
-* Create Javascript Unit Test for project **```Paz.LuckeyMonkey.WebResource```**
+* Create Javascript Unit Test WebResource
 # Prerequisites
 * Finish [Tutorial 1: Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 * Finish [Tutorial 2: Unit Test Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)
