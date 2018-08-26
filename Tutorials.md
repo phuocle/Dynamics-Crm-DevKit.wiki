@@ -10,29 +10,34 @@ A service provider **Paz** implement a project **LuckeyMonkey** with these requi
 7. When a lead qualified, send an email (with an email template) notification to all team members of the current user belong to teams
 
 # And
-1. Javascript code should have a unit test
-2. C# code should have a unit test ([Tutorial 2](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2))
-3. Unit test should passed and code coverage >= 90%
-4. It better, if team has UI automation test and passed
-5. It better, if team has DevOps for CI/CD
+1. Unit test for Javascript code ([Tutorial 4](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-4))
+2. Unit test for C# code  ([Tutorial 2](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2))
+4. UI automation test
+5. DevOps for CI/CD
 
-# Setup Dynamics 365 Crm
+# Setup environments
+### Dynamics 365
 * A default Dynamics 365 Trial instance
 * Publisher: **PAZ** - prefix: **paz_** - Option Value Prefix: **50,000**
 * Solution Name: **LuckeyMonkey** (reference to **PAZ** publisher)
 * Download managed solution: [ViewFetchXML_1_2_managed.zip](https://github.com/phuocle/View-FetchXML/blob/master/Solutions/ViewFetchXML_1_2_managed.zip) and install to your Dynamics 365 Trial
+### Visual Studio
+* Download and install Visual Studio extensions: [Chutzpah Test Runner Context Menu Extension](https://marketplace.visualstudio.com/items?itemName=vs-publisher-2795.ChutzpahTestRunnerContextMenuExtension)
+* Download and install Visual Studio extensions: [Chutzpah Test Adapter for the Test Explorer](https://marketplace.visualstudio.com/items?itemName=vs-publisher-2795.ChutzpahTestAdapterfortheTestExplorer)
+* Create a blank solution **Paz.LuckeyMonkey.sln**
+### Windows tools
+* Download and install [XrmToolBox](https://www.xrmtoolbox.com/)
 * Download and install [NodeJs](https://nodejs.org/en/download/)
 * Download and install Chrome Extensions [Dynamics CRM Power Pane](https://chrome.google.com/webstore/detail/dynamics-crm-power-pane/eadknamngiibbmjdfokmppfooolhdidc)
-# Setup Visual Studio 2015 or 2017
-* Create a blank solution **Paz.LuckeyMonkey.sln**
-
 # Tutorials
-All projects of tutorials should be add to solution **Paz.LuckeyMonkey.sln**
-
 * [[Tutorial 1: Plugin|Tutorial-1]]
 * [[Tutorial 2: Unit Test Plugin|Tutorial-2]]
 * [[Tutorial 3: WebResource|Tutorial-3]]
 * [[Tutorial 4: Unit Test WebResource|Tutorial-4]]
+
+sdfs
+
+
 * [[Tutorial 5: Custom Action|Tutorial-5]]
 * [[Tutorial 6: Unit Test Custom Action|Tutorial-6]]
 * [[Tutorial 7: WebResource|Tutorial-7]]
