@@ -11,7 +11,7 @@
 2. Add function **```hasRole```** and return **```HasRole```**. Please **```DON'T```** copy/paste code. Try **```typing```** to get **```intellisense```** that _```PL.DynamicsCrm.DevKit```_ support. And remember to use [View-FetchXML](https://github.com/phuocle/View-FetchXML) to copy/paste Javascript code
 ```javascript
 ...
-function hasRole(role) {
+    function hasRole(role) {
 	    var fetchData = {
 	        name: role
 	    };
