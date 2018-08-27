@@ -220,4 +220,15 @@ This tutorial is the combine of these tutorials: [5](https://github.com/phuocle/
 ...
 ```
 **```NOTED```** Please **```DON'T```** copy/paste code. Try **```typing```** to get **```intellisense```** that _```PL.DynamicsCrm.DevKit```_ support
+
 2. Right-click on Visual Studio of file **```Lead.js```** then select **```PL.DynamicsCrm.DevKit - Publish WebResource```** and waiting _```PL.DynamicsCrm.DevKit```_ deploy **```Lead.js```** to Dynamics 365
+3. Run **```deploy.bat```** of project **```Paz.LuckeyMonkey.Workflow```**
+### Dynamics 365 Real-time workflow
+1. Create an _```email template type```_: **```Lead```** with _```Title```_: **```Lead - Qualified Lead```** 
+2. Create a _```real-time workflow```_ name **```Lead - Qualified Lead```** to use 2 custom workflow **```Paz.LuckeyMonkey.Workflow.RetrieveUsers```** and **```Paz.LuckeyMonkey.Workflow.SendUsersMail```**
+## Test
+* 
+## Summary
+This tutorial, you know howto
+* Use simple **```Ribbon Workbench```**
+* Form **```Javascript```** call **```Custom Action```** to Dynamics 365
