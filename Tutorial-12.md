@@ -11,6 +11,7 @@
 * Finish [Tutorial 8: Plugin and Unit Test Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-8)
 * Finish [Tutorial 9: Qualify Lead](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-9)
 * Finish [Tutorial 10: Unit Test Custom Workflow](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-10)
+* Finish [Tutorial 11: Unit Test Custom Action](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-11)
 # Coding
 1. Add _```New Project```_ [```08. C# Ui Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Ui-Test-Project-Template) to your solution
     * A popup form _```Add new Test Project```_ opened
