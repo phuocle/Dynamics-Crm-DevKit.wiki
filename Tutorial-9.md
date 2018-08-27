@@ -200,8 +200,7 @@ This tutorial is the combine of these tutorials: [5](https://github.com/phuocle/
 	        "jsonInput": jsonInput
 	    };
 	    var res = WebApiClient.Execute(req);
-	    var outputJson = res.output;
-	    var output = JSON.parse(outputJson);
+	    var output = JSON.parse(res.jsonOutput);
 	    if (output.Status) {
 	        form.Utility.OpenForm({
 	            entityName: "account",
