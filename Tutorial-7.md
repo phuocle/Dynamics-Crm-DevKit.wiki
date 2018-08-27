@@ -32,4 +32,72 @@
     * Select **```paz_Ajax```**
     * Click **```OK```**
     * _```PL.DynamicsCrm.DevKit```_ created custom action class: **```PostNonepaz_AjaxSynchronous```**
-5. 
+5. Edit **```ExecuteCustomAction```** like bellow
+```CSharp
+        private ParameterCollection ExecuteCustomAction(IPluginExecutionContext context, IOrganizationServiceFactory serviceFactory, IOrganizationService service, ITracingService tracing)
+        {
+            var outputs = new ParameterCollection();
+            //YOUR CUSTOM ACTION BEGIN HERE
+            var function = (string)context.InputParameters["function"];
+            var jsonInput = (string)context.InputParameters["jsonInput"];
+            var @return = string.Empty;
+            switch (function)
+            {
+                case "QualifyLead":
+                    var qualifyLead = new QualifyLead();
+                    @return = qualifyLead.Do(context, service, tracing, jsonInput);
+                    break;
+            }
+            outputs.Add(new KeyValuePair<string, object>("jsonOutput", @return));
+            return outputs;
+        }
+```
+6. Class **```QualifyLead```**
+```CSharp
+    public class QualifyLead
+    {
+        private class InputQualifyLead
+        {
+            public string LeadId { get; set; }
+        }
+
+        private class OutputQualifyLead
+        {
+            public string AccountId { get; set; }
+            public bool Status { get; set; }
+        }
+
+        internal string Do(IPluginExecutionContext context, IOrganizationService service, ITracingService tracing, string jsonInput)
+        {
+            //Parse jsonInputto strong type InputQualifyLead
+            var input = SimpleJson.DeserializeObject<InputQualifyLead>(jsonInput);
+            //Call request QualifyLead
+            var request = new QualifyLeadRequest()
+            {
+                CreateAccount = true,
+                CreateOpportunity = false,
+                CreateContact = true,
+                LeadId = new EntityReference(Lead.EntityLogicalName, Guid.Parse(input.LeadId)),
+                Status = new OptionSetValue((int)StatusCode.Qualified)
+            };
+            var response = (QualifyLeadResponse)service.Execute(request);
+            var account = response.CreatedEntities.FirstOrDefault(r => r.LogicalName == Account.EntityLogicalName);
+            //Prepare output and Serialize to jsonOutput
+            var output = new OutputQualifyLead
+            {
+                Status = account != null,
+                AccountId = account?.Id.ToString()
+            };
+            return SimpleJson.SerializeObject(output);
+        }
+    }
+```
+**```NOTED```** You should add [```01. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) class: **```Account```** to **```Entities```** folder of **```Paz.LuckeyMonkey.Shared```** project
+
+7. Run **```deploy.bat```** of project **```Paz.LuckeyMonkey.CustomAction```**
+8. Check-in all files to your source control
+9. You finished this tutorial
+## Summary
+This tutorial, you know howto
+* Add [```02. C# Custom Action Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Custom-Action-Project-Template)
+* Add [```04. C# Custom Action Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Custom-Action-Item-Template)
