@@ -156,3 +156,11 @@
         }
     }
 ```
+6. Run **```Unit Test```** and **```passed```**
+7. Check-in all files to your source control
+8. You finished this tutorial
+## Summary
+This tutorial, you know howto
+* Add [```08. C# Ui Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Ui-Test-Project-Template)
+* Add [```06. C# Test Ui Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Ui-Item-Template)
+* Edit **```App.config```**
