@@ -11,8 +11,8 @@ A service provider **Paz** implement a project **LuckeyMonkey** with these requi
 
 # And
 1. Unit test for Javascript code ([Tutorial 4](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-4))
-2. Unit test for C# code  ([Tutorial 2](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2))
-4. UI automation test
+2. Unit test for C# code  ([Tutorial 2](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)), ([Tutorial 10](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-10)), ([Tutorial 11](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-11))
+4. UI automation test ([Tutorial 12](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-12))
 5. DevOps for CI/CD
 
 # Setup environments
