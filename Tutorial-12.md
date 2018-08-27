@@ -157,6 +157,8 @@
         }
     }
 ```
+**```NOTED```** You should add [```01. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) class: **```Contact```** to **```Entities```** folder of **```Paz.LuckeyMonkey.Shared```** project
+
 6. Run **```Unit Test```** and **```passed```**
 7. Check-in all files to your source control
 8. You finished this tutorial
