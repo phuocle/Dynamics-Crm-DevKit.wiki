@@ -7,7 +7,7 @@ A service provider **Paz** implement a project **LuckeyMonkey** with these requi
 5. Lead can qualify by a user who has security role: "Qualify Lead" ([Tutorial 6](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-6))
 6. Qualify lead don't create Opportunity, create Account and move to Account page after success qualified ([Tutorial 7](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-7))
 7. Lead have 3 custom fields: LEAD_FIELD1, LEAD_FIELD2, LEAD_FIELD3 mapping correspond with 3 custom fields: ACC_FIELD1, ACC_FIELD2, ACC_FIELD3 in Account. When lead qualified, make sure 3 custom fields should copy from lead to account ([Tutorial 8](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-8))
-7. When a lead qualified, send an email (with an email template) notification to all team members of the current user belong to teams ([Tutorial 9](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-9))
+8. When a lead qualified, send an email (with an email template) notification to all team members of the current user belong to teams ([Tutorial 9](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-9))
 
 # And
 1. Unit test for Javascript code ([Tutorial 4](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-4))
