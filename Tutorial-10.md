@@ -97,8 +97,12 @@
         }
     }
 ```
-4. Check-in all files to your source control
-5. You finished this tutorial
+4. Add _```New Item```_ [```05. C# Test Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Item-Template) **```SendUsersMailTest```** to **```Paz.LuckeyMonkey.Workflow.Test```** project
+5. Edit **```SendUsersMailTest.cs```**
+```CSharp
+```
+6. Check-in all files to your source control
+7. You finished this tutorial
 ## Summary
 This tutorial, you know howto
 * Using **```FakeXrmEasy```** framework testing
