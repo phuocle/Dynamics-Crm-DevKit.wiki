@@ -1,9 +1,3 @@
-**Dynamics Crm DevKit** contains:
-
-* [[19 projects/items template.|Projects and Items Template]]
-* [[Integrated with Visual Studio|Integrated with Visual Studio]] that easy deploy WebResource.
-* [[CLI program|CLI]] easy deploy plugins, workflows, custom actions, webresources.
-
 #  Scenario
 A service provider **Paz** implement a project **LuckeyMonkey** with these requirements
 1. Lead can be import by Excel file and make sure the topic always uppercase after lead imported ([Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1))
