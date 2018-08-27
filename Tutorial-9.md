@@ -104,6 +104,7 @@ This tutorial is the combine of these tutorials: [5](https://github.com/phuocle/
         <EnableRule Id="Mscrm.IsAccountAvailableInMocaOffline" />
         <EnableRule Id="Mscrm.IsContactAvailableInMocaOffline" />
         <EnableRule Id="Mscrm.IsOpportunityAvailableInMocaOffline" />
+        <EnableRule Id="paz.lead.EnableRule.HasRole" />
       </EnableRules>
       <DisplayRules>
         <DisplayRule Id="Mscrm.SingleQualifyStatusCode" />
@@ -179,3 +180,4 @@ This tutorial is the combine of these tutorials: [5](https://github.com/phuocle/
   <LocLabels />
 </RibbonDiffXml>
 ```
+## Lead.js
