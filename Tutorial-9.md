@@ -181,3 +181,43 @@ This tutorial is the combine of these tutorials: [5](https://github.com/phuocle/
 </RibbonDiffXml>
 ```
 ## Lead.js
+1. Create function **```QualifyLead_Click```**
+```javascript
+...
+	function qualifyLead_Click(executionContext) {//executionContext is PrimaryControl parameter use in the Riibon Workbench
+	    var form = new LuckeyMonkey.FormLead(executionContext);
+	    var input = {
+	        LeadId: form.EntityId
+	    };
+	    var jsonInput = JSON.stringify(input);
+	    var req = new LuckeyMonkey.WebApi.CustomRequest();
+	    req.async = false;
+	    req.method = "POST";
+	    req.bound = false;
+	    req.name = "paz_Ajax";
+	    req.payload = {
+	        "function": "QualifyLead",
+	        "jsonInput": jsonInput
+	    };
+	    var res = WebApiClient.Execute(req);
+	    var outputJson = res.output;
+	    var output = JSON.parse(outputJson);
+	    if (output.Status) {
+	        form.Utility.OpenForm({
+	            entityName: "account",
+	            entityId: output.AccountId
+	        }, null, null, null);
+	    }
+	}
+	return {
+		OnLoad: onLoad,
+		OnSave: onSave,
+		HasRole: hasRole,
+		QualifyLead_Click: qualifyLead_Click,
+		__SubjectAddOnChange__: SubjectAddOnChange,
+		__PhoneAddOnChange__: PhoneAddOnChange
+	};
+...
+```
+**```NOTED```** Please **```DON'T```** copy/paste code. Try **```typing```** to get **```intellisense```** that _```PL.DynamicsCrm.DevKit```_ support
+2. Right-click on Visual Studio of file **```Lead.js```** then select **```PL.DynamicsCrm.DevKit - Publish WebResource```** and waiting _```PL.DynamicsCrm.DevKit```_ deploy **```Lead.js```** to Dynamics 365
