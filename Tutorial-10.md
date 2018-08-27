@@ -97,3 +97,8 @@
         }
     }
 ```
+4. Check-in all files to your source control
+5. You finished this tutorial
+## Summary
+This tutorial, you know howto
+* Using **```FakeXrmEasy```** framework testing
