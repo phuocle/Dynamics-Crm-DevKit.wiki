@@ -231,4 +231,5 @@ This tutorial is the combine of these tutorials: [5](https://github.com/phuocle/
 ## Summary
 This tutorial, you know howto
 * Use simple **```Ribbon Workbench```**
+* Reference library in **```Ribbon Workbench```** by using function **```isNaN```**
 * Form **```Javascript```** call **```Custom Action```** to Dynamics 365
