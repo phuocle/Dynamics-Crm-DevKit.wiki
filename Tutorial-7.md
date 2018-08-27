@@ -54,22 +54,20 @@
 ```
 6. Class **```QualifyLead```**
 ```CSharp
+    public class InputQualifyLead
+    {
+        public string LeadId { get; set; }
+    }
+    public class OutputQualifyLead
+    {
+        public string AccountId { get; set; }
+        public bool Status { get; set; }
+    }
     public class QualifyLead
     {
-        private class InputQualifyLead
-        {
-            public string LeadId { get; set; }
-        }
-
-        private class OutputQualifyLead
-        {
-            public string AccountId { get; set; }
-            public bool Status { get; set; }
-        }
-
         internal string Do(IPluginExecutionContext context, IOrganizationService service, ITracingService tracing, string jsonInput)
         {
-            //Parse jsonInputto strong type InputQualifyLead
+            //Parse jsonInput to strong type InputQualifyLead
             var input = SimpleJson.DeserializeObject<InputQualifyLead>(jsonInput);
             //Call request QualifyLead
             var request = new QualifyLeadRequest()
@@ -90,7 +88,7 @@
             };
             return SimpleJson.SerializeObject(output);
         }
-    }
+    }  
 ```
 **```NOTED```** You should add [```01. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template) class: **```Account```** to **```Entities```** folder of **```Paz.LuckeyMonkey.Shared```** project
 
