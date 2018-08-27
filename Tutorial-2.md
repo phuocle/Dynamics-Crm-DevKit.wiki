@@ -15,6 +15,8 @@
     * A popup form _```Add new Test Project```_ opened
     * Dropdown list all available projects test
     * Select **```Paz.LuckeyMonkey.Plugin.Lead```**
+    * Select **```9.0.2.4```** in the _```Crm Version```_ _```PL.DynamicsCrm.DevKit```_ get all ```Microsoft.CrmSdk.CoreAssemblies``` version from _```NuGet```_
+    * Select **```4.5.2```** in the _```.Net version```_ 
     * Click **```OK```**
     * _```PL.DynamicsCrm.DevKit```_ created test project name: **```Paz.LuckeyMonkey.Plugin.Lead.Test```**
 6. Rebuild solution to restore **```NuGet```** packages
