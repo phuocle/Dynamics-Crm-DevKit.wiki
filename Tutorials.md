@@ -39,11 +39,6 @@ A service provider **Paz** implement a project **LuckeyMonkey** with these requi
 * [[Tutorial 7: Custom Action|Tutorial-7]]
 * [[Tutorial 8: Plugin and Unit Test Plugin|Tutorial-8]]
 * [[Tutorial 9: Qualify Lead|Tutorial-9]]
-aaa
-
-
-
-
-* [[Tutorial 10: Update WebResource|Tutorial-10]] from [[Tutorial 7: WebResource|Tutorial-7]]
+* [[Tutorial 10: UI Unit Test|Tutorial-10]]
 * [[Tutorial 11: Console|Tutorial-11]]
 * [[Tutorial 12: DevOps|Tutorial-12]]
