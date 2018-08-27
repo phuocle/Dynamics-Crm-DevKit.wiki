@@ -232,7 +232,7 @@ This tutorial is the combine of these tutorials: [5](https://github.com/phuocle/
 * Current user create a new lead -> check all team members received an email **```Lead - New Lead```**
 * Current user open lead just created and see the button **```QUALIFY```**
 * Current user click on button **```QUALIFY```**, system do a qualify process, create **```Account```** and **```Contact```** then redirect user to **```Account```** just created
-* Check all team members received an email**```Lead - Qualified Lead```**
+* Check all team members received an email **```Lead - Qualified Lead```**
 * Check 3 fields in **```Account```** that have copied from **```Lead```**
 ## Summary
 This tutorial, you know howto
