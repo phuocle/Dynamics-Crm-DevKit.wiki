@@ -107,4 +107,5 @@
 10. Check-in all files to your source control
 11. You finished this tutorial
 ## Summary
+This tutorial, you know howto
 * **```re-generated```** the **```ProxyTypes```** when a new **```metadata added/edit```**
