@@ -1,7 +1,5 @@
 * [[Home|Home]]
 * [[Projects and Items Template]]
-    * [[Projects Template]]
-    * [[Items Template]]
 * [[Integrated with Visual Studio|Integrated with Visual Studio]]
 * [[CLI|CLI]]
 * [[FAQ]]
