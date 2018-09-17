@@ -1,1 +1,11 @@
-TBD
+# Project Items Template
+* [01. C# Console Project](Console-Project-Template)
+* [02. C# Custom Action Project](Custom-Action-Project-Template)
+* [03. C# Plugin Project](Plugin-Project-Template)
+* [04. C# Workflow Project](Workflow-Project-Template)
+* [05. C# WebResource Project](WebResource-Project-Template)
+* [06. C# Test Project](Test-Project-Template)
+* [07. C# Report Project](Report-Project-Template)
+* [08. C# Ui Test Project](Ui-Test-Project-Template)
+* [09. C# ProxyTypes Project](ProxyTypes-Project-Template)
+* [10. C# Shared Project](Shared-Project-Template)
