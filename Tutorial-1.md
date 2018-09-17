@@ -3,7 +3,7 @@
 # Coding
 1. Create a blank solution **```Paz.LuckeyMonkey```**
 2. Add _```New Project```_ [```10. C# Shared Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Shared-Project-Template) to solution **```Paz.LuckeyMonkey```**
-    * _```PL.DynamicsCrm.DevKit```_ created [```shared project```](https://www.crmanswers.net/2015/07/visual-studio-2015-crm-plugins.html) name: **```Paz.LuckeyMonkey.Shared```** with the following folders, files
+    * _```PL.DynamicsCrm.DevKit```_ created shared project name: **```Paz.LuckeyMonkey.Shared```** with the following folders, files
         * ```Entities```
         * ```Lib```
             * ```Date.cs```
