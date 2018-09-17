@@ -1,3 +1,6 @@
+### Description
+**Which is the big advantage of Shared Projects for a Dynamics CRM developer?**
+> With Shared Projects the code is NOT compiled to a separate assembly but directly inside the main assembly of your project.
 ### New Project location
 ```New Project > PL.DynamicsCrm.DevKit > 10. C# Shared Project```
 ### Project convention name
