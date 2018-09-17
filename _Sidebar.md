@@ -1,5 +1,5 @@
 * [[Home|Home]]
-* Projects Template
+* [[Projects Template]]
     * [[Console Project|Console Project Template]]
     * [[Custom Action|Custom Action Project Template]]
 * [[Projects and Items Template|Projects and Items Template]]
