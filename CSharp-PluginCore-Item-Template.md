@@ -1,1 +1,0 @@
-CSharp PluginCore Item Template
