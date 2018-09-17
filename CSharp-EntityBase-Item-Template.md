@@ -1,1 +1,0 @@
-CSharp EntityBase Item Template
