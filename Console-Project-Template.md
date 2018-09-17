@@ -1,1 +1,0 @@
-Console Project Template
