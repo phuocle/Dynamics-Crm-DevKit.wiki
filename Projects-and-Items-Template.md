@@ -19,4 +19,4 @@
 * [07. JavaScript Form](JavaScript-Form-Item-Template)
 * [08. JavaScript WebApi](JavaScript-WebApi-Item-Template)
 * [09. JavaScript Test](JavaScript-Test-Item-Template)
-* [11. Resource String](Resource-String-Item-Template)
+* [10. Resource String](Resource-String-Item-Template)
