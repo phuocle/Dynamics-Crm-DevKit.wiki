@@ -10,6 +10,7 @@
 * [09. C# ProxyTypes Project](ProxyTypes-Project-Template)
 * [10. C# Shared Project](Shared-Project-Template)
 * [11. C# Data Provider](Data-Provider-Project-Template)
+* [12. Solution Packager](Solution-Packager-Project-Template)
 # Items Template
 * [01. C# Late Bound Class](CSharp-Late-Bound-Class-Item-Template)
 * [02. C# Plugin Class](CSharp-Plugin-Item-Template)
