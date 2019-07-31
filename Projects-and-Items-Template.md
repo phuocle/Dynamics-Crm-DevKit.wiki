@@ -22,3 +22,4 @@
 * [08. JavaScript WebApi](JavaScript-WebApi-Item-Template)
 * [09. JavaScript Test](JavaScript-Test-Item-Template)
 * [10. Resource String](Resource-String-Item-Template)
+* [11. Download WebResources](Download-WebResources-Item-Template)
