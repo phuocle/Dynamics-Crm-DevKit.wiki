@@ -4,7 +4,7 @@
 
 These sections below explain detail what you can config
 
-* [plugins][#plugins]
+* [plugins](#plugins)
 * [workflows][]
 * [webresources][]
 * [dataproviders][]
