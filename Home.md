@@ -1,3 +1,7 @@
+# Common
+* [Connection](Connection)
+* [DynamicsCrm.DevKit.json](DynamicsCrm-DevKit-json)
+* [DynamicsCrm.DevKit.Cli.json](DynamicsCrm-DevKit-Cli-json)
 # Projects Template
 * [01. C# Console Project](Console-Project-Template)
 * [02. C# Custom Action Project](Custom-Action-Project-Template)
