@@ -5,20 +5,19 @@
 These sections below explain detail what you can config
 
 * [plugins](#plugins)
-* [workflows][]
-* [webresources][]
-* [dataproviders][]
-* [solutionpackagers][]
-* [generators][]
-* [downloadwebresources][]
-* [downloadreports][]
-* [proxytypes][]
-* [visualstudio][]
+* [workflows](#workflows)
+* [webresources](#webresources)
+* [dataproviders](#dataproviders)
+* [solutionpackagers](#solutionpackagers)
+* [generators](#generators)
+* [downloadwebresources](#downloadwebresources)
+* [downloadreports](#downloadreports)
+* [proxytypes](#proxytypes)
+* [visualstudio](#visualstudio)
 
 # plugins
 ```json
 {
-  ...
   "plugins": [
     {
       "profile": "DEBUG",
@@ -33,8 +32,7 @@ These sections below explain detail what you can config
         "*.Test.dll"
       ]
     }
-  ],
-  ...
+  ]
 }
 ```
 * ```"profile": "DEBUG``` You can define multi profiles, but the profile should be unique name.
@@ -46,7 +44,6 @@ These sections below explain detail what you can config
 
 ```json
 {
-  ...
   "workflows": [
     {
       "profile": "DEBUG",
@@ -59,16 +56,14 @@ These sections below explain detail what you can config
         "???.*.Test.dll"
       ]
     }
-  ],
-  ...
+  ]
 }
 ```
 
-### webresources
+# webresources
 
 ```json
 {
-  ...,
   "webresources": [
     {
       "profile": "DEBUG",
@@ -107,14 +102,12 @@ These sections below explain detail what you can config
         }
       ]
     }
-  ],
-  ...
+  ]
 }
 ```
-### dataproviders
+# dataproviders
 ```json
 {
-  ...,
   "dataproviders": [
     {
       "profile": "DEBUG",
@@ -127,15 +120,13 @@ These sections below explain detail what you can config
         "???.*.Test.dll"
       ]
     }
-  ],  
-  ...
+  ]
 }
 ```
-### solutionpackagers
+# solutionpackagers
 ```json
 {
-  ...,
-"solutionpackagers": [
+  "solutionpackagers": [
     {
       "profile": "Extract-Unmanaged",
       "rootfolder": "",
@@ -172,14 +163,12 @@ These sections below explain detail what you can config
       "type": "Pack",
       "mapfile": ""
     }
-  ],
-  ...
+  ]
 }
 ```
-### generators
+# generators
 ```json
 {
-  ...,
   "generators": [
     {
       "profile": "LATEBOUND",
@@ -202,60 +191,51 @@ These sections below explain detail what you can config
       "crmversion": "365",
       "type": "JsWebApi"
     }
-  ],
-  ...
+  ]
 }
 ```
-### downloadwebresources
+# downloadwebresources
 ```json
 {
-  ...,
   "downloadwebresources": [
     {
       "profile": "DEBUG",
       "solution": "???",
       "prefix": "???"
     }
-  ],
-  ...
+  ]
 }
 ```
-### downloadreports
+# downloadreports
 ```json
 {
-  ...,
   "downloadreports": [
     {
       "profile": "DEBUG",
       "folder": "???",
       "solution":  "???"
     }
-  ],
-  ...
+  ]
 }
 ```
-### proxytypes
+# proxytypes
 ```json
 {
-  ...,
   "proxytypes": [
     {
       "profile": "DEBUG",
       "namespace": "???",
       "output": "GeneratedCode.cs"
     }
-  ],
-  ...
+  ]
 }
 ```
-### visualstudio
+# visualstudio
 ```json
 {
-  ...,
   "visualstudio": {
     "connection": "???",
     "webresourceprofile": "???"
   }
-  ...
 }
 ```
