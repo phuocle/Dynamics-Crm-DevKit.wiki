@@ -3,7 +3,7 @@
 > With Shared Projects the code is NOT compiled to a separate assembly but directly inside the main assembly of your project.
 * [Visual Studio 2015 Shared Projects and CRM Plugins Development](https://www.crmanswers.net/2015/07/visual-studio-2015-crm-plugins.html)
 ### New Project location
-```New Project``` > ```DynamicsCrm.DevKit``` > ```10. C# Shared Project```
+```New Project``` > ```DynamicsCrm.DevKit``` > ```Shared Project```
 
 ![Shared-Project-Template](images/projects/10.shared.png)
 
