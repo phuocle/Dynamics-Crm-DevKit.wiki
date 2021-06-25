@@ -1,5 +1,3 @@
-# Projects Template
-
 * [01. Shared Project](Shared-Project-Template)
 * [02. Console Project](Console-Project-Template)
 * [03. Server Project](Server-Project-Template)

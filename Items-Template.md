@@ -1,5 +1,3 @@
-# Items Template
-
 * [01. C# Late Bound Class](CSharp-Late-Bound-Class-Item-Template)
 * [02. C# Plugin Class](CSharp-Plugin-Item-Template)
 * [03. C# Workflow Class](CSharp-Workflow-Item-Template)
