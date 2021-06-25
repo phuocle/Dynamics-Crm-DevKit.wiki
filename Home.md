@@ -2,30 +2,5 @@
 * [Connection](Connection)
 * [DynamicsCrm.DevKit.json](DynamicsCrm-DevKit-json)
 * [DynamicsCrm.DevKit.Cli.json](DynamicsCrm-DevKit-Cli-json)
-# Steps
-1. Create [Shared Project](Shared-Project-Template)
-# Projects Template
-* [Console Project](Console-Project-Template)
-* [Custom Action Project](Custom-Action-Project-Template)
-* [Plugin Project](Plugin-Project-Template)
-* [Workflow Project](Workflow-Project-Template)
-* [WebResource Project](WebResource-Project-Template)
-* [Test Project](Test-Project-Template)
-* [Report Project](Report-Project-Template)
-* [Ui Test Project](Ui-Test-Project-Template)
-* [ProxyTypes Project](ProxyTypes-Project-Template)
-* [Shared Project](Shared-Project-Template)
-* [Data Provider](Data-Provider-Project-Template)
-* [Solution Packager](Solution-Packager-Project-Template)
-# Items Template
-* [01. C# Late Bound Class](CSharp-Late-Bound-Class-Item-Template)
-* [02. C# Plugin Class](CSharp-Plugin-Item-Template)
-* [03. C# Workflow Class](CSharp-Workflow-Item-Template)
-* [04. C# Custom Action Class](CSharp-Custom-Action-Item-Template)
-* [05. C# Test Class](CSharp-Test-Item-Template)
-* [06. C# Test Ui Class](CSharp-Test-Ui-Item-Template)
-* [07. JavaScript Form](JavaScript-Form-Item-Template)
-* [08. JavaScript WebApi](JavaScript-WebApi-Item-Template)
-* [09. JavaScript Test](JavaScript-Test-Item-Template)
-* [10. Resource String](Resource-String-Item-Template)
-* [11. Download WebResources](Download-WebResources-Item-Template)
+*
+# Tutorials

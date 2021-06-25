@@ -1,1 +1,16 @@
-TBD
+# Projects Template
+
+* [01. Shared Project](Shared-Project-Template)
+* [02. Console Project](Console-Project-Template)
+* [03. Server Project](Server-Project-Template)
+* [04. Plugin Project](Plugin-Project-Template)
+* [05. Workflow Project](Workflow-Project-Template)
+* [06. Custom Action Project](Custom-Action-Project-Template)
+* [07. Custom Api Project](Custom-Api-Project-Template)
+* [08. Data Provider Project](Data-Provider-Project-Template)
+* [09. WebResource Project](WebResource-Project-Template)
+* [10. Solution Packager Project](Solution-Packager-Project-Template)
+* [11. Report Project](Report-Project-Template)
+* [12. ProxyTypes Project](ProxyTypes-Project-Template)
+* [13. Test Project](Test-Project-Template)
+* [14. Ui Test Project](Ui-Test-Project-Template)

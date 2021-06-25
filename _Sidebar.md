@@ -1,3 +1,6 @@
-* [[Integrated with Visual Studio|Integrated with Visual Studio]]
-* [[CLI|CLI]]
-* [[FAQ]]
+* [Projects Template](Projects-Template)
+* [Items Template](Items-Template)
+* [Connection](Connection)
+* [DynamicsCrm.DevKit.json](DynamicsCrm-DevKit-json)
+* [DynamicsCrm.DevKit.Cli.json](DynamicsCrm-DevKit-Cli-json)
+* [Tutorials](Tutorials)
