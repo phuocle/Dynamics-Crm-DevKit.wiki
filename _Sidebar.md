@@ -3,6 +3,7 @@
 * [Items Template](Items-Template)
 * [Analyzers](Analyzers)
 * [Connection](Connection)
+* [DynamicsCrm.DevKit.Cli](DynamicsCrm.DevKit.Cli)
 * [DynamicsCrm.DevKit.json](DynamicsCrm.DevKit.json)
 * [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
 * [Tutorials](Tutorials)
