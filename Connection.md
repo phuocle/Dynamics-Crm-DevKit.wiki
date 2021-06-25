@@ -3,7 +3,7 @@
 2. ```ClientSecret```
 3. ```OAuth```
 4. ```OOB SDK Control Login```
-5.
+
 ![01](images/connection/01.png)
 
 ### Notes
