@@ -11,7 +11,7 @@
 
 ### Project convention name
 ```[SolutionName].Shared```
-### E.g. for with solution name:
+### E.g.:
 ```
 ABC -> AB.Shared
 ABC.DEF -> ABC.DEF.Shared
