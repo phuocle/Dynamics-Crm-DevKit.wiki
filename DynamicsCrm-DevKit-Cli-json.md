@@ -1,56 +1,30 @@
-# DynamicsCrm.DevKit.Cli.json
-
-**DynamicsCrm.DevKit.Cli.json** is the core of the tool **DynamicsCrm.DevKit**, with this **json** file, you can config and run all CLI commands for faster development.
+**DynamicsCrm.DevKit.Cli.json** file is the core of the tool **DynamicsCrm.DevKit**, with this **json** file, you can config and run all CLI commands for faster development.
 
 These sections below explain detail what you can config
 
-* [plugins](#plugins)
-* [workflows](#workflows)
-* [webresources](#webresources)
-* [dataproviders](#dataproviders)
-* [solutionpackagers](#solutionpackagers)
-* [generators](#generators)
-* [downloadwebresources](#downloadwebresources)
-* [downloadreports](#downloadreports)
-* [proxytypes](#proxytypes)
-* [visualstudio](#visualstudio)
+- [servers](#servers)
+- [webresources](#webresources)
+- [datasources](#datasources)
+- [solutionpackagers](#solutionpackagers)
+- [generators](#generators)
+- [downloadwebresources](#downloadwebresources)
+- [downloadreports](#downloadreports)
+- [proxytypes](#proxytypes)
 
-# plugins
+# servers
 ```json
 {
-  "plugins": [
-    {
-      "profile": "DEBUG",
-      "folder": "bin\\Debug",
-      "solution": "LuckyStar",
-      "includefiles": [
-        "Abc.LuckyStar.Plugin.*.dll",
-        "Plugins.dll"
-        "Abc.LuckyStar.CustomAction.*.dll"
-      ],
-      "excludefiles": [
-        "*.Test.dll"
-      ]
-    }
-  ]
-}
-```
-* ```"profile": "DEBUG``` You can define multi profiles, but the profile should be unique name.
-* ```"folder": "bin\Debug"``` The relate folder when **DynamicsCrm.DevKit.Cli** looking
-* ```"solution": "LuckyStar"``` The solution name that help **DynamicsCrm.DevKit.Cli** automatic add.
-* ```"includefiles": ["Abc.LuckyStar.Plugin.*.dll", "Plugins.dll", "Abc.LuckyStar.CustomAction.*.dll" ]``` Your files you want to deploy plugins, customactions
-* ```"excludefiles": [ "*.Test.dll" ]``` Some files you need to be exclude
-# workflows
-
-```json
-{
-  "workflows": [
+  "servers": [
     {
       "profile": "DEBUG",
       "folder": "bin\\Debug",
       "solution": "???",
       "includefiles": [
-        "???.Workflow.*.dll"
+        "???.Plugin.*.dll",
+        "???.CustomAction.*.dll",
+        "???.Workflow.*.dll",
+        "???.CustomApi.*.dll",
+        "???.DataProvider.*.dll"
       ],
       "excludefiles": [
         "???.*.Test.dll"
@@ -59,7 +33,11 @@ These sections below explain detail what you can config
   ]
 }
 ```
-
+* ```"profile": "DEBUG"``` You can define multi profiles. This profile use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. Profile should be unique name.
+* ```"folder": "bin\Debug"``` The folder when **DynamicsCrm.DevKit.Cli** looking the server ```.dll``` files
+* ```"solution": "???"``` The valid logical solution name that help **DynamicsCrm.DevKit.Cli** automatic add components to it.
+* ```"includefiles": ["???.Plugin.*.dll", "???.CustomAction.*.dll", "???.Workflow.*.dll", "???.CustomApi.*.dll", "???.DataProvider.*.dll"]``` files you want to deploy.
+* ```"excludefiles": [ "???.*.Test.dll" ]``` files to be exclude.
 # webresources
 
 ```json
@@ -94,10 +72,10 @@ These sections below explain detail what you can config
         },
         {
           "webresources": [
-            "???_/entities/[entity].webapi.js"
+            "???_/entities/[entity].form.js"
           ],
           "dependencies": [
-            "???_/lib/WebApiClient.js"
+            "???_/lib/devkit.js"
           ]
         }
       ]
@@ -105,22 +83,18 @@ These sections below explain detail what you can config
   ]
 }
 ```
-# dataproviders
+# datasources
 ```json
 {
-  "dataproviders": [
+  "datasources": [
     {
       "profile": "DEBUG",
-      "folder": "bin\\Debug",
+      "displayname": "???",
+      "pluralname": "???",
       "solution": "???",
-      "includefiles": [
-        "???.DataProvider.*.dll"
-      ],
-      "excludefiles": [
-        "???.*.Test.dll"
-      ]
+      "name": "???"
     }
-  ]
+  ],
 }
 ```
 # solutionpackagers
@@ -174,24 +148,27 @@ These sections below explain detail what you can config
       "profile": "LATEBOUND",
       "rootnamespace": "???",
       "rootfolder": "???",
-      "crmversion": "365",
-      "type": "CSharp"
+      "type": "CSharp",
+      "entities": "folder",
+      "debug": "?"
     },
     {
       "profile": "JS-FORM",
       "rootnamespace": "???",
       "rootfolder": "???",
-      "crmversion": "365",
-      "type": "JsForm"
+      "type": "JsForm",
+      "entities": "folder",
+      "debug": "?"
     },
     {
       "profile": "JS-WEBAPI",
       "rootnamespace": "???",
       "rootfolder": "???",
-      "crmversion": "365",
-      "type": "JsWebApi"
+      "type": "JsWebApi",
+      "entities": "folder",
+      "debug": "?"
     }
-  ]
+  ],
 }
 ```
 # downloadwebresources
@@ -200,10 +177,9 @@ These sections below explain detail what you can config
   "downloadwebresources": [
     {
       "profile": "DEBUG",
-      "solution": "???",
-      "prefix": "???"
+      "solution": "???"
     }
-  ]
+  ],
 }
 ```
 # downloadreports
@@ -212,10 +188,9 @@ These sections below explain detail what you can config
   "downloadreports": [
     {
       "profile": "DEBUG",
-      "folder": "???",
-      "solution":  "???"
+      "solution": "???"
     }
-  ]
+  ],
 }
 ```
 # proxytypes
@@ -223,19 +198,11 @@ These sections below explain detail what you can config
 {
   "proxytypes": [
     {
-      "profile": "DEBUG",
+      "profile": "ALL",
       "namespace": "???",
-      "output": "GeneratedCode.cs"
+      "output": "GeneratedCode.cs",
+      "entities": ""
     }
   ]
-}
-```
-# visualstudio
-```json
-{
-  "visualstudio": {
-    "connection": "???",
-    "webresourceprofile": "???"
-  }
 }
 ```

@@ -1,15 +1,30 @@
-# DynamicsCrm.DevKit.json
+* Exist in the root folder of your solution
+* Saved your connections with password encrypted
 ```json
 {
-  "DefaultCrmName": "Dynamics 365 - 4.6.2",
-  "DefaultCrmConnection": "DEVKIT",
-  "CrmConnections": [
-    {
-      "Name": "DEVKIT",
-      "Url": "https://orgcaffa69c.api.crm5.dynamics.com/XRMServices/2011/Organization.svc",
-      "UserName": "dev@pldevkit.onmicrosoft.com",
-      "Password": "jx0fE8wm5wnmew2teG9PHg=="
-    }
-  ]
+    "DefaultCrmConnection": "AD",
+    "CrmConnections": [
+        {
+            "Name": "OAuth",
+            "Url": "https://dev2-devkit.crm5.dynamics.com",
+            "UserName": "dev2@pldevkit.onmicrosoft.com",
+            "Password": "dadeadedm5wnddeew2teG9PHg==",
+            "Type": "OAuth"
+        },
+        {
+            "Name": "ClientSecret",
+            "Url": "https://dev2-devkit.crm5.dynamics.com",
+            "UserName": "e31fc7d6-4dce-46e3-8677-04ab0a2968e3",
+            "Password": "iwRSB0te8o]pHX_ayVQLJUqziB1E0h",
+            "Type": "ClientSecret"
+        },
+        {
+            "Name": "AD",
+            "Url": "http://localhost:1000/CRM",
+            "UserName": "crm\\crmadmin",
+            "Password": "jx0fswSm5wnmew2teG9PHg==",
+            "Type": "AD"
+        }
+    ]
 }
 ```
