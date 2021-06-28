@@ -1,4 +1,4 @@
-**DynamicsCrm.DevKit.Cli.json** file is the core of the tool **DynamicsCrm.DevKit**, with this **json** file, you can config and run all CLI commands for faster development.
+**DynamicsCrm.DevKit.Cli.json** file is the core of the tool **DynamicsCrm.DevKit**, with this **json** file, you can config then run [cli](DynamicsCrm.DevKit.Cli) commands for faster development.
 
 These sections below explain detail what you can config
 
@@ -33,11 +33,11 @@ These sections below explain detail what you can config
   ]
 }
 ```
-* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name.
-* ```solution``` a valid logical solution name that ```DynamicsCrm.DevKit.Cli``` use to add components to it when ```created```/```registered```
+* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name
+* ```solution``` a valid logical solution name ```DynamicsCrm.DevKit.Cli``` use to add components to it when ```created```/```registered```
 * ```folder``` the root folder ```DynamicsCrm.DevKit.Cli``` find ```*.dll``` files
 * ```includefiles``` files you want to deploy. You can use ```*``` as a pattern for search current folder, ```**``` for search current folder and sub-folder
-* ```excludefiles``` files to be exclude.
+* ```excludefiles``` files to be exclude
 # webresources
 
 ```json
@@ -82,12 +82,12 @@ These sections below explain detail what you can config
   ]
 }
 ```
-* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name.
-* ```solution``` a valid logical solution name that ```DynamicsCrm.DevKit.Cli``` use to add components to it when ```created```/```registered```
+* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name
+* ```solution``` a valid logical solution name ```DynamicsCrm.DevKit.Cli``` use to add components to it when ```created```/```registered```
 * ```rootfolder``` the root folder ```DynamicsCrm.DevKit.Cli``` find ```resource``` files
 * ```includefiles``` files you want to deploy. You can use ```*``` as a pattern for search current folder, ```**``` for search current folder and sub-folder
-* ```excludefiles``` files to be exclude.
-* ```dependencies``` setup ```webresources``` dependencies. Tag ```[entity]``` is a placeholder of entity logical name.
+* ```excludefiles``` files to be exclude
+* ```dependencies``` setup ```webresources``` dependencies. Tag ```[entity]``` is a placeholder of entity logical name
 # datasources
 ```json
 {
@@ -102,11 +102,11 @@ These sections below explain detail what you can config
   ],
 }
 ```
-* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name.
-* ```solution``` a valid logical solution name that ```DynamicsCrm.DevKit.Cli``` use to add components to it when ```created```/```registered```
-* ```displayname``` display name of the data source.
-* ```pluralname``` plural name of the data source.
-* ```name``` logical name of the data source.
+* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name
+* ```solution``` a valid logical solution name ```DynamicsCrm.DevKit.Cli``` use to add components to it when ```created```/```registered```
+* ```displayname``` display name of the data source
+* ```pluralname``` plural name of the data source
+* ```name``` logical name of the data source
 # solutionpackagers
 ```json
 {
@@ -150,9 +150,9 @@ These sections below explain detail what you can config
   ]
 }
 ```
-* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name.
-* ```solution``` a valid logical solution name that ```DynamicsCrm.DevKit.Cli``` use to add components to it when ```created```/```registered```
-* ```rootfolder``` the root folder ```DynamicsCrm.DevKit.Cli``` use to saved files. If ```Empty```, ```DynamicsCrm.DevKit.Cli``` use as current folder when execute.
+* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name
+* ```solution``` a valid logical solution name ```DynamicsCrm.DevKit.Cli``` use to add components to it when ```created```/```registered```
+* ```rootfolder``` the root folder ```DynamicsCrm.DevKit.Cli``` use to saved files. If ```Empty```, ```DynamicsCrm.DevKit.Cli``` use as current folder when execute
 * ```solutiontype``` only value ```Managed``` / ```Unmanaged```
 * ```folder``` the folder name to reference files by solution packager
 * ```type``` only value ```Extract``` / ```Pack```
@@ -188,10 +188,10 @@ These sections below explain detail what you can config
   ],
 }
 ```
-* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name.
+* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name
 * ```type``` valid with ```3``` types ```CSharp``` or ```JsForm``` or ```JsWebApi``` to generator
 * ```rootnamespace``` root namespace value to use generator namespace
-* ```rootfolder``` the folder to saved the files. If ```Empty```, ```DynamicsCrm.DevKit.Cli``` use as current folder when execute.
+* ```rootfolder``` the folder to saved the files. If ```Empty```, ```DynamicsCrm.DevKit.Cli``` use as current folder when execute
 * ```entities``` valid with ```3``` values
   * ```*``` or ```all``` generator ```all entities``` of the current ```connected``` instance
   * ```folder``` or ```empty``` generator ```entities``` as the pattern
@@ -214,8 +214,8 @@ These sections below explain detail what you can config
   ],
 }
 ```
-* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name.
-* ```solution``` a valid logical solution name use to download ```resource``` files and save to current folder when ```DynamicsCrm.DevKit.Cli``` execute.
+* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name
+* ```solution``` a valid logical solution name use to download ```resource``` files and save to current folder when ```DynamicsCrm.DevKit.Cli``` execute
 # downloadreports
 ```json
 {
@@ -227,8 +227,8 @@ These sections below explain detail what you can config
   ],
 }
 ```
-* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name.
-* ```solution``` a valid logical solution name use to download ```report``` files and save to current folder when ```DynamicsCrm.DevKit.Cli``` execute.
+* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name
+* ```solution``` a valid logical solution name use to download ```report``` files and save to current folder when ```DynamicsCrm.DevKit.Cli``` execute
 # proxytypes
 ```json
 {
@@ -242,7 +242,7 @@ These sections below explain detail what you can config
   ]
 }
 ```
-* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name.
+* ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name
 * ```rootnamespace``` root namespace value to use generator namespace
 * ```output``` output file, save in the current folder when ```DynamicsCrm.DevKit.Cli``` execute
 * ```entities```
