@@ -153,10 +153,10 @@ These sections below explain detail what you can config
 * ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name
 * ```solution``` a valid logical solution name ```DynamicsCrm.DevKit.Cli``` use to add components to it when ```created```/```registered```
 * ```rootfolder``` the root folder ```DynamicsCrm.DevKit.Cli``` use to saved files. If ```Empty```, ```DynamicsCrm.DevKit.Cli``` use as current folder when execute
-* ```solutiontype``` only value ```Managed``` / ```Unmanaged```
+* ```solutiontype``` valid with ```2``` values ```Managed``` / ```Unmanaged```
 * ```folder``` the folder name to reference files by solution packager
-* ```type``` only value ```Extract``` / ```Pack```
-* ```mapfile``` the map file to use with solution packager. The ```related file path``` with the ```rootfolder```
+* ```type``` valid with ```2``` values ```Extract``` / ```Pack```
+* ```mapfile``` the map file to use with solution packager. It ```related file path``` with the ```rootfolder```
 # generators
 ```json
 {
@@ -189,7 +189,7 @@ These sections below explain detail what you can config
 }
 ```
 * ```profile``` use to pass to ```DynamicsCrm.DevKit.Cli``` argument ```profile```. You can define multi profiles and should be unique name
-* ```type``` valid with ```3``` types ```CSharp``` or ```JsForm``` or ```JsWebApi``` to generator
+* ```type``` valid with ```3``` types ```CSharp``` or ```JsForm``` or ```JsWebApi```
 * ```rootnamespace``` root namespace value to use generator namespace
 * ```rootfolder``` the folder to saved the files. If ```Empty```, ```DynamicsCrm.DevKit.Cli``` use as current folder when execute
 * ```entities``` valid with ```3``` values
