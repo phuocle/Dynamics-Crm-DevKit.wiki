@@ -10,3 +10,6 @@
 * [Analyzers](Analyzers)
 * [Tutorials](Tutorials)
 * [FAQ](FAQ)
+
+# Real Projects
+* [VirtualTable](https://github.com/phuocle/d365events/tree/master/src/VirtualTable)
