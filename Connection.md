@@ -1,4 +1,4 @@
-**DynamicsCrm.DevKit** support  **4** connection types
+```DynamicsCrm.DevKit``` support  **4** connection types
 1. ```AD```
 2. ```ClientSecret```
 3. ```OAuth```
