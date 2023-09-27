@@ -3,13 +3,13 @@
 
 * ```/conn``` [connection string](https://docs.microsoft.com/en-us/powerapps/developer/data-platform/xrm-tooling/use-connection-strings-xrm-tooling-connect) value
 * ```/sdklogin```
-  * ```yes``` use the OOB control login
+  * ```yes``` use the ```OOB SDK control login```
   * ```no``` use the argument ```/conn```
 * ```/json``` related file path to [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
 * ```/type```
   * ```webresources``` used by [WebResource Project Template](WebResource-Project-Template)
   * ```solutionpackagers``` used by [Solution Packager Project Template](Solution-Packager-Project-Template)
-  * ```generators``` used by **items template**
+  * ```generators``` used by ```items template```
     * [CSharp Late Bound Class Item Template](CSharp-Late-Bound-Class-Item-Template)
     * [JavaScript Form Item Template](JavaScript-Form-Item-Template)
     * [JavaScript WebApi Item Template](JavaScript-WebApi-Item-Template)
@@ -17,18 +17,18 @@
   * ```downloadwebresources``` used by [Download WebResources Item Template](Download-WebResources-Item-Template)
   * ```downloadreports``` used by [Report Project Template](Report-Project-Template)
   * ```datasources``` used by [Data Provider Project Template](Data-Provider-Project-Template)
-  * ```servers``` used by **projects template**
+  * ```servers``` used by ```projects template```
     * [Server Project Template](Server-Project-Template)
     * [Plugin Project Template](Plugin-Project-Template)
     * [Workflow Project Template](Workflow-Project-Template)
     * [Custom Action Project Template](Custom-Action-Project-Template)
     * [Custom Api Project Template](Custom-Api-Project-Template)
     * [Data Provider Project Template](Data-Provider-Project-Template)
-* ```/profile``` ```DynamicsCrm.DevKit.Cli.json``` support multi profiles, when ```DynamicsCrm.DevKit.Cli``` execute you need sepcify a valid profile for the ```/type```
+* ```/profile``` support multi profiles, you need specify a valid profile together with the argument ```/type```
 * ```/version``` used by [Solution Packager Project Template](Solution-Packager-Project-Template)
 * ```/onlyupdateassembly```
-  * ```yes``` when ```/type:"servers"```, use this argument for fast deploy because it only **update** the assembly file to ```connected``` instance.
-  * ```no``` default value
+  * ```yes``` when ```/type:"servers"```, use this argument for fast deploy because it only ```update``` the assembly file to ```connected``` instance.
+  * ```no``` default value. Full deploy.
 
 # Examples
 
