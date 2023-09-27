@@ -1,5 +1,6 @@
-* Exist in the root folder of your solution
-* Saved your connections with password encrypted
+* ```Exist``` in the ```root folder``` of your ```visual studio solution```
+* ```Saved``` your connections with ```password encrypted``` (Only for ```AD``` and ```OAuth```)
+* ```ClientSecret``` we ```don't encrypt``` the ```Client Id``` and ```Secret Key```
 ```json
 {
     "DefaultCrmConnection": "AD",
