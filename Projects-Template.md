@@ -1,5 +1,5 @@
 * [01. Shared Project](Shared-Project-Template)
-* [02. Console Project](Console-Project-Template)
+* [02. Console Shared Project](Console-Project-Template)
 * [03. Server Project](Server-Project-Template)
 * [04. Plugin Project](Plugin-Project-Template)
 * [05. Workflow Project](Workflow-Project-Template)
@@ -12,3 +12,5 @@
 * [12. ProxyTypes Project](ProxyTypes-Project-Template)
 * [13. Test Project](Test-Project-Template)
 * [14. Ui Test Project](Ui-Test-Project-Template)
+* [15. Shared Test Project](Shared-Test-Project-Template)
+* [16. Package Project](Package-Project-Template)
