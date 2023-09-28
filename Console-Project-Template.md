@@ -1,9 +1,10 @@
-## Description
-Help you create a console project, and ready to run the console app with request ```WhoAmIRequest```
-
+* Create a console app project with a ready ```AppSetings.Service``` connection that you can use.
+    * Ready to run the console app with method ```CheckWhoAmI()```
+* Used for [debug plugins/workflows](debug-plugins-workflows)
+    * Read method ```DebugPlugin()``` to debug
 ### Notes
-* If you use ```OOB Control Login``` type, every time the console app run it ask you login to the dynamics instance by ```OOB Control Login```
-* ```Others connection``` type saved **username**, **password without encrypt** to ```app.config```. When the console app run, it use these values to connect to dynamics instance. (You can be use this type the batch job app)
+* If you use ```OOB SDK Control Login``` type, every time the console app run it ask you login to the instance by ```OOB SDK Control Login```
+* ```Others connection type```, the ```username```, ```password``` saved ```without encrypt``` to ```app.config``` file. When the console app run, it use these values to connect to the instance.
 
 ## New Project location
 ```New Project``` > ```DynamicsCrm.DevKit``` > ```02. Console Project```
@@ -12,7 +13,7 @@ Help you create a console project, and ready to run the console app with request
 
 ## Project convention name
 
-```[SolutionName].Console.[Name?]```
+```[SolutionName].Console[.Name?]```
 
 ## E.g.:
 ```
