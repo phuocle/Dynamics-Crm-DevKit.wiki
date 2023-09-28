@@ -7,4 +7,5 @@
 * [Items Template](Items-Template)
 * [Analyzers](Analyzers)
 * [Tutorials](Tutorials)
+* [HowTos](HowTos)
 * [FAQ](FAQ)
