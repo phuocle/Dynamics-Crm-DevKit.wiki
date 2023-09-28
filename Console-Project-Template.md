@@ -4,7 +4,7 @@
     * Ready method ```DebugPlugin()``` to debug ```plugins/workflows```
 ### Notes
 * If you use ```OOB SDK Control Login Dialog``` type, every time the console app run it ask you login to the instance by ```OOB SDK Control Login Dialog```
-* ```Others connection type```, the ```username```, ```password``` saved ```without encrypt``` to ```App.config``` file, because when the console app run, it use these values connect to the instance.
+* ```Others connection type```, the ```username```, ```password``` saved ```without encrypt``` to ```App.config``` file, because when the console app run, it use these values to connect to the instance.
 > We ```recommend``` you use ```ClientSecret``` connection type
 
 ## New Project location
@@ -21,7 +21,7 @@
 ABC -> ACB.Console
 ABC -> ABC.Console.BatchJobs (entered project name: BatchJobs)
 ABC.DEF -> ABC.DEF.Console
-ABC.DEF.IJK.sln -> ABC.DEF.IJK.Console
+ABC.DEF.IJK -> ABC.DEF.IJK.Console
 ```
 
 ## Created console project
