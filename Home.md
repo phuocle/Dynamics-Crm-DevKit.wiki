@@ -9,6 +9,7 @@
 # Others
 * [Analyzers](Analyzers)
 * [Tutorials](Tutorials)
+* [HowTos](HowTos)
 * [FAQ](FAQ)
 
 # Real Projects

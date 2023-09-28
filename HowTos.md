@@ -1,1 +1,1 @@
-.
+. [Debug plugins/workflows](debug-plugins-workflows)
