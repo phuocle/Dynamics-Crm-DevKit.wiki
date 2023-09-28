@@ -3,7 +3,7 @@
 
 * ```/conn``` [connection string](https://docs.microsoft.com/en-us/powerapps/developer/data-platform/xrm-tooling/use-connection-strings-xrm-tooling-connect) value
 * ```/sdklogin```
-  * ```yes``` use the ```OOB SDK control login```
+  * ```yes``` use the ```OOB SDK Control Login```
   * ```no``` use the argument ```/conn```
 * ```/json``` related file path to [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
 * ```/type```
