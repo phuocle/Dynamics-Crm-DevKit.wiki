@@ -25,7 +25,7 @@ ABC.DEF.IJK -> ABC.DEF.IJK.Console
 ```
 
 ## Created console project
-### OOB Login Control type project
+### OOB Login Control Dialog project
 ![02](images/projects/02/02.png)
 
 ### Others connection type project
