@@ -1,4 +1,5 @@
 * [Home](Home)
+* [?? What's New in v4?](Release-Notes-v4)
 * [Connection](Connection)
 * [DynamicsCrm.DevKit.Cli](DynamicsCrm.DevKit.Cli)
 * [DynamicsCrm.DevKit.json](DynamicsCrm.DevKit.json)
