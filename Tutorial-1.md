@@ -10,7 +10,7 @@
             * ```EntityBase.cs```
             * ```Extension.cs```
             * ```PluginCore.cs```
-            * ```SimpleJson.cs```
+            * ```DevKitJson.cs```
 3. Add _```New Project```_ [```03. C# Plugin Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Plugin-Project-Template) to solution.
     * A popup form _```Add new Plugin Project```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection

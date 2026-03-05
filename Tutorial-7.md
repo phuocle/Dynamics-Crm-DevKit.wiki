@@ -68,7 +68,7 @@
         internal string Do(IPluginExecutionContext context, IOrganizationService service, ITracingService tracing, string jsonInput)
         {
             //Parse jsonInput to strong type InputQualifyLead
-            var input = SimpleJson.DeserializeObject<InputQualifyLead>(jsonInput);
+            var input = DevKitJson.DeserializeObject<InputQualifyLead>(jsonInput);
             //Call request QualifyLead
             var request = new QualifyLeadRequest()
             {
@@ -86,7 +86,7 @@
                 Status = account != null,
                 AccountId = account?.Id.ToString()
             };
-            return SimpleJson.SerializeObject(output);
+            return DevKitJson.SerializeObject(output);
         }
     }  
 ```
