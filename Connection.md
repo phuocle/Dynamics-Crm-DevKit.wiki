@@ -42,7 +42,10 @@ The VSIX reads and writes `DynamicsCrm.DevKit.json` in the solution root. The cu
 }
 ```
 
-Sensitive values are stored in the solution file so they can be reused by the VSIX. `Password` and `ClientSecret` values are encrypted by the extension before saving, but the encryption method is part of the project code. Treat the file as developer-local configuration and avoid committing real secrets.
+> [!IMPORTANT]
+> `DynamicsCrm.DevKit.json` is a text file. When the VSIX saves a connection, `Password` and `ClientSecret` values are encrypted before they are written, but this is convenience encryption, not a secret vault. The encryption and decryption implementation is part of the public project source code, so anyone with access to this repository can study how the values are decoded. Use this feature with your own risk, keep real credentials out of shared repositories when possible, and prefer `Interactive`, `DeviceCode`, `FromPac`, environment variables, or CI/CD secret storage for sensitive environments.
+>
+> DevKit-generated `.bat` files can also contain saved connection arguments. For `ClientSecret`, `OAuth`, and `AD` connections, generated batch commands store password or client secret values in encrypted CLI arguments, but those files are still text files and should be treated as sensitive. Review generated `.bat` files before committing them.
 
 ## CLI Connections
 

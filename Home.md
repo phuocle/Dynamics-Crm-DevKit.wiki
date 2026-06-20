@@ -48,3 +48,7 @@ Start with Install, Connection, and Configuration if this is your first time usi
 |---|---|
 | [HowTos](HowTos) | Short task-focused notes. |
 | [FAQ](FAQ) | Common questions and answers. |
+
+## For AI Readers
+
+If an AI agent reads this Home page first, the most important next page is [Wiki Map](Wiki-Map). It contains the complete list of wiki documentation links and should be used as the catalog for discovering all DevKit docs before answering project-specific questions.

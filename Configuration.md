@@ -14,9 +14,12 @@ DynamicsCrm.DevKit uses three solution-level configuration files. They live in t
 
 The CLI command surface itself is documented in [DynamicsCrm.DevKit.Cli](DynamicsCrm.DevKit.Cli). Authentication options are documented in [Connection](Connection).
 
+> [!IMPORTANT]
+> Do not add `DynamicsCrm.DevKit.json` to git when it contains real Dataverse connections. The file can contain encrypted `Password` and `ClientSecret` values. Those values are encrypted for convenience, but the decryption logic is part of the public DevKit source code, so this file must still be treated as sensitive developer-local configuration. See [Connection](Connection) for the connection storage warning.
+
 ## Recommended Use
 
-Use `DynamicsCrm.DevKit.json` for local Visual Studio connection profiles. Treat it as developer-local configuration when it contains real credentials.
+Use `DynamicsCrm.DevKit.json` for local Visual Studio connection profiles only. Keep it out of source control unless every connection in the file is intentionally non-sensitive sample data.
 
 Use `DynamicsCrm.DevKit.Cli.json` as project automation configuration. This file is normally committed because it defines repeatable profiles for server deployment, web resources, generators, reports, modelbuilder, solution packager, and data source commands.
 

@@ -18,6 +18,10 @@ Use the official package pages when installing or verifying the latest published
 
 ## Visual Studio Extension
 
+[![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/PhuocLe.DynamicsCrmDevKit?label=VS%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=PhuocLe.DynamicsCrmDevKit)
+[![Visual Studio Marketplace Downloads](https://img.shields.io/visual-studio-marketplace/d/PhuocLe.DynamicsCrmDevKit)](https://marketplace.visualstudio.com/items?itemName=PhuocLe.DynamicsCrmDevKit)
+[![Visual Studio Marketplace Rating](https://img.shields.io/visual-studio-marketplace/r/PhuocLe.DynamicsCrmDevKit)](https://marketplace.visualstudio.com/items?itemName=PhuocLe.DynamicsCrmDevKit)
+
 Install the VSIX from [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=PhuocLe.DynamicsCrmDevKit) or from a release package. After installation, restart Visual Studio.
 
 The VSIX adds:
@@ -31,6 +35,8 @@ The VSIX adds:
 Start here when you create Dataverse projects from Visual Studio.
 
 ## CLI
+
+[![NuGet CLI](https://img.shields.io/nuget/v/DynamicsCrm.DevKit.Cli?label=CLI)](https://www.nuget.org/packages/DynamicsCrm.DevKit.Cli)
 
 Install the CLI as a .NET global tool:
 
@@ -62,6 +68,8 @@ The CLI also keeps compatibility with older `/arg:value` syntax for existing scr
 
 ## DevKit Tools
 
+[![NuGet Tool](https://img.shields.io/nuget/v/DynamicsCrm.DevKit.Tool?label=Tool)](https://www.nuget.org/packages/DynamicsCrm.DevKit.Tool)
+
 Install the companion tool package:
 
 ```powershell
@@ -85,6 +93,8 @@ devkit-tool --help
 Use this package for utility commands that support the development workflow but are not Dataverse deployment commands.
 
 ## Analyzers
+
+[![NuGet Analyzers](https://img.shields.io/nuget/v/DynamicsCrm.DevKit.Analyzers?label=Analyzers)](https://www.nuget.org/packages/DynamicsCrm.DevKit.Analyzers)
 
 Install analyzers in each project that should be validated at build time:
 
