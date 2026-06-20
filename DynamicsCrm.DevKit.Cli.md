@@ -1,60 +1,138 @@
-# Arguments
+`DynamicsCrm.DevKit.Cli` is the `devkit` .NET global tool. It runs Dataverse automation outside Visual Studio and is also the host for the MCP server.
 
-* ```/conn``` [connection string](https://docs.microsoft.com/en-us/powerapps/developer/data-platform/xrm-tooling/use-connection-strings-xrm-tooling-connect) value
-* ```/sdklogin``` ?
-  * ```yes``` use the ```OOB SDK Control Login```
-  * ```no``` use the argument ```/conn```
-* ```/json``` related file path to [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
-* ```/type```
-  * ```webresources``` used by [WebResource Project Template](projects/WebResource-Project-Template)
-  * ```solutionpackagers``` used by [Solution Packager Project Template](projects/Solution-Packager-Project-Template)
-  * ```generators``` used by ```items template```
-    * [CSharp Late Bound Class Item Template](items/CSharp-Late-Bound-Class-Item-Template)
-    * [JavaScript Form Item Template](items/JavaScript-Form-Item-Template)
-    * [JavaScript WebApi Item Template](items/JavaScript-WebApi-Item-Template)
-    * [TypeScript Form Item Template](items/TypeScript-Form-Item-Template)
-    * [TypeScript WebApi Item Template](items/TypeScript-WebApi-Item-Template)
-    * [TypeScript Dialog Item Template](items/TypeScript-Dialog-Item-Template)
-    * [JavaScript Dialog Item Template](items/JavaScript-Dialog-Item-Template)
-  * ```proxytypes``` used by [ProxyTypes Project Template](projects/ProxyTypes-Project-Template)
-  * ```downloadreports``` used by [Report Project Template](projects/Report-Project-Template)
-  * ```datasources``` used by [CSharp Data Provider Item Template](items/CSharp-Data-Provider-Item-Template)
-  * ```servers``` used by server project and server-side item templates
-    * [Server Project Template](projects/Server-Project-Template)
-    * [CSharp Plugin Item Template](items/CSharp-Plugin-Item-Template)
-    * [CSharp Workflow Item Template](items/CSharp-Workflow-Item-Template)
-    * [CSharp Custom Action Item Template](items/CSharp-Custom-Action-Item-Template)
-    * [CSharp Custom Api Item Template](items/CSharp-Custom-Api-Item-Template)
-    * [CSharp Data Provider Item Template](items/CSharp-Data-Provider-Item-Template)
-* ```/profile``` support multi profiles, you need specify a valid profile together with the argument ```/type```
-* ```/version``` used by [Solution Packager Project Template](projects/Solution-Packager-Project-Template)
-* ```/onlyupdateassembly```
-  * ```yes``` when ```/type:"servers"```, use this argument for fast deploy because it only ```update``` the assembly file to ```connected``` instance.
-  * ```no``` default value. Full deploy.
+Install or update it with:
 
-# Examples
-
-## Fast deploy server projects with profile DEBUG use OOB control login
-```bat
-DynamicsCrm.DevKit.Cli.exe /sdklogin:"yes" /json:"..\DynamicsCrm.DevKit.Cli.json" /type:"servers" /profile:"DEBUG" /onlyupdateassembly:"yes"
+```powershell
+dotnet tool install --global DynamicsCrm.DevKit.Cli
+dotnet tool update --global DynamicsCrm.DevKit.Cli
 ```
 
-## Deploy server projects with profile DEBUG use ClientSecret
-```bat
-DynamicsCrm.DevKit.Cli.exe /conn:"AuthType=ClientSecret;Url=https://dev-devkit.crm5.dynamics.com;ClientId=e31fc7d6-4dce-46e3-8677-04ab0a2968e3;ClientSecret=?-iwRSB0te8o]pHX_yVQLJnUqziB1E0h;" /json:"..\DynamicsCrm.DevKit.Cli.json" /type:"servers" /profile:"DEBUG"
+## Command Syntax
+
+Current syntax uses Spectre.Console style options:
+
+```powershell
+devkit <command> --auth <type> --json DynamicsCrm.DevKit.Cli.json --profile <profile>
 ```
 
-## Deploy server projects with profile DEBUG use OAuth (password encrypted)
-```bat
-DynamicsCrm.DevKit.Cli.exe /conn:"AuthType=OAuth;Url=https://dev-devkit.crm5.dynamics.com/main.aspx;Username=dev@pldevkit.onmicrosoft.com;Password=rnUm+mwAfLTUOsiKuF8Nz/VMtJ2s3tH4ND1JyenFWKQ=;AppId=51f81489-12ee-4a9e-aaae-a2591f45987d;RedirectUri=app://58145B91-0C36-4500-8554-080854F2AC97;LoginPrompt=Auto" /json:"..\DynamicsCrm.DevKit.Cli.json" /type:"servers" /profile:"DEBUG"
+The CLI also converts legacy `/arg:value` arguments to the modern form so existing generated scripts can continue to run.
+
+## Active Commands
+
+| Command | Purpose | Config section |
+|---|---|---|
+| `generator` | Generate C#, JavaScript, and TypeScript files from Dataverse metadata. | `generators` |
+| `server` | Deploy plugins, workflow activities, Custom APIs, custom actions, data providers, assemblies, and plugin packages. | `servers`, `plugins`, `workflows`, `dataproviders` |
+| `webresource` | Deploy web resources from a JSON profile or a single file. | `webresources` |
+| `modelbuilder` | Generate early-bound classes using PAC ModelBuilder. | `modelbuilders` |
+| `solution` | Extract or pack Dataverse solutions using Power Platform CLI. | `solutionpackagers` |
+| `downloadwebresource` | Download web resources from a Dataverse solution. | `downloadwebresources` |
+| `downloadreport` | Download reports from a Dataverse solution. | `downloadreports` |
+| `uploadreport` | Upload reports and add them to a Dataverse solution. | `uploadreports` |
+| `datasource` | Create data source entities. | `datasources` |
+| `mcp` | Start the MCP server for AI-assisted Dataverse work. | command options only |
+
+## Compatibility Commands
+
+These commands still exist for old scripts, but new docs and new generated scripts should use the active command names.
+
+| Compatibility command | Current command |
+|---|---|
+| `plugin` | `server` |
+| `workflow` | `server` |
+| `dataprovider` | `server` |
+| `proxytype` | `modelbuilder` |
+| `legacy-solution` | `solution` |
+
+## Common Options
+
+| Option | Description |
+|---|---|
+| `--json` | Path to `DynamicsCrm.DevKit.Cli.json`. If the path is relative and not found in the current directory, the CLI searches parent directories for the file name. |
+| `--profile` | Profile name inside the matching JSON section. |
+| `--conn` | Full Dataverse connection string. |
+| `--auth` | Auth type: `Interactive`, `DeviceCode`, `ClientSecret`, `FromPac`, `OAuth`, or `AD`. |
+| `--url` | Dataverse environment URL. Required for modern auth except `FromPac`. |
+| `--clientid` | Azure AD application client ID. |
+| `--clientsecret` | Azure AD client secret. |
+| `--pacprofile` | PAC CLI profile name for `FromPac`. |
+| `--username` | Username for legacy `OAuth` or `AD`. |
+| `--password` | Password for legacy `OAuth` or `AD`. |
+| `--domain` | Domain for on-premises `AD`. |
+| `--plain` | Disable rich console formatting. |
+
+## Auth Priority
+
+Connection values are resolved in this order:
+
+1. Command-line options.
+2. `DEVKIT_*` environment variables.
+3. Empty values.
+
+Environment variables:
+
+| Variable | Matches |
+|---|---|
+| `DEVKIT_CONNECTION` | `--conn` |
+| `DEVKIT_AUTH_TYPE` | `--auth` |
+| `DEVKIT_URL` | `--url` |
+| `DEVKIT_CLIENT_ID` | `--clientid` |
+| `DEVKIT_CLIENT_SECRET` | `--clientsecret` |
+| `DEVKIT_PAC_PROFILE` | `--pacprofile` |
+| `DEVKIT_USERNAME` | `--username` |
+| `DEVKIT_PASSWORD` | `--password` |
+| `DEVKIT_DOMAIN` | `--domain` |
+
+`Interactive` and `DeviceCode` use the Microsoft-provided public client ID by default unless you explicitly pass `--clientid`.
+
+## Examples
+
+Deploy server-side code with a PAC profile:
+
+```powershell
+devkit server --auth FromPac --pacprofile DEV --json DynamicsCrm.DevKit.Cli.json --profile DEBUG
 ```
 
-## Deploy server projects with profile DEBUG use OAuth (password **not** encrypted)
-```bat
-DynamicsCrm.DevKit.Cli.exe /conn:"AuthType=OAuth;Url=https://dev-devkit.crm5.dynamics.com/main.aspx;Username=dev@pldevkit.onmicrosoft.com;Password=!DynamicsD3vKit7;AppId=51f81489-12ee-4a9e-aaae-a2591f45987d;RedirectUri=app://58145B91-0C36-4500-8554-080854F2AC97;LoginPrompt=Auto" /json:"..\DynamicsCrm.DevKit.Cli.json" /type:"servers" /profile:"DEBUG"
+Deploy server-side code with a service principal:
+
+```powershell
+devkit server --auth ClientSecret --url https://org.crm.dynamics.com --clientid 00000000-0000-0000-0000-000000000000 --clientsecret "<secret>" --json DynamicsCrm.DevKit.Cli.json --profile DEBUG
 ```
 
-## Deploy server projects with profile DEBUG use AD (password **not** encrypted)
-```bat
-DynamicsCrm.DevKit.Cli.exe /conn:"AuthType=AD;Url=http://localhost/CRM;Domain=crm;Username=crmadmin;Password=p@ssw0rd01;" /json:"..\DynamicsCrm.DevKit.Cli.json" /type:"servers" /profile:"DEBUG"
+Deploy one web resource file:
+
+```powershell
+devkit webresource --auth FromPac --pacprofile DEV --file .\js\account.js --webresource new_/js/account.js
 ```
+
+Generate TypeScript form files:
+
+```powershell
+devkit generator --auth FromPac --pacprofile DEV --json DynamicsCrm.DevKit.Cli.json --profile TS-FORM
+```
+
+Generate early-bound classes:
+
+```powershell
+devkit modelbuilder --auth FromPac --pacprofile DEV --json DynamicsCrm.DevKit.Cli.json --profile ALL
+```
+
+Pack a solution:
+
+```powershell
+devkit solution --auth FromPac --pacprofile DEV --json DynamicsCrm.DevKit.Cli.json --profile Pack-Unmanaged
+```
+
+Start MCP:
+
+```powershell
+devkit mcp DynamicsCrm.DevKit --auth FromPac --pacprofile DEV --category standard --dry-run
+```
+
+## Related Pages
+
+* [CLI](CLI)
+* [CLI Commands](CLIs)
+* [MCP Tools](MCPs)
+* [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
+* [Connection](Connection)
