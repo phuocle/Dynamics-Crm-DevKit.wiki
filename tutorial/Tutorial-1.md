@@ -11,8 +11,8 @@
             * ```Extension.cs```
             * ```PluginCore.cs```
             * ```DevKitJson.cs```
-3. Add _```New Project```_ [```03. C# Plugin Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Plugin-Project-Template) to solution.
-    * A popup form _```Add new Plugin Project```_ opened
+3. Add _```New Project```_ [```04. Server Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Server-Project-Template) to solution.
+    * A popup form _```Add new Server Project```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * After connected _```PL.DynamicsCrm.DevKit```_ loaded all entities and bind to dropdown _```Project Name```_
     * Select **```Lead```** in the _```Project Name```_
@@ -78,7 +78,7 @@ private void LeadSubjectAlwaysUppercase(IPluginExecutionContext context, IOrgani
 ## Summary
 This tutorial, you know howto
 * Add [```10. C# Shared Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Shared-Project-Template)
-* Add [```03. C# Plugin Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Plugin-Project-Template)
+* Add [```04. Server Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Server-Project-Template)
 * Add [```01. C# Late Bound Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Late-Bound-Class-Item-Template)
 * Add [```02. C# Plugin Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Plugin-Item-Template)
 * Config _```PL.DynamicsCrm.DevKit.Cli.json```_ for **```Plugins```**

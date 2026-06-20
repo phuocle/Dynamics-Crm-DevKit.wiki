@@ -5,13 +5,8 @@
 * Finish [Tutorial 2: Unit Test Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)
 * Finish [Tutorial 3: WebResource](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3)
 # Coding
-1. Add _```New Item```_ [```09. JavaScript Test```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-Test-Item-Template) to **```test```** folder of **```Paz.LuckeyMonkey.WebResource```** project
-    * A popup form _```Add new Js Test Class```_ opened
-    * Click button **```><```** to create/select a Dynamics 365 connection
-    * After connected _```PL.DynamicsCrm.DevKit```_ loaded all entities and bind to dropdown _```Entity```_
-    * Select **```Lead```** in the _```Entity```_
-    * Click **```OK```**
-2. _```PL.DynamicsCrm.DevKit```_ created **```Lead.test.js```** file under folder **```test```**
+1. Create **```Lead.test.js```** under the **```test```** folder of **```Paz.LuckeyMonkey.WebResource```** project.
+2. Add the test code below to **```Lead.test.js```**.
 3. Rebuild solution to restore **```NuGet```** packages
 4. Make sure you have **```node_modules```** in the project **```Paz.LuckeyMonkey.WebResource```**, if **```NOT```** you should run **```npm install```** in the **```Command Windows Promt```** of the project folder **```Paz.LuckeyMonkey.WebResource```**
 5. Back to the **```Lead.js```** file and edit the return value of variable **```formLead```** like bellow
@@ -87,4 +82,4 @@ define(['xrm-mock', 'sinon'], function (xrm_mock, sinon) {
 11. You finished this tutorial
 ## Summary
 This tutorial, you know howto
-* Add [```09. JavaScript Test```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/JavaScript-Test-Item-Template)
+* Create and run a JavaScript web resource test file.

@@ -16,8 +16,8 @@
     * _```Name```_: **```function```**, _```Type```_: **```String```**, _```Required```_: **```Required```**, _```Direction```_: **```Input```**
     * _```Name```_: **```jsonInput```**, _```Type```_: **```String```**, _```Required```_: **```Optional```**, _```Direction```_: **```Input```**
     * _```Name```_: **```jsonOutput```**, _```Type```_: **```String```**, _```Required```_: **```Required```**, _```Direction```_: **```Output```**
-2. Add _```New Project```_ [```02. C# Custom Action Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Custom-Action-Project-Template) to solution.
-    * A popup form _```Add new Custom Action Project```_ opened
+2. Add _```New Project```_ [```04. Server Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Server-Project-Template) to solution.
+    * A popup form _```Add new Server Project```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * Keep the text box _```Project Name```_ empty
     * Select **```9.0.2.4```** in the _```Crm Version```_ _```PL.DynamicsCrm.DevKit```_ get all ```Microsoft.CrmSdk.CoreAssemblies``` version from _```NuGet```_
@@ -97,5 +97,5 @@
 9. You finished this tutorial
 ## Summary
 This tutorial, you know howto
-* Add [```02. C# Custom Action Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Custom-Action-Project-Template)
+* Add [```04. Server Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Server-Project-Template)
 * Add [```04. C# Custom Action Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Custom-Action-Item-Template)

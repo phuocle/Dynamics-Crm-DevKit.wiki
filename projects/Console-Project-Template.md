@@ -1,7 +1,6 @@
 * Console app project with a ready ```AppSettings.Service``` connection that you can use
     * Ready to run the console app with method ```CheckWhoAmI()``` to check ```AppSettings.Service``` connection
-* Used for [debug plugins/workflows](debug-plugins-workflows)
-    * Ready method ```DebugPlugin()``` to debug ```plugins/workflows```
+* Includes a ready method ```DebugPlugin()``` for local plugin/workflow debugging scenarios.
 ### Notes
 * If you use ```OOB SDK Control Login Dialog``` type, every time the console app run it ask you login to the instance by ```OOB SDK Control Login Dialog```
 * ```Others connection type```, the ```username```, ```password``` saved ```without encrypt``` to ```App.config``` file, because when the console app run, it use these values to connect to the instance.
