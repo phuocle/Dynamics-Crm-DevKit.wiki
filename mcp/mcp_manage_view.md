@@ -152,3 +152,9 @@ SAFETY:
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageViewTool.manage_view`.
+
+## Prompt Examples
+
+- "List public Account views and include their FetchXML."
+- "Update this view layout to add these columns and validate FetchXML/LayoutXML sync."
+- "Set this Contact view as the default public view."

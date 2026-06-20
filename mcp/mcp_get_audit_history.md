@@ -120,3 +120,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetAuditHistoryTool.get_audit_history`.
+
+## Prompt Examples
+
+- "Show audit changes for this account record from last week and highlight field-level updates."
+- "Find recent delete audit entries for contacts and include who performed each operation."
+- "Check whether this integration user changed the Status field on this record."

@@ -96,3 +96,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `Task<CallToolResult>` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetTablesTool.get_tables`.
+
+## Prompt Examples
+
+- "Show metadata for the Account table, including attributes and relationships."
+- "List custom tables that have auditing enabled."
+- "Find the logical name and option values for fields containing Status."

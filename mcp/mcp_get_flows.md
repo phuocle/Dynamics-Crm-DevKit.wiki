@@ -113,3 +113,9 @@ Fuzzy on name_filter / owner_filter: 0/multi → tool returns disambiguation lis
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetFlowsTool.get_flows`.
+
+## Prompt Examples
+
+- "List active cloud flows owned by this user and show their recent run status."
+- "Open this flow and summarize the last five runs, especially failures."
+- "Show failed runs for this flow in the last 24 hours and include error details."

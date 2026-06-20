@@ -177,7 +177,6 @@ Use the skeleton in `mcp_template_doc.md`.
 Mandatory sections:
 
 ```text
-# <tool.name>
 ## Summary
 ## MCP Tool Description (Exact)
 ## Parameters
@@ -187,6 +186,7 @@ Mandatory sections:
 ## Notes
 ## Example
 ## Output
+## Prompt Examples
 ```
 
 The exact description section must be:
@@ -264,6 +264,26 @@ If tokenizer is unavailable, use char_count/4 fallback and say so:
 
 Do not include resource bodies in the tool token count.
 
+### Prompt examples
+
+Every generated tool page must end with:
+
+```markdown
+## Prompt Examples
+
+- "Show me how to use `<tool.name>` to <practical scenario>."
+- "Use `<tool.name>` to <practical scenario>."
+- "Check <target> with `<tool.name>` and summarize what I should do next."
+```
+
+Rules:
+
+- Write at least three examples.
+- Write examples in English.
+- Make each example a natural user prompt, not a JSON input sample.
+- Use practical Dataverse scenarios that match the tool purpose.
+- Do not include Markdown H1 headings in generated tool pages. GitHub Wiki already renders the page title from the file name.
+
 ### Implementation path
 
 Use source code cross-checking to fill:
@@ -322,8 +342,9 @@ Minimum checks:
 6. Every generated page has an estimated token count.
 7. Every generated page has Related MCP Resources.
 8. Every listed resource exists in resources/list or resources/templates/list.
-9. MCP.md has one row per current tool.
-10. No temp metadata files remain in the Wiki folder.
+9. Every generated page has a Prompt Examples section with at least three practical English prompts.
+10. MCP.md has one row per current tool.
+11. No temp metadata files remain in the Wiki folder.
 ```
 
 Example verification approach:
@@ -366,3 +387,9 @@ If stale pages exist and the user did not ask to delete them, explicitly say the
 - Do not place temporary JSON exports in the Wiki folder.
 - Do not change unrelated Wiki files.
 - Do not modify CLI source code for this documentation task.
+
+## Prompt Examples
+
+- "Update the MCP wiki docs from the current DevKit MCP metadata, keep the exact tool descriptions, and add practical prompt examples for every tool."
+- "Regenerate the documentation for all MCP tools, verify the tool count, refresh the MCP index, and report any stale pages without deleting them."
+- "Add a new MCP tool page from tools/list metadata, include related resources, input schema, output notes, and at least three English prompt examples."

@@ -234,3 +234,9 @@ FUZZY/AMBIGUITY:
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `UpsertColumnTool.upsert_column`.
+
+## Prompt Examples
+
+- "Create a required text column on Account with this display name and max length."
+- "Add these options to an existing local picklist and publish the table."
+- "Create a lookup column from this custom table to Contact using the solution prefix."

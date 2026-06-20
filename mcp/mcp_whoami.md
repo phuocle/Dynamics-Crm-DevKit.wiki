@@ -69,3 +69,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `WhoAmITool.whoami`.
+
+## Prompt Examples
+
+- "Show the connected Dataverse user, organization, environment ID, and roles."
+- "Confirm which environment this MCP server is connected to before I make changes."
+- "Check my current user ID and security roles for troubleshooting access."

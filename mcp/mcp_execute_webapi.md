@@ -103,3 +103,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ExecuteWebApiTool.execute_webapi`.
+
+## Prompt Examples
+
+- "Call the WhoAmI Web API endpoint and show the raw response fields."
+- "Run this custom Dataverse action with the provided JSON body and report the result."
+- "Fetch this record through Web API with annotations so I can inspect the raw OData response."

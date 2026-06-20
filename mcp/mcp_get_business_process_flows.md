@@ -101,3 +101,9 @@ Fuzzy on bpf_name: 0/multi → tool returns disambiguation list and stops; AI mu
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetBusinessProcessFlowsTool.get_business_process_flows`.
+
+## Prompt Examples
+
+- "List active business process flows for Opportunity and include their stages."
+- "Find the BPF named Sales Process and show each stage primary entity."
+- "Identify the Dataverse entity name created for this business process flow."

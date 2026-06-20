@@ -70,3 +70,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ParseRecordUrlTool.parse_record_url`.
+
+## Prompt Examples
+
+- "Parse this model-driven app record URL and return the entity logical name and GUID."
+- "Extract the record ID from this Web API URL and resolve the table name."
+- "Identify what Dataverse record this pasted maker portal URL refers to."

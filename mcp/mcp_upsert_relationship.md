@@ -211,3 +211,9 @@ FUZZY/AMBIGUITY:
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `UpsertRelationshipTool.upsert_relationship`.
+
+## Prompt Examples
+
+- "Create a one-to-many relationship from Account to this custom child table."
+- "Update this relationship to use referential restrict delete behavior."
+- "Add this table as a new target for the polymorphic lookup field."

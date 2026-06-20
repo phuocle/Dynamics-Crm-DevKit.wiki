@@ -113,3 +113,9 @@ WHEN TO USE:
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetPluginTraceLogsTool.get_plugin_trace_logs`.
+
+## Prompt Examples
+
+- "Show recent failed plugin trace logs for Account updates and include correlation IDs."
+- "Open this plugin trace log and summarize the exception details."
+- "Find trace logs for this plugin type in the last hour and group them by message."

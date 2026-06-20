@@ -136,3 +136,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageWebResourceTool.manage_webresource`.
+
+## Prompt Examples
+
+- "List JavaScript web resources in this solution that contain account in the name."
+- "Create a new JavaScript web resource from this local file and add it to the solution."
+- "Update this web resource content and keep its display name unchanged."

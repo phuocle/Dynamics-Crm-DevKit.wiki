@@ -122,3 +122,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageRibbonTool.manage_ribbon`.
+
+## Prompt Examples
+
+- "List ribbon buttons for the Account main grid and identify custom buttons."
+- "Add a classic ribbon button that calls this JavaScript function for selected rows."
+- "Hide this out-of-box ribbon button and tell me whether PublishAll is still running."

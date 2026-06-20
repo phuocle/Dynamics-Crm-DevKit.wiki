@@ -81,3 +81,9 @@ WHEN TO USE:
 ## Output
 
 Returns `Task<CallToolResult>` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetMessagesTool.get_messages`.
+
+## Prompt Examples
+
+- "List SDK messages available for plugins on the Account table."
+- "Show details for this legacy Custom Action, including input and output parameters."
+- "Find global custom actions and identify which plugin steps are registered."

@@ -216,8 +216,6 @@ Do not use source code as the final description source unless the user explicitl
 Copy this skeleton into each generated `mcp_<tool_name>.md` file and replace every placeholder.
 
 ````markdown
-# <tool.name>
-
 ## Summary
 
 | Field | Value |
@@ -286,6 +284,12 @@ This tool does not require any MCP resources.
 ## Output
 
 Describe the normal output shape in concise terms. Mention important structured result fields when the implementation returns a named result model.
+
+## Prompt Examples
+
+- "Show me how to use `<tool.name>` to <practical scenario>."
+- "Use `<tool.name>` to <practical scenario>."
+- "Check <target> with `<tool.name>` and summarize what I should do next."
 ````
 
 ## Generation Checklist
@@ -308,7 +312,8 @@ Get-ChildItem .\DynamicsCrm.DevKit.Wiki\mcp\mcp_*.md |
 7. Confirm source paths and categories match `McpServerHost.ToolCategoryMap`.
 8. Confirm every page has a "Related MCP Resources" section.
 9. Confirm listed resources exist in `resources/list` or `resources/templates/list` from the same server run.
-10. Confirm resource contents are not copied wholesale into tool pages unless explicitly requested.
+10. Confirm every generated page has a "Prompt Examples" section with at least three practical English prompts.
+11. Confirm resource contents are not copied wholesale into tool pages unless explicitly requested.
 
 ## Template Change Policy
 

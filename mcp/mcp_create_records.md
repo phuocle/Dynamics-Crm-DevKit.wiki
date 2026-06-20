@@ -86,3 +86,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `Task<CallToolResult>` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `CreateRecordsTool.create_records`.
+
+## Prompt Examples
+
+- "Create ten demo account records from this JSON array and report any rows that failed."
+- "Import these contacts from a CSV file and resolve lookup fields by name where possible."
+- "Bulk create sample opportunities with controlled parallelism and summarize partial failures."

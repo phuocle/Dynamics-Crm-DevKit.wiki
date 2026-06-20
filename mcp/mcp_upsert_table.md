@@ -168,3 +168,9 @@ FUZZY/AMBIGUITY:
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `UpsertTableTool.upsert_table`.
+
+## Prompt Examples
+
+- "Create a new user-owned custom table with notes enabled in this solution."
+- "Enable Dataverse Search for this existing table and publish metadata changes."
+- "Update this table display name and description without changing ownership."

@@ -86,3 +86,9 @@ WHEN TO USE:
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetBusinessRulesTool.get_business_rules`.
+
+## Prompt Examples
+
+- "List active business rules on Account so I can review client-side form behavior."
+- "Show details for this business rule and explain the conditions and actions."
+- "Check whether any Contact business rule hides or requires fields on all forms."

@@ -232,3 +232,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageCommandTool.manage_command`.
+
+## Prompt Examples
+
+- "List modern command bar commands for Account main grid in this app."
+- "Create a JavaScript command button on the Contact form command bar."
+- "Hide this out-of-box command in the specified model-driven app."

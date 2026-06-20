@@ -93,3 +93,9 @@ WHEN TO USE:
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetCustomApisTool.get_custom_apis`.
+
+## Prompt Examples
+
+- "List unmanaged Custom APIs bound to Account and show their request parameters."
+- "Inspect this Custom API and tell me whether it is a function or action."
+- "Find active global Custom APIs and include plugin binding information."

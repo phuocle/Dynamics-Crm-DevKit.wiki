@@ -125,3 +125,9 @@ Fuzzy on assembly_name: 0/multi → tool returns disambiguation list and stops; 
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetPluginsTool.get_plugins`.
+
+## Prompt Examples
+
+- "List active plugin steps registered on Contact update and include images."
+- "Inspect this plugin assembly and show its types, steps, and registered images."
+- "Find all synchronous pre-operation plugin steps for the Account table."

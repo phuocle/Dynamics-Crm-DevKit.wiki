@@ -112,3 +112,9 @@ WHEN TO USE:
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetWorkflowsTool.get_workflows`.
+
+## Prompt Examples
+
+- "List active real-time workflows on Lead and show their trigger fields."
+- "Inspect this workflow and summarize its mode, scope, run-as setting, and steps."
+- "Find workflows triggered when the owner changes on Opportunity."

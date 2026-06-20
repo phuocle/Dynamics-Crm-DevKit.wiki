@@ -83,3 +83,9 @@ WHEN TO USE:
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ExecuteFetchXmlTool.execute_fetchxml`.
+
+## Prompt Examples
+
+- "Run this FetchXML query for active accounts and return a compact markdown table."
+- "Query contacts joined to their parent accounts and limit the result to 50 records."
+- "Use FetchXML to aggregate opportunities by owner and explain the returned totals."

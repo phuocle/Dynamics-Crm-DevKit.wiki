@@ -135,3 +135,9 @@ See docs://instructions_for_manage_app for the operation workflow and examples.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageAppTool.manage_app`.
+
+## Prompt Examples
+
+- "Show details for this model-driven app, including navigation and components."
+- "Add this table to the app navigation under the Service area and publish the sitemap update."
+- "Validate this app after navigation changes and report any missing components."

@@ -132,3 +132,9 @@ Fuzzy on form_name (contains): 0/multi → tool returns disambiguation list and 
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageFormTool.manage_form`.
+
+## Prompt Examples
+
+- "List Account main forms and identify which one should be updated."
+- "Add this JavaScript library and onload handler to the Contact main form."
+- "Add these fields to a new section on the Opportunity form with validation enabled."

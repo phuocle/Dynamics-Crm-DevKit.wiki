@@ -139,3 +139,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageChoiceTool.manage_choice`.
+
+## Prompt Examples
+
+- "Create a global choice for invoice status with Draft, Confirmed, and Paid options."
+- "Add a Cancelled option to this global choice and publish the affected option set."
+- "Rename these choice labels and assign colors to each option."

@@ -85,3 +85,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetSolutionComponentsTool.get_solution_components`.
+
+## Prompt Examples
+
+- "List components in this solution and flag any active unmanaged layers."
+- "Show the component type summary for this solution before packaging it."
+- "Find whether this web resource or workflow is included in the solution."

@@ -93,3 +93,9 @@ WHEN TO USE:
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `SearchRecordsTool.search_records`.
+
+## Prompt Examples
+
+- "Search Dataverse for this customer name across accounts and contacts."
+- "Check whether Relevance Search is enabled and list indexed tables."
+- "Search active records matching this phrase and return the top 20 results."

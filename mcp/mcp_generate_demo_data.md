@@ -116,3 +116,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GenerateDemoDataTool.generate_demo_data`.
+
+## Prompt Examples
+
+- "Generate 100 reproducible account demo records for this date range and save the JSON file."
+- "Create contact demo data with phone numbers matching this regex and rotate these job titles."
+- "Generate sample rows for this table using real lookup IDs and fixed created-on dates."

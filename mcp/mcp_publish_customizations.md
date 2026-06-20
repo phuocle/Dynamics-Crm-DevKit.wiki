@@ -89,3 +89,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `PublishCustomizationsTool.publish_customizations`.
+
+## Prompt Examples
+
+- "Publish customizations for Account and Contact only."
+- "Publish this model-driven app after metadata and sitemap changes."
+- "Run a full publish because recent changes are not visible in the app."

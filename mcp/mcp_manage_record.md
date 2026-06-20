@@ -106,3 +106,9 @@ WHEN TO USE:
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageRecordTool.manage_record`.
+
+## Prompt Examples
+
+- "Read this account record and return only name, status, and owner fields."
+- "Create a contact linked to this account using the correct lookup syntax."
+- "Update this record with these field values and confirm the changed columns."

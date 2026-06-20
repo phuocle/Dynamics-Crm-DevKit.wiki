@@ -116,3 +116,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageRoleTool.manage_role`.
+
+## Prompt Examples
+
+- "Show effective privileges for this user on the Account table."
+- "Copy this security role to a new role name and preserve all privileges."
+- "Assign this role to the user by email and confirm the assignment."

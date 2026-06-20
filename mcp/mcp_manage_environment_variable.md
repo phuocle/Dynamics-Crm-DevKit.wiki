@@ -138,3 +138,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageEnvironmentVariableTool.manage_environment_variable`.
+
+## Prompt Examples
+
+- "List environment variables in this solution and show their current values safely."
+- "Create a string environment variable for an API endpoint with this default value."
+- "Clear the current value for this variable so it falls back to the default."

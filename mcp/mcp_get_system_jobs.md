@@ -113,3 +113,9 @@ This tool does not require any MCP resources.
 ## Output
 
 Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetSystemJobsTool.get_system_jobs`.
+
+## Prompt Examples
+
+- "Show failed async jobs from the last 24 hours and summarize the error messages."
+- "Open this system job and include the stack trace details."
+- "Find failed solution import jobs and report the correlation IDs."
