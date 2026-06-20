@@ -33,5 +33,4 @@ Before saving a template, check:
 | T4 syntax appears in output | A control block was not closed correctly. |
 | A class name is duplicated | The template used `Context.Class` where `Context.ClassWithOrder` was needed. |
 
-Return to [T4 Templates](T4) for the context property reference.
-
+Return to [T4 Templates](T4-Templates) for the context property reference.

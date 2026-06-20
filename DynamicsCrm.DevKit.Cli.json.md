@@ -375,5 +375,5 @@ Fields:
 ## Related Pages
 
 * [DynamicsCrm.DevKit.Cli](DynamicsCrm.DevKit.Cli)
-* [CLI Commands](CLIs)
+* [CLI Commands](CLI-Commands)
 * [Connection](Connection)

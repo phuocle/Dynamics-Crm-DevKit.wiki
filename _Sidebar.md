@@ -8,14 +8,14 @@
 
 ## DynamicsCrm.DevKit
 * [Tutorials](Tutorials)
-* [VSIX](Vsix)
-  * [Project Templates](Projects-Template)
-  * [Item Templates](Items-Template)
-  * [T4 Templates](T4)
-  * [VSIX Commands](Vsix-Commands)
+* [VSIX](VSIX)
+  * [Project Templates](Project-Templates)
+  * [Item Templates](Item-Templates)
+  * [T4 Templates](T4-Templates)
+  * [VSIX Commands](VSIX-Commands)
 * [CLI](CLI)
-  * [CLI Commands](CLIs)
-  * [MCP Tools](MCPs)
+  * [CLI Commands](CLI-Commands)
+  * [MCP Tools](MCP-Tools)
 * [Tools](Tools)
 * [Analyzers](Analyzers)
 

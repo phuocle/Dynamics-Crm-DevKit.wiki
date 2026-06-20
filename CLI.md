@@ -6,12 +6,11 @@ DynamicsCrm.DevKit CLI is the command-line surface for automation and the host f
 
 | Area | Description |
 |---|---|
-| [Commands](CLIs) | `devkit` commands for generation, deployment, solution packaging, model building, web resources, reports, and compatibility aliases. |
-| [MCP](MCPs) | MCP server tools exposed by the CLI for AI agent integration. |
+| [CLI Commands](CLI-Commands) | `devkit` commands for generation, deployment, solution packaging, model building, web resources, reports, and compatibility aliases. |
+| [MCP Tools](MCP-Tools) | MCP server tools exposed by the CLI for AI agent integration. |
 
 ## Related
 
 * [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
 * [Connection](Connection)
 * [Tools](Tools)
-

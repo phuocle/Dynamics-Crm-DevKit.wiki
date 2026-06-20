@@ -1,4 +1,4 @@
-# CLIs
+# CLI Commands
 
 `devkit` is the command-line tool for DynamicsCrm.DevKit automation. It supports code generation, Dataverse server component deployment, web resource deployment, solution packaging, report operations, data source creation, and MCP server hosting for AI agents.
 

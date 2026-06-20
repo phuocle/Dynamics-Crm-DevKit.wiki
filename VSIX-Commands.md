@@ -16,8 +16,8 @@ Most commands appear from the editor or Solution Explorer context menu. Web reso
 
 ## Related
 
-* [Project Templates](Projects-Template)
-* [Item Templates](Items-Template)
+* [Project Templates](Project-Templates)
+* [Item Templates](Item-Templates)
 * [Mapping WebResource](Mapping-WebResource)
 * [New WebResource](New-WebResource)
 

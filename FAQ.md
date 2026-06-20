@@ -12,8 +12,8 @@ The wiki is organized by documentation area, but links use the page slug. For ex
 
 ## Where are template docs?
 
-Use [Project Templates](Projects-Template) and [Item Templates](Items-Template).
+Use [Project Templates](Project-Templates) and [Item Templates](Item-Templates).
 
 ## Where are command docs?
 
-Use [VSIX Commands](Vsix-Commands), [CLI Commands](CLIs), and [MCP Tools](MCPs).
+Use [VSIX Commands](VSIX-Commands), [CLI Commands](CLI-Commands), and [MCP Tools](MCP-Tools).

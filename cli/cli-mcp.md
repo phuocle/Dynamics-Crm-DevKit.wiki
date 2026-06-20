@@ -26,4 +26,4 @@ devkit mcp --setup-guide
 
 ## Related Pages
 
-- [MCPs](MCPs)
+- [MCP-Tools](MCP-Tools)

@@ -20,4 +20,4 @@ This page lists the command documentation pages for the `devkit` CLI.
 | `proxytype` | Deprecated | [cli-proxytype](cli-proxytype) |
 | `legacy-solution` | Deprecated | [cli-legacy-solution](cli-legacy-solution) |
 
-See also: [CLIs](CLIs)
+See also: [CLI-Commands](CLI-Commands)

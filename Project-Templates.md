@@ -1,4 +1,4 @@
-# Projects Template
+# Project Templates
 
 | No. | Project Template | Description |
 |---|---|---|

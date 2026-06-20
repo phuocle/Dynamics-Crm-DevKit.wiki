@@ -67,5 +67,5 @@ Default template names are reserved by the VSIX and cannot be duplicated by a cu
 Related pages:
 
 * [Configuration](Configuration)
-* [T4 Templates](T4)
-* [VSIX Commands](Vsix-Commands)
+* [T4 Templates](T4-Templates)
+* [VSIX Commands](VSIX-Commands)

@@ -1,4 +1,4 @@
-# Items Template
+# Item Templates
 
 | No. | Item Template | Description | T4 customize |
 |---|---|---|---|

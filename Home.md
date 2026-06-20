@@ -21,7 +21,7 @@ Start with Install, Connection, and Configuration if this is your first time usi
 | Area | What you will find |
 |---|---|
 | [Tutorials](Tutorials) | Practical walkthroughs that combine templates, generated code, deployment, testing, and Dataverse configuration. |
-| [VSIX](Vsix) | Visual Studio project templates, item templates, T4 template customization, and right-click commands. |
+| [VSIX](VSIX) | Visual Studio project templates, item templates, T4 template customization, and right-click commands. |
 | [CLI](CLI) | Command-line automation and MCP server documentation for repeatable local, CI, and AI-assisted workflows. |
 | [Tools](Tools) | Companion `devkit-tool` commands for docs, coverage, minification, entity scaffolding, and solution diagnostics. |
 | [Analyzers](Analyzers) | Roslyn diagnostics for Dataverse plugin, workflow, HTTP, SDK, tracing, image, and sandbox best practices. |
@@ -30,17 +30,17 @@ Start with Install, Connection, and Configuration if this is your first time usi
 
 | Page | Use it for |
 |---|---|
-| [Project Templates](Projects-Template) | Choose the correct Visual Studio project type for shared code, server code, packages, web resources, tests, reports, and solution packaging. |
-| [Item Templates](Items-Template) | Add generated classes and files such as plugins, workflow activities, Custom APIs, data providers, tests, JavaScript, and TypeScript assets. |
-| [T4 Templates](T4) | Customize generated C# item template code, including team-specific plugin frameworks and Package Project scenarios with NuGet dependencies. |
-| [VSIX Commands](Vsix-Commands) | Understand Visual Studio context menu commands such as deploy web resource, deploy TypeScript release, and add `CrmPluginRegistration`. |
+| [Project Templates](Project-Templates) | Choose the correct Visual Studio project type for shared code, server code, packages, web resources, tests, reports, and solution packaging. |
+| [Item Templates](Item-Templates) | Add generated classes and files such as plugins, workflow activities, Custom APIs, data providers, tests, JavaScript, and TypeScript assets. |
+| [T4 Templates](T4-Templates) | Customize generated C# item template code, including team-specific plugin frameworks and Package Project scenarios with NuGet dependencies. |
+| [VSIX Commands](VSIX-Commands) | Understand Visual Studio context menu commands such as deploy web resource, deploy TypeScript release, and add `CrmPluginRegistration`. |
 
 ## CLI Details
 
 | Page | Use it for |
 |---|---|
-| [CLI Commands](CLIs) | Learn the `devkit` commands for generation, deployment, model building, web resources, reports, solutions, and legacy aliases. |
-| [MCP Tools](MCPs) | Browse the MCP tools hosted by the CLI for Dataverse-aware AI agent workflows. |
+| [CLI Commands](CLI-Commands) | Learn the `devkit` commands for generation, deployment, model building, web resources, reports, solutions, and legacy aliases. |
+| [MCP Tools](MCP-Tools) | Browse the MCP tools hosted by the CLI for Dataverse-aware AI agent workflows. |
 
 ## Reference
 

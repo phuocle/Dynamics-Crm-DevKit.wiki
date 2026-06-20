@@ -1,4 +1,4 @@
-# MCPs
+# MCP Tools
 
 Tool | Category | Estimated Tokens | Notes
 -----|----------|------------------|------

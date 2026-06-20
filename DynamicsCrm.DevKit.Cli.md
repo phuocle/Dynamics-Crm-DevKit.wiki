@@ -132,7 +132,7 @@ devkit mcp DynamicsCrm.DevKit --auth FromPac --pacprofile DEV --category standar
 ## Related Pages
 
 * [CLI](CLI)
-* [CLI Commands](CLIs)
-* [MCP Tools](MCPs)
+* [CLI Commands](CLI-Commands)
+* [MCP Tools](MCP-Tools)
 * [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
 * [Connection](Connection)
