@@ -56,7 +56,6 @@
 * [DEVKIT1019](DEVKIT1019)
 * [DEVKIT1020](DEVKIT1020)
 * [DEVKIT1021](DEVKIT1021)
-* [devkit-cli-commands](devkit-cli-commands)
 * [DevKit-File-Item-Template](DevKit-File-Item-Template)
 * [DynamicsCrm.DevKit.Cli](DynamicsCrm.DevKit.Cli)
 * [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
