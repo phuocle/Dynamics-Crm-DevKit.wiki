@@ -1,5 +1,3 @@
-# CLI Command: webresource
-
 > **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-webresource
 
 ## Overview

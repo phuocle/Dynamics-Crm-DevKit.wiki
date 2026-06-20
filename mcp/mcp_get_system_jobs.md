@@ -1,5 +1,3 @@
-# get_system_jobs
-
 ## Summary
 
 | Field | Value |

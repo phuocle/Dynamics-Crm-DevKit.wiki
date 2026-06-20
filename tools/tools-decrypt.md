@@ -1,5 +1,3 @@
-# Tool Command: decrypt
-
 ## Description
 
 Decrypt an encrypted password string.

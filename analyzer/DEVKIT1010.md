@@ -1,4 +1,4 @@
-﻿# DEVKIT1010: Set Timeout for External HTTP Calls
+# Set Timeout for External HTTP Calls
 
 ## Description
 

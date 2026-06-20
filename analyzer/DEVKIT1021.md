@@ -1,4 +1,4 @@
-# DEVKIT1021: Use ITracingService in Catch Blocks
+# Use ITracingService in Catch Blocks
 
 ## Description
 

@@ -1,5 +1,3 @@
-# manage_command
-
 ## Summary
 
 | Field | Value |

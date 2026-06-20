@@ -1,4 +1,4 @@
-﻿# DEVKIT1002: Don't Use ColumnSet(true)
+# Don't Use ColumnSet(true)
 
 ## Description
 

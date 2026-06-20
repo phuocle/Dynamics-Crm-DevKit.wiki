@@ -1,6 +1,5 @@
-# Task
 * Create Unit Test Custom Workflow
-# Prerequisites
+## Prerequisites
 * Finish [Tutorial 1: Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 * Finish [Tutorial 2: Unit Test Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)
 * Finish [Tutorial 3: WebResource](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3)
@@ -10,7 +9,7 @@
 * Finish [Tutorial 7: Custom Action](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-7)
 * Finish [Tutorial 8: Plugin and Unit Test Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-8)
 * Finish [Tutorial 9: Qualify Lead](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-9)
-# Coding
+## Coding
 1. Add _```New Project```_ [```06. C# Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Test-Project-Template) **```Paz.LuckeyMonkey.Workflow.Test```** to your solution 
 2. Add _```New Item```_ [```05. C# Test Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Item-Template) **```RetrieveUsersTest```** to **```Paz.LuckeyMonkey.Workflow.Test```** project
 3. Edit **```RetrieveUsersTest.cs```**

@@ -1,5 +1,3 @@
-# CLI Command: downloadreport
-
 ## Purpose
 
 `devkit downloadreport` downloads reports from a Dataverse solution.

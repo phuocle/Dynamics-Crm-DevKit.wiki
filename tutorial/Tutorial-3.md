@@ -1,10 +1,9 @@
-# Task
 * When creating lead, topic field always uppercase. But when editing, it cannot edit
 * When creating/editing lead, if user enter Business Phone they should be enter Mobile Phone too and vice versa. Otherwise, 2 fields can be blank
-# Prerequisites
+## Prerequisites
 * Finish [Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 * Finish [Tutorial 2](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)
-# Coding
+## Coding
 1. Add _```New Project```_ [```05. C# WebResource Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/WebResource-Project-Template) to your solution
     * A popup form _```Add new WebResource Project```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection

@@ -1,5 +1,3 @@
-# CLI Command: mcp
-
 ## Purpose
 
 `devkit mcp` starts the DynamicsCrm.DevKit MCP server for AI agent integration. It can also print setup guidance or list available MCP tools.

@@ -1,5 +1,3 @@
-# C# Plugin T4 Customize
-
 Use this page when customizing the T4 template behind [C# Plugin Class](CSharp-Plugin-Item-Template). The default template is `Plugin.tt`.
 
 ## When To Customize

@@ -1,5 +1,3 @@
-# Tools
-
 `devkit-tool` is the DynamicsCrm.DevKit companion .NET global tool for documentation generation, code documentation, coverage conversion, minification, password decryption, entity scaffolding, and solution layer inspection.
 
 ## Commands

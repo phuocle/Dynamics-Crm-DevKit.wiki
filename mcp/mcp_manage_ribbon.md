@@ -1,5 +1,3 @@
-# manage_ribbon
-
 ## Summary
 
 | Field | Value |

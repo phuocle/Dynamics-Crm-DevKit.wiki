@@ -1,4 +1,4 @@
-﻿# DEVKIT1004: Use of Deprecated SDK Messages
+# Use of Deprecated SDK Messages
 
 ## Description
 

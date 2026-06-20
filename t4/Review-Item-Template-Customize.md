@@ -1,5 +1,3 @@
-# Review T4 Output
-
 The Review window shows the code generated from the current T4 template and the current wizard selections. Use it before saving a custom template or making it the default.
 
 ## What Review Checks

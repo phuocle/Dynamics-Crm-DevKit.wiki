@@ -1,5 +1,3 @@
-# get_plugins
-
 ## Summary
 
 | Field | Value |

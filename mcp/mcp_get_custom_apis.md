@@ -1,5 +1,3 @@
-# get_custom_apis
-
 ## Summary
 
 | Field | Value |

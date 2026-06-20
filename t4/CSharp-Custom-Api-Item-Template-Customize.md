@@ -1,5 +1,3 @@
-# C# Custom API T4 Customize
-
 Use this page when customizing the T4 template behind [C# Custom API Class](CSharp-Custom-Api-Item-Template). The default template is `CustomApi.tt`.
 
 ## When To Customize

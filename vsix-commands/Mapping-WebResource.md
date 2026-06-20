@@ -1,5 +1,3 @@
-# Mapping WebResource
-
 Use this page when DynamicsCrm.DevKit asks you to map a local web resource file to an existing Dataverse web resource.
 
 The mapping dialog appears when the selected local file is ready to deploy, but DevKit cannot infer an existing web resource from the current solution configuration.

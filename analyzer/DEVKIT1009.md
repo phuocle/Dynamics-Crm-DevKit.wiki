@@ -1,4 +1,4 @@
-﻿# DEVKIT1009: Set KeepAlive to False for External HTTP Calls
+# Set KeepAlive to False for External HTTP Calls
 
 ## Description
 

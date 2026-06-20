@@ -1,5 +1,3 @@
-# Project Templates
-
 | No. | Project Template | Description |
 |---|---|---|
 | 01 | [Shared Project](Shared-Project-Template) | Shared Dataverse code, generated entity helpers, and reusable project items. |

@@ -1,5 +1,3 @@
-# get_plugin_trace_logs
-
 ## Summary
 
 | Field | Value |

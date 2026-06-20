@@ -1,4 +1,4 @@
-﻿# DEVKIT1003: Plugin Image Validation
+# Plugin Image Validation
 
 ## Description
 

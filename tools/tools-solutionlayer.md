@@ -1,5 +1,3 @@
-# Tool Command: solutionlayer
-
 ## Description
 
 Check unmanaged active solution layers in Dataverse solutions.

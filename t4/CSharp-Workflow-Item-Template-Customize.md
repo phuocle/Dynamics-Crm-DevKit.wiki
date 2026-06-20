@@ -1,5 +1,3 @@
-# C# Workflow T4 Customize
-
 Use this page when customizing the T4 template behind [C# Workflow Class](CSharp-Workflow-Item-Template). The default template is `Workflow.tt`.
 
 ## When To Customize

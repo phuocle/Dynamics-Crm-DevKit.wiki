@@ -1,4 +1,4 @@
-﻿# DEVKIT1005: EntityReference Maybe Null
+# EntityReference Maybe Null
 
 ## Description
 

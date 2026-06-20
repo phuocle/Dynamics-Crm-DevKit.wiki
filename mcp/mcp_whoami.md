@@ -1,5 +1,3 @@
-# whoami
-
 ## Summary
 
 | Field | Value |

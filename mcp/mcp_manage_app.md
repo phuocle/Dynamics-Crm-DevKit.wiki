@@ -1,5 +1,3 @@
-# manage_app
-
 ## Summary
 
 | Field | Value |

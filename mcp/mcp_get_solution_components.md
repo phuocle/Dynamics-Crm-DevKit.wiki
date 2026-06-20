@@ -1,5 +1,3 @@
-# get_solution_components
-
 ## Summary
 
 | Field | Value |

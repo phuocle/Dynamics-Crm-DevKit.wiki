@@ -1,5 +1,3 @@
-# Tool Command: createentity
-
 ## Description
 
 Create a Dataverse entity with standard forms and attributes.

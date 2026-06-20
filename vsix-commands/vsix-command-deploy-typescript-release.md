@@ -1,5 +1,3 @@
-# VSIX Command: Deploy TypeScript Release
-
 `Deploy TypeScript (Release)` builds the selected deployable TypeScript file in Release mode, deploys the generated JavaScript to an existing Dataverse web resource, then publishes it.
 
 ## Command Source

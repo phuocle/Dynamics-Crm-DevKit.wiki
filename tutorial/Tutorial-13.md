@@ -1,6 +1,5 @@
-# Task
 * Create Console Application
-# Coding
+## Coding
 1. Add _```New Project```_ [```01. C# Console Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Console-Project-Template) to your solution
     * A popup form _```Add new Console Project```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection

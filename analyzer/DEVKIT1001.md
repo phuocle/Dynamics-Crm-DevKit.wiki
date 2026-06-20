@@ -1,4 +1,4 @@
-﻿# DEVKIT1001: Create/Update Message Should Have Filtering Attributes
+# Create/Update Message Should Have Filtering Attributes
 
 ## Description
 

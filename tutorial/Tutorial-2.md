@@ -1,8 +1,7 @@
-# Task
 * Create Unit Test Plugin
-# Prerequisites
+## Prerequisites
 * Finish [Tutorial 1](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
-# Coding
+## Coding
 1. Add _```New Project```_  [```09. C# ProxyTypes Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/ProxyTypes-Project-Template) to your solution
     * A popup form _```Add new Proxy Types Project```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection

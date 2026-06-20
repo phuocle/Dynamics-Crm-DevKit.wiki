@@ -1,4 +1,4 @@
-﻿# DEVKIT1016: Avoid Retrieving Unpublished Metadata
+# Avoid Retrieving Unpublished Metadata
 
 ## Description
 

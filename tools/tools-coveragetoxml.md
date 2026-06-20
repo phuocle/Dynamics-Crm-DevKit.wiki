@@ -1,5 +1,3 @@
-# Tool Command: coveragetoxml
-
 ## Description
 
 Convert Visual Studio `.coverage` files to XML.

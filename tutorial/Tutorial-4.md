@@ -1,10 +1,9 @@
-# Task
 * Create Javascript Unit Test WebResource
-# Prerequisites
+## Prerequisites
 * Finish [Tutorial 1: Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 * Finish [Tutorial 2: Unit Test Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)
 * Finish [Tutorial 3: WebResource](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3)
-# Coding
+## Coding
 1. Create **```Lead.test.js```** under the **```test```** folder of **```Paz.LuckeyMonkey.WebResource```** project.
 2. Add the test code below to **```Lead.test.js```**.
 3. Rebuild solution to restore **```NuGet```** packages

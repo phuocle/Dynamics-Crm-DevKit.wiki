@@ -1,4 +1,4 @@
-﻿# DEVKIT1006: Don't Use Batch Request Types in Plug-ins
+# Don't Use Batch Request Types in Plug-ins
 
 ## Description
 

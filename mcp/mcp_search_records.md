@@ -1,5 +1,3 @@
-# search_records
-
 ## Summary
 
 | Field | Value |

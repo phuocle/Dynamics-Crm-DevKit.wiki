@@ -1,5 +1,3 @@
-# VSIX Command: Deploy WebResource
-
 `Deploy WebResource` deploys the selected local file to an existing Dataverse web resource, then publishes that web resource.
 
 ## Command Source

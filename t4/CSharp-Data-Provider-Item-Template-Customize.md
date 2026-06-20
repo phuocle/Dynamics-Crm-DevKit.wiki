@@ -1,5 +1,3 @@
-# C# Data Provider T4 Customize
-
 Use this page when customizing the T4 templates behind [C# Data Provider Class](CSharp-Data-Provider-Item-Template).
 
 ## Default Templates

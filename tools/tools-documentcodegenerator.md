@@ -1,5 +1,3 @@
-# Tool Command: documentcodegenerator
-
 ## Description
 
 Generate server-side code documentation from compiled assemblies.

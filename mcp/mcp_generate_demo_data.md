@@ -1,5 +1,3 @@
-# generate_demo_data
-
 ## Summary
 
 | Field | Value |

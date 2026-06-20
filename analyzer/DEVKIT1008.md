@@ -1,4 +1,4 @@
-﻿# DEVKIT1008: Don't Use Parallel Execution in Plug-ins
+# Don't Use Parallel Execution in Plug-ins
 
 ## Description
 

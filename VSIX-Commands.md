@@ -1,5 +1,3 @@
-# VSIX Commands
-
 DynamicsCrm.DevKit adds Visual Studio context menu commands for common Dataverse development tasks. These commands run inside the VSIX extension and are separate from the `devkit` CLI commands.
 
 Most commands appear from the editor or Solution Explorer context menu. Web resource commands also appear under the `DynamicsCrm.DevKit` submenu when a deployable file is selected.

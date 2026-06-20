@@ -1,6 +1,5 @@
-# Task
 * Lead have 3 custom fields: LEAD_FIELD1, LEAD_FIELD2, LEAD_FIELD3 mapping correspond with 3 custom fields: ACC_FIELD1, ACC_FIELD2, ACC_FIELD3 in Account. When lead qualified, make sure 3 custom fields should copy from lead to account
-# Prerequisites
+## Prerequisites
 * Finish [Tutorial 1: Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 * Finish [Tutorial 2: Unit Test Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)
 * Finish [Tutorial 3: WebResource](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3)
@@ -8,7 +7,7 @@
 * Finish [Tutorial 5: Custom Workflow](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-5)
 * Finish [Tutorial 6: WebApiClient](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-6)
 * Finish [Tutorial 7: Custom Action](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-7)
-# Coding
+## Coding
 1. Goto Dynamics 365 and do the following configure
 * **```Lead```** entity, add **```3```** _```Single Line of Text```_ fields: **```paz_field1```**, **```paz_field2```**, **```paz_field3```**
 * **```Account```** entity, add **```3```** _```Single Line of Text```_ fields: **```paz_field1```**, **```paz_field2```**, **```paz_field3```**

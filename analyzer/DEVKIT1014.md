@@ -1,4 +1,4 @@
-﻿# DEVKIT1014: Avoid AppDomain Event Registration in Plug-ins
+# Avoid AppDomain Event Registration in Plug-ins
 
 ## Description
 

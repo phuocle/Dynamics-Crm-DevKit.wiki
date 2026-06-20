@@ -1,5 +1,3 @@
-# CLI Command: downloadwebresource
-
 ## Purpose
 
 `devkit downloadwebresource` downloads web resources from a Dataverse solution.

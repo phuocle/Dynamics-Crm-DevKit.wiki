@@ -1,5 +1,3 @@
-# CLI Command: datasource
-
 ## Purpose
 
 `devkit datasource` creates virtual table data source records from configuration.

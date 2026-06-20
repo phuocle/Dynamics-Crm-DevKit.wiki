@@ -1,5 +1,3 @@
-# get_tables
-
 ## Summary
 
 | Field | Value |

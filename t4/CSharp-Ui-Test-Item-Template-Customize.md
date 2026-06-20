@@ -1,5 +1,3 @@
-# C# UI Test T4 Customize
-
 Use this page when customizing the T4 template behind [C# UI Test Class](CSharp-Ui-Test-Item-Template). The default template is `UiTest.tt`.
 
 ## When To Customize

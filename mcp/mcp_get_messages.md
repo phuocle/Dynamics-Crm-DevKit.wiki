@@ -1,5 +1,3 @@
-# get_messages
-
 ## Summary
 
 | Field | Value |

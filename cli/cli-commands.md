@@ -1,5 +1,3 @@
-# CLI Commands
-
 This page lists the command documentation pages for the `devkit` CLI.
 
 | Command | Status | Documentation |

@@ -1,5 +1,3 @@
-# VSIX Command: Deploy New WebResource
-
 `Deploy New WebResource` creates a new Dataverse web resource from the selected local file, adds it to a solution, publishes it, and saves the local mapping.
 
 ## Command Source

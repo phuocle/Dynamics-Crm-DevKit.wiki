@@ -1,4 +1,4 @@
-﻿# DEVKIT1012: Consider Using ITracingService in Plug-ins
+# Consider Using ITracingService in Plug-ins
 
 ## Description
 

@@ -1,5 +1,3 @@
-# CLI Command: server
-
 > **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-server
 
 ## Overview

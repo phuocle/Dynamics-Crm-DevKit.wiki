@@ -1,5 +1,3 @@
-# Prompt: Update MCP Wiki Tool Documentation
-
 You are updating the DynamicsCrm.DevKit MCP wiki documentation.
 
 Read this file first, then read:

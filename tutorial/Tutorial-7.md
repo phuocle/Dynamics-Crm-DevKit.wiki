@@ -1,13 +1,12 @@
-# Task
 * Qualify lead don't create Opportunity, create Account and move to Account page after success qualified
-# Prerequisites
+## Prerequisites
 * Finish [Tutorial 1: Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 * Finish [Tutorial 2: Unit Test Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)
 * Finish [Tutorial 3: WebResource](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3)
 * Finish [Tutorial 4: Unit Test WebResource](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-4)
 * Finish [Tutorial 5: Custom Workflow](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-5)
 * Finish [Tutorial 6: WebApiClient](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-6)
-# Coding
+## Coding
 1. Goto Dynamics 365, create a **```Custom Action```** then **```Activated```** with these information bellow
 * _```Process Name```_: **```Ajax```**
 * _```Unique Name```_: **```paz_Ajaz```**

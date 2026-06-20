@@ -1,5 +1,3 @@
-# manage_choice
-
 ## Summary
 
 | Field | Value |

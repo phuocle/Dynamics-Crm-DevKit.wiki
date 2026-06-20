@@ -1,5 +1,3 @@
-# CLI Command: workflow
-
 ## Status
 
 Deprecated. Use [cli-server](cli-server).

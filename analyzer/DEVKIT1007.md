@@ -1,4 +1,4 @@
-﻿# DEVKIT1007: IPlugin Implementations Should Be Stateless
+# IPlugin Implementations Should Be Stateless
 
 ## Description
 

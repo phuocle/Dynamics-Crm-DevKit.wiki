@@ -1,5 +1,3 @@
-# Item Templates
-
 | No. | Item Template | Description | T4 customize |
 |---|---|---|---|
 | 01 | [C# Late Bound Class](CSharp-Late-Bound-Class-Item-Template) | Late-bound Dataverse entity class scaffold. | - |

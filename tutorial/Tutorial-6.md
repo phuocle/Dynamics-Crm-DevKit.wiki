@@ -1,12 +1,11 @@
-# Task
 * Lead can qualify by a user who has security role: _```Qualify Lead```_
-# Prerequisites
+## Prerequisites
 * Finish [Tutorial 1: Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 * Finish [Tutorial 2: Unit Test Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)
 * Finish [Tutorial 3: WebResource](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3)
 * Finish [Tutorial 4: Unit Test WebResource](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-4)
 * Finish [Tutorial 5: Custom Workflow](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-5)
-# Coding
+## Coding
 1. Open file **```Lead.js```** in the folder **```entities```** of the project **```Paz.LuckeyMonkey.WebResource```**
 2. Add function **```hasRole```** and return **```HasRole```**. Please **```DON'T```** copy/paste code. Try **```typing```** to get **```intellisense```** that _```PL.DynamicsCrm.DevKit```_ support. And remember to use [View-FetchXML](https://github.com/phuocle/View-FetchXML) to copy/paste Javascript code
 ```javascript

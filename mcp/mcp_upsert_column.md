@@ -1,5 +1,3 @@
-# upsert_column
-
 ## Summary
 
 | Field | Value |

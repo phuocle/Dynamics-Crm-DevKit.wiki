@@ -1,5 +1,3 @@
-# MCP Tool Documentation Template
-
 Use this template to create one wiki page per DynamicsCrm.DevKit MCP tool.
 
 File naming rule:

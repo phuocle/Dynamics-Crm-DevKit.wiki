@@ -1,5 +1,3 @@
-# manage_record
-
 ## Summary
 
 | Field | Value |

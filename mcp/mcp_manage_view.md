@@ -1,5 +1,3 @@
-# manage_view
-
 ## Summary
 
 | Field | Value |

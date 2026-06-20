@@ -1,5 +1,3 @@
-# create_records
-
 ## Summary
 
 | Field | Value |

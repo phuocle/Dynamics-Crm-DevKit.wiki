@@ -1,4 +1,4 @@
-﻿# DEVKIT1018: Avoid File/IO Operations in Plug-ins
+# Avoid File/IO Operations in Plug-ins
 
 ## Description
 

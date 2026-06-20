@@ -1,5 +1,3 @@
-# get_business_rules
-
 ## Summary
 
 | Field | Value |

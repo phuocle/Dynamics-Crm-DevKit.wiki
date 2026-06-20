@@ -1,5 +1,3 @@
-# CLI Command: generator
-
 > **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-generator
 
 ## Overview

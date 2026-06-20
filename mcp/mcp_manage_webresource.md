@@ -1,5 +1,3 @@
-# manage_webresource
-
 ## Summary
 
 | Field | Value |

@@ -1,5 +1,3 @@
-# New WebResource
-
 Use this page when DynamicsCrm.DevKit asks you to create a new Dataverse web resource for the selected local file.
 
 The dialog appears when no matching existing web resource is found or when the action is explicitly creating a new web resource mapping.

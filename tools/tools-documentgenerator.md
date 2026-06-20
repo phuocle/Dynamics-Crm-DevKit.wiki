@@ -1,5 +1,3 @@
-# Tool Command: documentgenerator
-
 ## Description
 
 Generate Dataverse entity documentation as Markdown from live solution metadata.

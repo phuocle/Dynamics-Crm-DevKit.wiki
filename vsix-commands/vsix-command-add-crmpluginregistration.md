@@ -1,5 +1,3 @@
-# VSIX Command: Add CrmPluginRegistration
-
 `Add CrmPluginRegistration` adds or updates `CrmPluginRegistration` attributes on the current plugin or workflow class by reading Dataverse registration metadata.
 
 ## Command Source

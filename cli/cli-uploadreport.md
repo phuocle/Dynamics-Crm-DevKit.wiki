@@ -1,5 +1,3 @@
-# CLI Command: uploadreport
-
 ## Purpose
 
 `devkit uploadreport` uploads reports to a Dataverse solution.

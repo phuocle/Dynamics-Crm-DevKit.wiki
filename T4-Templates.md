@@ -1,5 +1,3 @@
-# T4 Templates
-
 DynamicsCrm.DevKit uses T4 templates to generate C# item template code inside Visual Studio. Use this area when the default generated code works but your team wants a different class layout, tracing pattern, guard clause style, base class, helper calls, or test scaffold.
 
 Custom T4 templates are managed from the item template wizard. Open a supported item template, select a template from the Template dropdown, then use Customize to edit, save, review, and reuse your own template.

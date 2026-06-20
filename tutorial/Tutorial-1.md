@@ -1,6 +1,5 @@
-# Task
 * Lead can be import by Excel file and make sure the topic always uppercase after lead imported
-# Coding
+## Coding
 1. Create a blank solution **```Paz.LuckeyMonkey```**
 2. Add _```New Project```_ [```10. C# Shared Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Shared-Project-Template) to solution **```Paz.LuckeyMonkey```**
     * _```PL.DynamicsCrm.DevKit```_ created shared project name: **```Paz.LuckeyMonkey.Shared```** with the following folders, files

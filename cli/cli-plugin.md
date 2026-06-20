@@ -1,5 +1,3 @@
-# CLI Command: plugin
-
 ## Status
 
 Deprecated. Use [cli-server](cli-server).

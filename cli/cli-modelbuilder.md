@@ -1,5 +1,3 @@
-# CLI Command: modelbuilder
-
 > **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-modelbuilder
 
 ## Overview

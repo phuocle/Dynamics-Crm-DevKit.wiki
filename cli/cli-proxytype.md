@@ -1,5 +1,3 @@
-# CLI Command: proxytype
-
 ## Status
 
 Deprecated. Use [cli-modelbuilder](cli-modelbuilder).

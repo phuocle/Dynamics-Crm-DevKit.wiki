@@ -1,4 +1,4 @@
-﻿# DEVKIT1013: Avoid Registering Plugins on Retrieve/RetrieveMultiple
+# Avoid Registering Plugins on Retrieve/RetrieveMultiple
 
 ## Description
 

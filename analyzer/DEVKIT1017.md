@@ -1,4 +1,4 @@
-﻿# DEVKIT1017: Avoid Console Output in Plug-ins
+# Avoid Console Output in Plug-ins
 
 ## Description
 

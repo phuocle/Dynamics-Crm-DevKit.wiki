@@ -1,4 +1,4 @@
-# DEVKIT1019: Consider Checking context.Depth to Prevent Infinite Loops
+# Consider Checking context.Depth to Prevent Infinite Loops
 
 ## Description
 

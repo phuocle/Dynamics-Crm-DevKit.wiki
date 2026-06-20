@@ -1,4 +1,4 @@
-﻿# DEVKIT1015: Avoid Blocking Async Patterns in Plug-ins
+# Avoid Blocking Async Patterns in Plug-ins
 
 ## Description
 

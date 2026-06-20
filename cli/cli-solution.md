@@ -1,5 +1,3 @@
-# CLI Command: solution
-
 ## Purpose
 
 `devkit solution` extracts or packs Dataverse solutions using PAC CLI.

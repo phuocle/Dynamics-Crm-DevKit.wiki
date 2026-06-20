@@ -1,5 +1,3 @@
-# C# Custom Action T4 Customize
-
 Use this page when customizing the T4 template behind [C# Custom Action Class](CSharp-Custom-Action-Item-Template). The default template is `CustomAction.tt`.
 
 ## When To Customize

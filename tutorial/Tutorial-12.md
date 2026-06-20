@@ -1,6 +1,5 @@
-# Task
 * Create UI Automation Test
-# Prerequisites
+## Prerequisites
 * Finish [Tutorial 1: Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-1)
 * Finish [Tutorial 2: Unit Test Plugin](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-2)
 * Finish [Tutorial 3: WebResource](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-3)
@@ -12,7 +11,7 @@
 * Finish [Tutorial 9: Qualify Lead](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-9)
 * Finish [Tutorial 10: Unit Test Custom Workflow](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-10)
 * Finish [Tutorial 11: Unit Test Custom Action](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Tutorial-11)
-# Coding
+## Coding
 1. Add _```New Project```_ [```08. C# Ui Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Ui-Test-Project-Template) to your solution
     * A popup form _```Add new Test Project```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection

@@ -1,5 +1,3 @@
-# CLI Command: dataprovider
-
 ## Status
 
 Deprecated. Use [cli-server](cli-server).

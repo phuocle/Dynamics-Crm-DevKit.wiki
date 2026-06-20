@@ -1,5 +1,3 @@
-# CLI
-
 DynamicsCrm.DevKit CLI is the command-line surface for automation and the host for the DevKit MCP server.
 
 ## CLI Catalog

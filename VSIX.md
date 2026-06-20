@@ -1,5 +1,3 @@
-# VSIX
-
 DynamicsCrm.DevKit VSIX is the Visual Studio extension surface for project templates, item templates, T4 customization, and editor/Solution Explorer commands.
 
 ## VSIX Catalog

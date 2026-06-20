@@ -1,5 +1,3 @@
-# CLI Command: legacy-solution
-
 ## Status
 
 Deprecated. Use [cli-solution](cli-solution).

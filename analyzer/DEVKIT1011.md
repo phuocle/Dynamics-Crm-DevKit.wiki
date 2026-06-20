@@ -1,4 +1,4 @@
-﻿# DEVKIT1011: Use InvalidPluginExecutionException for Errors
+# Use InvalidPluginExecutionException for Errors
 
 ## Description
 

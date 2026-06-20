@@ -1,5 +1,3 @@
-# Tool Command: nuglify
-
 ## Description
 
 Minify HTML, CSS, or JavaScript files.

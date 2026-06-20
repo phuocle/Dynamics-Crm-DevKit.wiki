@@ -1,5 +1,3 @@
-# get_audit_history
-
 ## Summary
 
 | Field | Value |

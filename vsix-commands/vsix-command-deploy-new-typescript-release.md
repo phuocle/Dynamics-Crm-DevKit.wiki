@@ -1,5 +1,3 @@
-# VSIX Command: Deploy New TypeScript Release
-
 `Deploy New TypeScript (Release)` builds the selected deployable TypeScript file in Release mode, creates a new Dataverse web resource from the generated JavaScript, adds it to a solution, publishes it, and saves the mapping.
 
 ## Command Source

@@ -1,5 +1,3 @@
-# execute_fetchxml
-
 ## Summary
 
 | Field | Value |
