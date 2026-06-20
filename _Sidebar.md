@@ -5,7 +5,7 @@
 * [Connection](Connection)
 * [Configuration](DynamicsCrm.DevKit.json)
 
-## DevKit
+## DynamicsCrm.DevKit
 * [Tutorials](Tutorials)
 * [VSIX](Vsix)
   * [Project Templates](Projects-Template)
