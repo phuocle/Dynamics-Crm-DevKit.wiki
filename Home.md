@@ -12,9 +12,9 @@ Start with Install, Connection, and Configuration if this is your first time usi
 
 | Page | Use it for |
 |---|---|
-| [Install](Install-DynamicsCrm-DevKit) | Install the Visual Studio extension and prepare the local development environment. |
+| [Install](Install) | Install the Visual Studio extension and prepare the local development environment. |
 | [Connection](Connection) | Configure Dataverse connection profiles used by the VSIX, CLI, and automation tasks. |
-| [Configuration](DynamicsCrm.DevKit.json) | Understand the solution-level DevKit configuration file used by generated projects. |
+| [Configuration](Configuration) | Understand the solution-level DevKit configuration files used by generated projects. |
 
 ## Main Areas
 

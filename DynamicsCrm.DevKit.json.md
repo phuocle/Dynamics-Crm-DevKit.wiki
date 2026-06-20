@@ -1,24 +1,16 @@
-DynamicsCrm.DevKit uses three solution-level configuration files. They live in the root folder of the Visual Studio solution or near the command execution folder, depending on the tool.
+`DynamicsCrm.DevKit.json` is the VSIX connection file. It is created and updated by the DynamicsCrm.DevKit connection dialog in Visual Studio.
 
-| File | Used by | Purpose |
-|---|---|---|
-| `DynamicsCrm.DevKit.json` | VSIX | Saved Dataverse connections for the Visual Studio extension. |
-| `DynamicsCrm.DevKit.Cli.json` | CLI and VSIX-generated scripts | Deployment, generation, download, upload, modelbuilder, solution packager, and data source profiles. |
-| `DynamicsCrm.DevKit.Config.json` | VSIX | Web resource file mappings and custom T4 template overrides. |
+This file stores named Dataverse connections and the default selected connection for the solution. It is one of the configuration files described in [Configuration](Configuration).
 
-The matching wiki pages are:
+## Location
 
-* [DynamicsCrm.DevKit.json](DynamicsCrm.DevKit.json)
-* [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
-* [DynamicsCrm.DevKit.Config.json](DynamicsCrm.DevKit.Config.json)
+The file is stored in the root folder of the Visual Studio solution:
 
-The CLI command surface itself is documented in [DynamicsCrm.DevKit.Cli](DynamicsCrm.DevKit.Cli).
+```text
+<solution folder>\DynamicsCrm.DevKit.json
+```
 
-## `DynamicsCrm.DevKit.json`
-
-This file is created and updated by the VSIX connection dialog. It stores named Dataverse connections and the default selected connection.
-
-Current schema:
+## Schema
 
 ```json
 {
@@ -43,7 +35,7 @@ Current schema:
 }
 ```
 
-## Connection Fields
+## Fields
 
 | Field | Description |
 |---|---|
@@ -72,10 +64,9 @@ Recommended practice:
 * Prefer `FromPac`, `Interactive`, or `DeviceCode` for local development.
 * Use CI/CD secret stores or environment variables for unattended CLI execution.
 
-## Related Config Files
+## Related Pages
 
-Use [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json) for command profiles such as `servers`, `webresources`, `generators`, `modelbuilders`, and `solutionpackagers`.
-
-Use [DynamicsCrm.DevKit.Config.json](DynamicsCrm.DevKit.Config.json) for VSIX web resource mappings and custom T4 template overrides.
-
-Use [DynamicsCrm.DevKit.Cli](DynamicsCrm.DevKit.Cli) for command syntax, auth priority, and compatibility behavior.
+* [Configuration](Configuration)
+* [Connection](Connection)
+* [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
+* [DynamicsCrm.DevKit.Config.json](DynamicsCrm.DevKit.Config.json)

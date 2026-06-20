@@ -109,4 +109,4 @@ dotnet tool install --global DynamicsCrm.DevKit.Tool
 
 Then install the VSIX in Visual Studio and add `DynamicsCrm.DevKit.Analyzers` to the Dataverse server-side projects that should be checked during build.
 
-Next: configure authentication in [Connection](Connection), then review the project configuration files in [Configuration](DynamicsCrm.DevKit.json).
+Next: configure authentication in [Connection](Connection), then review the project configuration files in [Configuration](Configuration).

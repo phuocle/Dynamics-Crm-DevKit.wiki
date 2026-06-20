@@ -13,7 +13,6 @@ DynamicsCrm.DevKit VSIX is the Visual Studio extension surface for project templ
 
 ## Related
 
-* [Install DynamicsCrm.DevKit](Install-DynamicsCrm-DevKit)
+* [Install DynamicsCrm.DevKit](Install)
 * [Connection](Connection)
 * [DynamicsCrm.DevKit.json](DynamicsCrm.DevKit.json)
-

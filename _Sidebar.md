@@ -1,9 +1,10 @@
+## Home
 * [Home](Home)
 
 ## Get Started
-* [Install](Install-DynamicsCrm-DevKit)
+* [Install](Install)
 * [Connection](Connection)
-* [Configuration](DynamicsCrm.DevKit.json)
+* [Configuration](Configuration)
 
 ## DynamicsCrm.DevKit
 * [Tutorials](Tutorials)

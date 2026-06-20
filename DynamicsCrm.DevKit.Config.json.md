@@ -66,6 +66,6 @@ Default template names are reserved by the VSIX and cannot be duplicated by a cu
 
 Related pages:
 
-* [Configuration](DynamicsCrm.DevKit.json)
+* [Configuration](Configuration)
 * [T4 Templates](T4)
 * [VSIX Commands](Vsix-Commands)
