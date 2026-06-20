@@ -2,14 +2,23 @@ DynamicsCrm.DevKit is distributed as four developer tools. You can install only 
 
 | Tool | Package / artifact | Install when you need |
 |---|---|---|
-| Visual Studio extension | `DynamicsCrm.DevKit` VSIX | Project templates, item templates, T4 customization, connection management, and Visual Studio context-menu commands. |
-| CLI | `DynamicsCrm.DevKit.Cli` | `devkit` command-line automation for deployment, generators, web resources, reports, solution packaging, modelbuilder, and MCP. |
-| DevKit tools | `DynamicsCrm.DevKit.Tool` | `devkit-tool` companion utilities such as documentation generation, code documentation, minification, coverage conversion, password decryption, and other helper commands. |
-| Roslyn analyzers | `DynamicsCrm.DevKit.Analyzers` | DEVKIT1001-DEVKIT1021 compile-time diagnostics for Dataverse plugins, workflows, Custom APIs, and related server-side code. |
+| Visual Studio extension | [`DynamicsCrm.DevKit` VSIX](https://marketplace.visualstudio.com/items?itemName=PhuocLe.DynamicsCrmDevKit) | Project templates, item templates, T4 customization, connection management, and Visual Studio context-menu commands. |
+| CLI | [`DynamicsCrm.DevKit.Cli`](https://www.nuget.org/packages/DynamicsCrm.DevKit.Cli) | `devkit` command-line automation for deployment, generators, web resources, reports, solution packaging, modelbuilder, and MCP. |
+| DevKit tools | [`DynamicsCrm.DevKit.Tool`](https://www.nuget.org/packages/DynamicsCrm.DevKit.Tool) | `devkit-tool` companion utilities such as documentation generation, code documentation, minification, coverage conversion, password decryption, and other helper commands. |
+| Roslyn analyzers | [`DynamicsCrm.DevKit.Analyzers`](https://www.nuget.org/packages/DynamicsCrm.DevKit.Analyzers) | DEVKIT1001-DEVKIT1021 compile-time diagnostics for Dataverse plugins, workflows, Custom APIs, and related server-side code. |
+
+## Official Links
+
+Use the official package pages when installing or verifying the latest published version:
+
+* [Visual Studio Marketplace: DynamicsCrm.DevKit](https://marketplace.visualstudio.com/items?itemName=PhuocLe.DynamicsCrmDevKit)
+* [NuGet: DynamicsCrm.DevKit.Cli](https://www.nuget.org/packages/DynamicsCrm.DevKit.Cli)
+* [NuGet: DynamicsCrm.DevKit.Tool](https://www.nuget.org/packages/DynamicsCrm.DevKit.Tool)
+* [NuGet: DynamicsCrm.DevKit.Analyzers](https://www.nuget.org/packages/DynamicsCrm.DevKit.Analyzers)
 
 ## Visual Studio Extension
 
-Install the VSIX from the Visual Studio Marketplace or from a release package. After installation, restart Visual Studio.
+Install the VSIX from [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=PhuocLe.DynamicsCrmDevKit) or from a release package. After installation, restart Visual Studio.
 
 The VSIX adds:
 
@@ -28,6 +37,8 @@ Install the CLI as a .NET global tool:
 ```powershell
 dotnet tool install --global DynamicsCrm.DevKit.Cli
 ```
+
+Package page: [DynamicsCrm.DevKit.Cli on NuGet](https://www.nuget.org/packages/DynamicsCrm.DevKit.Cli)
 
 Update an existing installation:
 
@@ -57,6 +68,8 @@ Install the companion tool package:
 dotnet tool install --global DynamicsCrm.DevKit.Tool
 ```
 
+Package page: [DynamicsCrm.DevKit.Tool on NuGet](https://www.nuget.org/packages/DynamicsCrm.DevKit.Tool)
+
 Update:
 
 ```powershell
@@ -78,6 +91,8 @@ Install analyzers in each project that should be validated at build time:
 ```powershell
 dotnet add package DynamicsCrm.DevKit.Analyzers
 ```
+
+Package page: [DynamicsCrm.DevKit.Analyzers on NuGet](https://www.nuget.org/packages/DynamicsCrm.DevKit.Analyzers)
 
 For Visual Studio projects, you can also add the NuGet package from the NuGet Package Manager UI.
 
