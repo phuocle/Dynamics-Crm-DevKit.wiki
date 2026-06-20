@@ -9,6 +9,7 @@
 * [Tutorials](Tutorials)
 * [Project Templates](Projects-Template)
 * [Item Templates](Items-Template)
+* [T4 Templates](T4)
 * [CLIs](CLIs)
 * [Tools](Tools)
 * [MCPs](MCPs)

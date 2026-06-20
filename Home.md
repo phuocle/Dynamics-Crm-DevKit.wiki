@@ -16,6 +16,7 @@ DynamicsCrm.DevKit is a Dataverse / Dynamics 365 development toolkit with Visual
 | [Tutorials](Tutorials) | End-to-end learning path and practical scenarios. |
 | [Project Templates](Projects-Template) | Visual Studio project templates for Dataverse development. |
 | [Item Templates](Items-Template) | Visual Studio item templates for generated code and project assets. |
+| [T4 Templates](T4) | Custom code-generation templates for C# item templates. |
 | [CLIs](CLIs) | `devkit` command-line automation commands. |
 | [Tools](Tools) | `devkit-tool` companion utility commands. |
 | [MCPs](MCPs) | MCP tools exposed for AI agent integration. |
