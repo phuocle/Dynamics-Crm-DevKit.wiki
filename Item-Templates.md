@@ -11,7 +11,7 @@
 | 09 | [C# Test Class](CSharp-Test-Item-Template) | Server-side unit test scaffold. | [Test T4](CSharp-Test-Item-Template-Customize) |
 | 10 | [C# Ui Test Class](CSharp-Ui-Test-Item-Template) | UI automation test scaffold. | [UI Test T4](CSharp-Ui-Test-Item-Template-Customize) |
 | 11 | [Resource String](Resource-String-Item-Template) | Dataverse localization resource file. | - |
-| 12 | [DevKit files](Bat-File-Item-Template) | DevKit support files, batch files, helpers, and managed identity setup files. | - |
+| 12 | [DevKit files](DevKit-File-Item-Template) | DevKit support files, batch files, helpers, and managed identity setup files. | - |
 | 13 | [TypeScript Form](TypeScript-Form-Item-Template) | TypeScript form script with generated form typings. | - |
 | 14 | [TypeScript WebApi](TypeScript-WebApi-Item-Template) | TypeScript Web API script with typed interfaces. | - |
 | 15 | [TypeScript Dialog](TypeScript-Dialog-Item-Template) | TypeScript dialog script with typed dialog interfaces. | - |
