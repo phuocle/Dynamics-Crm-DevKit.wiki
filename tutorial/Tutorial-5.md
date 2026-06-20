@@ -11,7 +11,7 @@
 * A custom workflow send email with email template for all team members of current record (Custom workflow **```SendUsersMail```**)
 * Create a **```real-time workflow```** when **```Lead create```** and use 2 custom workflow **```RetrieveUsers```**, **```SendUsersMail```**
 ### RetrieveUsers
-1. Add _```New Project```_ [```04. C# Workflow Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Workflow-Project-Template) to solution.
+1. Add _```New Project```_ [```04. Server Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Server-Project-Template) to solution for workflow activities.
     * A popup form _```Add new Workflow Project```_ opened
     * Click button **```><```** to create/select a Dynamics 365 connection
     * After connected _```PL.DynamicsCrm.DevKit```_ loaded all entities and bind to dropdown _```Project Name```_
@@ -242,6 +242,6 @@ namespace Paz.LuckeyMonkey.Workflow
 4. You finished this tutorial
 ## Summary
 This tutorial, you know howto
-* Add [```04. C# Workflow Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Workflow-Project-Template)
+* Add [```04. Server Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Server-Project-Template) for workflow activities
 * Add [```03. C# Workflow Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Workflow-Item-Template)
 * Config _```PL.DynamicsCrm.DevKit.Cli.json```_ for **```Workflows```**
