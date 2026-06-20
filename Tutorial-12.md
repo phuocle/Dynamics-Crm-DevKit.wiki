@@ -23,7 +23,7 @@
     * Click **```OK```**
     * _```PL.DynamicsCrm.DevKit```_ created test project name: **```Paz.LuckeyMonkey.UiTest```**
 2. Rebuild solution to restore **```NuGet```** packages
-3. Add _```New Item```_ [```06. C# Test Ui Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Ui-Item-Template) to **```Paz.LuckeyMonkey.UiTest```** project
+3. Add _```New Item```_ [```06. C# Test Ui Class```](items/CSharp-Ui-Test-Item-Template) to **```Paz.LuckeyMonkey.UiTest```** project
     * A popup form _```Add new Ui Test CLass```_ opened
     * Enter **```QualifyLead```** in the _```Class Name```_
     * Click **```OK```**
@@ -165,5 +165,5 @@
 ## Summary
 This tutorial, you know howto
 * Add [```08. C# Ui Test Project```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/Ui-Test-Project-Template)
-* Add [```06. C# Test Ui Class```](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/CSharp-Test-Ui-Item-Template)
+* Add [```06. C# Test Ui Class```](items/CSharp-Ui-Test-Item-Template)
 * Edit **```App.config```**

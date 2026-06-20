@@ -1,11 +1,9 @@
-# DynamicsCrm.DevKit v4
-
-**?? [What's New in v4?](Release-Notes-v4)**
+# DynamicsCrm.DevKit
 
 # Common
 * [Connection](Connection)
 * [DynamicsCrm.DevKit.Cli](DynamicsCrm.DevKit.Cli)
-  * **[?? All CLI Tasks](cli/README)** - Complete task reference
+  * **[All CLI Tasks](cli/README)** - Complete task reference
 * [DynamicsCrm.DevKit.json](DynamicsCrm.DevKit.json)
 * [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
 

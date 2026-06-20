@@ -41,7 +41,7 @@ SAFETY:
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
 | `action` | `string` | Yes | `-` | list, detail, create, update, delete, clear. |
-| `variable_name` | `string` | No | `""` | Display Name or schema name with prefix (e.g. 'v4_ApiEndpoint'). Required: detail/update/delete/clear. For create: omit — derived from solution_name publisher prefix. |
+| `variable_name` | `string` | No | `""` | Display Name or schema name with prefix (e.g. 'devkit_ApiEndpoint'). Required: detail/update/delete/clear. For create: omit — derived from solution_name publisher prefix. |
 | `solution_name` | `string` | No | `""` | list: filter. create: REQUIRED — used to resolve publisher prefix. |
 | `max_records` | `integer` | No | `50` | list only. |
 | `display_name` | `string` | No | `""` | Required: create. |
@@ -63,7 +63,7 @@ SAFETY:
     },
     "variable_name": {
       "type": "string",
-      "description": "Display Name or schema name with prefix (e.g. 'v4_ApiEndpoint'). Required: detail/update/delete/clear. For create: omit — derived from solution_name publisher prefix.",
+      "description": "Display Name or schema name with prefix (e.g. 'devkit_ApiEndpoint'). Required: detail/update/delete/clear. For create: omit — derived from solution_name publisher prefix.",
       "default": ""
     },
     "solution_name": {

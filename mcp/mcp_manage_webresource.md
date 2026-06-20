@@ -22,7 +22,7 @@ Web resources Dataverse — list/detail/create/update/delete. Required:
 - delete: web_resource_id (GUID, Display Name, or unique name; irreversible)
 
 Types: js, html, css, xml, png, jpg, gif, svg, ico, resx, xsl, xap.
-Naming convention: {prefix}_/path/filename.ext (e.g. 'v4_/entities/Account.form.js').
+Naming convention: {prefix}_/path/filename.ext (e.g. 'devkit_/entities/Account.form.js').
 
 PREFIX VALIDATION on CREATE: solution_name is required and used to resolve the publisher prefix. The prefix in name must match the solution's publisher prefix (case-insensitive). If they differ, the tool returns [PrefixMismatch] and stops — re-call with the correct prefix.
 
@@ -40,7 +40,7 @@ SAFETY: delete is irreversible; file_path is converted to base64 internally for 
 |---|---|:---:|---|---|
 | `action` | `string` | Yes | `-` | list / detail / create / update / delete. |
 | `web_resource_id` | `string` | No | `""` | GUID, Display Name, or unique name. Required: detail/update/delete. |
-| `name` | `string` | No | `""` | Unique name (e.g. 'v4_/entities/Account.form.js'). Required: create. list: contains filter across Display Name and unique name. |
+| `name` | `string` | No | `""` | Unique name (e.g. 'devkit_/entities/Account.form.js'). Required: create. list: contains filter across Display Name and unique name. |
 | `display_name` | `string` | No | `""` | - |
 | `description` | `string` | No | `""` | - |
 | `file_path` | `string` | No | `""` | Absolute or relative file path. Required: create. Tool reads file and converts to base64 internally. |
@@ -66,7 +66,7 @@ SAFETY: delete is irreversible; file_path is converted to base64 internally for 
     },
     "name": {
       "type": "string",
-      "description": "Unique name (e.g. 'v4_/entities/Account.form.js'). Required: create. list: contains filter across Display Name and unique name.",
+      "description": "Unique name (e.g. 'devkit_/entities/Account.form.js'). Required: create. list: contains filter across Display Name and unique name.",
       "default": ""
     },
     "display_name": {
