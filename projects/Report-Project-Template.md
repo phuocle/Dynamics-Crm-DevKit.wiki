@@ -1,5 +1,40 @@
 ### Description
-TBD
+SSRS report project for Dataverse and model-driven apps.
+
+## Visual Studio Display Name
+
+`12. Report Project`
+
+## Purpose
+
+Use this template for FetchXML-based SSRS reports that are authored in Visual Studio and deployed to Dataverse.
+
+## Generated Files
+
+| File | Purpose |
+|---|---|
+| `ReportTemplate.rdl` | Starter report definition. |
+| `download.reports.bat` | Downloads reports from Dataverse. |
+| `upload.reports.bat` | Uploads reports to Dataverse. |
+| `README.md` | Project-local notes generated from the template. |
+
+## Requirements
+
+- SQL Server Data Tools.
+- Microsoft Reporting Services Projects extension.
+- Dynamics 365 Report Authoring Extension.
+- DynamicsCrm.DevKit CLI.
+
+## When To Use
+
+- Build paginated reports for model-driven apps.
+- Use FetchXML as the report data source.
+- Upload or download report definitions through DevKit CLI.
+
+## Related
+
+- [CLI uploadreport command](cli-uploadreport)
+- [CLI downloadreport command](cli-downloadreport)
 
 ### New Project location
 ```New Project``` > ```DynamicsCrm.DevKit``` > ```07. C# Report Project```
