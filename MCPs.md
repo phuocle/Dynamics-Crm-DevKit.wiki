@@ -1,3 +1,5 @@
+# MCPs
+
 Tool | Category | Estimated Tokens | Notes
 -----|----------|------------------|------
 `create_records` | basic | ~303 tokens | [Create multiple records in parallel](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_create_records)

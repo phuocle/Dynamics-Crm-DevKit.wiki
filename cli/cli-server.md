@@ -1,14 +1,14 @@
-# CLI Task: server
+# CLI Command: server
 
-> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli/server
+> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-server
 
 ## Overview
-The `server` task deploys Plugin, Custom Action, Custom API, Workflow, and Data Provider assemblies (.dll or .nupkg) to Dynamics 365 / Dataverse.
+The `server` command deploys Plugin, Custom Action, Custom API, Workflow, and Data Provider assemblies (.dll or .nupkg) to Dynamics 365 / Dataverse.
 
 ## Command Line Syntax
 
 ```cmd
-DynamicsCrm.DevKit.Cli.exe /conn:"YourConnectionString" /json:"DynamicsCrm.DevKit.Cli.json" /type:servers /profile:"ProfileName"
+devkit server --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
 ```
 
 ## Parameters
@@ -17,17 +17,17 @@ DynamicsCrm.DevKit.Cli.exe /conn:"YourConnectionString" /json:"DynamicsCrm.DevKi
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
-| `/conn` | Dynamics 365 connection string | `"/conn:AuthType=Office365;Url=https://yourorg.crm.dynamics.com;Username=user@domain.com;Password=password"` |
-| `/json` | Path to DynamicsCrm.DevKit.Cli.json file | `"/json:DynamicsCrm.DevKit.Cli.json"` |
-| `/type` | Task type (must be "servers") | `"/type:servers"` |
-| `/profile` | Profile name from json file | `"/profile:DEBUG"` |
+| `--conn` | Dynamics 365 connection string | `--conn "AuthType=ClientSecret;Url=https://yourorg.crm.dynamics.com;..."` |
+| `--json` | Path to DynamicsCrm.DevKit.Cli.json file | `--json "DynamicsCrm.DevKit.Cli.json"` |
+| `--profile` | Profile name from json file | `--profile "DEBUG"` |
 
 ### Optional Parameters
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
-| `/sdklogin` | Use SDK login dialog | `"/sdklogin:yes"` |
-| `/onlyupdateassembly` | Only update assembly without registering steps | `"/onlyupdateassembly:yes"` |
+| `--sdk-login` | Use SDK login dialog | `--sdk-login` |
+| `--onlyupdateassembly`, `--only-assembly` | Only update assembly without registering steps | `--only-assembly` |
+| `--type` | Optional server profile type: `servers`, `plugins`, `workflows`, `dataproviders`. | `--type plugins` |
 
 ## JSON Configuration
 
@@ -146,9 +146,9 @@ The task outputs:
 **Solution**: Check `[CrmPluginRegistration]` attributes are correct and entity logical names exist
 
 ## Related Tasks
-- [plugins](plugins) - Plugin-specific deployment
-- [workflows](workflows) - Workflow-specific deployment
-- [dataproviders](dataproviders) - Data provider-specific deployment
+- [cli-plugin](cli-plugin) - Deprecated plugin alias
+- [cli-workflow](cli-workflow) - Deprecated workflow alias
+- [cli-dataprovider](cli-dataprovider) - Deprecated data provider alias
 
 ## See Also
 - [DynamicsCrm.DevKit.Cli](../DynamicsCrm.DevKit.Cli)

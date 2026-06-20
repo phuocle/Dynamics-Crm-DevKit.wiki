@@ -1,14 +1,14 @@
-# CLI Task: generators
+# CLI Command: generator
 
-> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli/generators
+> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-generator
 
 ## Overview
-The `generators` task generates C# late-bound classes, TypeScript form declarations, or WebAPI client code from Dynamics 365 / Dataverse metadata.
+The `generator` command generates C# late-bound classes, TypeScript form declarations, or WebAPI client code from Dynamics 365 / Dataverse metadata.
 
 ## Command Line Syntax
 
 ```cmd
-DynamicsCrm.DevKit.Cli.exe /conn:"YourConnectionString" /json:"DynamicsCrm.DevKit.Cli.json" /type:generators /profile:"ProfileName"
+devkit generator --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
 ```
 
 ## Parameters
@@ -17,16 +17,15 @@ DynamicsCrm.DevKit.Cli.exe /conn:"YourConnectionString" /json:"DynamicsCrm.DevKi
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
-| `/conn` | Dynamics 365 connection string | `"/conn:AuthType=Office365;Url=https://yourorg.crm.dynamics.com;Username=user@domain.com;Password=password"` |
-| `/json` | Path to DynamicsCrm.DevKit.Cli.json file | `"/json:DynamicsCrm.DevKit.Cli.json"` |
-| `/type` | Task type (must be "generators") | `"/type:generators"` |
-| `/profile` | Profile name from json file | `"/profile:ACCOUNT"` |
+| `--conn` | Dynamics 365 connection string | `--conn "AuthType=ClientSecret;Url=https://yourorg.crm.dynamics.com;..."` |
+| `--json` | Path to DynamicsCrm.DevKit.Cli.json file | `--json "DynamicsCrm.DevKit.Cli.json"` |
+| `--profile` | Profile name from json file | `--profile "ACCOUNT"` |
 
 ### Optional Parameters
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
-| `/sdklogin` | Use SDK login dialog | `"/sdklogin:yes"` |
+| `--sdk-login` | Use SDK login dialog | `--sdk-login` |
 
 ## JSON Configuration
 
@@ -303,7 +302,7 @@ For TypeScript files, you can control generation with comments:
 3. **Separate profiles** for different entity groups
 
 ## Related Tasks
-- [proxytypes](proxytypes) - Generate early-bound proxy types
+- [cli-modelbuilder](cli-modelbuilder) - Generate early-bound classes
 
 ## See Also
 - [DynamicsCrm.DevKit.Cli](../DynamicsCrm.DevKit.Cli)

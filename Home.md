@@ -1,21 +1,28 @@
 # DynamicsCrm.DevKit
 
-# Common
+DynamicsCrm.DevKit is a Dataverse / Dynamics 365 development toolkit with Visual Studio templates, command-line automation, MCP tools for AI agents, companion utilities, analyzers, and guided tutorials.
+
+## Get Started
+
+* [Install DynamicsCrm.DevKit](Install-DynamicsCrm-DevKit)
 * [Connection](Connection)
-* [DynamicsCrm.DevKit.Cli](DynamicsCrm.DevKit.Cli)
-  * **[All CLI Tasks](cli/README)** - Complete task reference
 * [DynamicsCrm.DevKit.json](DynamicsCrm.DevKit.json)
 * [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
 
-# Projects/Items Template
-* [Projects Template](Projects-Template)
-* [Items Template](Items-Template)
+## DevKit Catalog
 
-# Others
-* [Analyzers](Analyzers)
-* [Tutorials](Tutorials)
+| Area | Description |
+|---|---|
+| [Tutorials](Tutorials) | End-to-end learning path and practical scenarios. |
+| [Project Templates](Projects-Template) | Visual Studio project templates for Dataverse development. |
+| [Item Templates](Items-Template) | Visual Studio item templates for generated code and project assets. |
+| [CLIs](CLIs) | `devkit` command-line automation commands. |
+| [Tools](Tools) | `devkit-tool` companion utility commands. |
+| [MCPs](MCPs) | MCP tools exposed for AI agent integration. |
+| [Analyzers](Analyzers) | DEVKIT1001-DEVKIT1021 Roslyn analyzer rules. |
+
+## Reference
+
 * [HowTos](HowTos)
 * [FAQ](FAQ)
-
-# Real Projects
-* [VirtualTable](https://github.com/phuocle/d365events/tree/master/src/VirtualTable)
+* [Debug Plugins/Workflows](debug-plugins-workflows)

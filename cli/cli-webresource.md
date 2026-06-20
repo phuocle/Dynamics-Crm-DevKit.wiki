@@ -1,14 +1,14 @@
-# CLI Task: webresources
+# CLI Command: webresource
 
-> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli/webresources
+> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-webresource
 
 ## Overview
-The `webresources` task uploads web resources (HTML, CSS, JavaScript, images, etc.) to Dynamics 365 / Dataverse.
+The `webresource` command uploads web resources (HTML, CSS, JavaScript, images, etc.) to Dynamics 365 / Dataverse.
 
 ## Command Line Syntax
 
 ```cmd
-DynamicsCrm.DevKit.Cli.exe /conn:"YourConnectionString" /json:"DynamicsCrm.DevKit.Cli.json" /type:webresources /profile:"ProfileName"
+devkit webresource --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
 ```
 
 ## Parameters
@@ -17,16 +17,17 @@ DynamicsCrm.DevKit.Cli.exe /conn:"YourConnectionString" /json:"DynamicsCrm.DevKi
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
-| `/conn` | Dynamics 365 connection string | `"/conn:AuthType=Office365;Url=https://yourorg.crm.dynamics.com;Username=user@domain.com;Password=password"` |
-| `/json` | Path to DynamicsCrm.DevKit.Cli.json file | `"/json:DynamicsCrm.DevKit.Cli.json"` |
-| `/type` | Task type (must be "webresources") | `"/type:webresources"` |
-| `/profile` | Profile name from json file | `"/profile:DEBUG"` |
+| `--conn` | Dynamics 365 connection string | `--conn "AuthType=ClientSecret;Url=https://yourorg.crm.dynamics.com;..."` |
+| `--json` | Path to DynamicsCrm.DevKit.Cli.json file | `--json "DynamicsCrm.DevKit.Cli.json"` |
+| `--profile` | Profile name from json file | `--profile "DEBUG"` |
 
 ### Optional Parameters
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
-| `/sdklogin` | Use SDK login dialog | `"/sdklogin:yes"` |
+| `--sdk-login` | Use SDK login dialog | `--sdk-login` |
+| `--file`, `-f` | Deploy a single file without requiring a profile. | `--file ".\webresources\account.js"` |
+| `--webresource`, `-w` | Unique web resource name in Dataverse when using `--file`. | `--webresource "devkit_/account.js"` |
 
 ## JSON Configuration
 
@@ -262,7 +263,7 @@ Results in:
 3. **Exclude build artifacts** and source maps
 
 ## Related Tasks
-- [downloadwebresources](downloadwebresources) - Download web resources from Dynamics 365
+- [cli-downloadwebresource](cli-downloadwebresource) - Download web resources from Dynamics 365
 
 ## See Also
 - [DynamicsCrm.DevKit.Cli](../DynamicsCrm.DevKit.Cli)

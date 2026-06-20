@@ -1,20 +1,20 @@
-# CLI Task: proxytypes
+# CLI Command: modelbuilder
 
-> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli/proxytypes
+> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-modelbuilder
 
 ## Overview
-The `proxytypes` task generates early-bound proxy type classes using CrmSvcUtil.exe with custom extensions.
+The `modelbuilder` command generates early-bound classes using PAC ModelBuilder.
 
 ## Command Line Syntax
 
 ```cmd
-DynamicsCrm.DevKit.Cli.exe /conn:"YourConnectionString" /json:"DynamicsCrm.DevKit.Cli.json" /type:proxytypes /profile:"ProfileName"
+devkit modelbuilder --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
 ```
 
 **OR without connection string** (using saved connection from SDK Login):
 
 ```cmd
-DynamicsCrm.DevKit.Cli.exe /sdklogin:"yes" /json:"DynamicsCrm.DevKit.Cli.json" /type:proxytypes /profile:"ProfileName"
+devkit modelbuilder --sdk-login --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
 ```
 
 ## Parameters
@@ -23,20 +23,19 @@ DynamicsCrm.DevKit.Cli.exe /sdklogin:"yes" /json:"DynamicsCrm.DevKit.Cli.json" /
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
-| `/json` | Path to DynamicsCrm.DevKit.Cli.json file | `"/json:DynamicsCrm.DevKit.Cli.json"` |
-| `/type` | Task type (must be "proxytypes") | `"/type:proxytypes"` |
-| `/profile` | Profile name from json file | `"/profile:DEFAULT"` |
+| `--json` | Path to DynamicsCrm.DevKit.Cli.json file | `--json "DynamicsCrm.DevKit.Cli.json"` |
+| `--profile` | Profile name from json file | `--profile "DEFAULT"` |
 
 ### Optional Parameters
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
-| `/conn` | Dynamics 365 connection string | `"/conn:AuthType=Office365;Url=https://yourorg.crm.dynamics.com"` |
-| `/sdklogin` | Use SDK login dialog (alternative to /conn) | `"/sdklogin:yes"` |
+| `--conn` | Dynamics 365 connection string | `--conn "AuthType=ClientSecret;Url=https://yourorg.crm.dynamics.com;..."` |
+| `--sdk-login` | Use SDK login dialog. | `--sdk-login` |
 
 ## JSON Configuration
 
-Add a `proxytypes` section in your `DynamicsCrm.DevKit.Cli.json`:
+Add a `modelbuilders` section in your `DynamicsCrm.DevKit.Cli.json`:
 
 ```json
 {
@@ -319,7 +318,7 @@ namespace Dev.DevKit.ProxyTypes
 ```
 
 ## Related Tasks
-- [generators](generators) - Generate late-bound classes (alternative approach)
+- [cli-generator](cli-generator) - Generate late-bound classes
 
 ## See Also
 - [DynamicsCrm.DevKit.Cli](../DynamicsCrm.DevKit.Cli)
