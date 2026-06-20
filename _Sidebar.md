@@ -1,5 +1,6 @@
 ## Home
 * [Home](Home)
+* [Wiki Map](Wiki-Map)
 
 ## Get Started
 * [Install](Install)
