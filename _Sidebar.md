@@ -22,4 +22,5 @@
 
 ## Reference
 * [HowTos](HowTos)
+  * [Debug Plugin](howto-debug-plugin)
 * [FAQ](FAQ)

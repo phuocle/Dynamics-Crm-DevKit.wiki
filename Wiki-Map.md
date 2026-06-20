@@ -63,6 +63,7 @@
 * [DynamicsCrm.DevKit.json](DynamicsCrm.DevKit.json)
 * [FAQ](FAQ)
 * [Home](Home)
+* [howto-debug-plugin](howto-debug-plugin)
 * [HowTos](HowTos)
 * [Install](Install)
 * [Item-Templates](Item-Templates)
