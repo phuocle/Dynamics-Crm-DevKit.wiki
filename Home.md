@@ -4,23 +4,25 @@ DynamicsCrm.DevKit is a Dataverse / Dynamics 365 development toolkit with Visual
 
 ## Get Started
 
-* [Install DynamicsCrm.DevKit](Install-DynamicsCrm-DevKit)
+* [Install](Install-DynamicsCrm-DevKit)
 * [Connection](Connection)
-* [DynamicsCrm.DevKit.json](DynamicsCrm.DevKit.json)
-* [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
+* [Configuration](DynamicsCrm.DevKit.json)
 
-## DevKit Catalog
+## DevKit
 
-| Area | Description |
-|---|---|
-| [Tutorials](Tutorials) | End-to-end learning path and practical scenarios. |
-| [VSIX](Vsix) | Visual Studio extension templates, T4 customization, and context menu commands. |
-| [CLI](CLI) | `devkit` command-line automation commands and MCP server documentation. |
-| [Tools](Tools) | `devkit-tool` companion utility commands. |
-| [Analyzers](Analyzers) | DEVKIT1001-DEVKIT1021 Roslyn analyzer rules. |
+* [Tutorials](Tutorials)
+* [VSIX](Vsix)
+  * [Project Templates](Projects-Template)
+  * [Item Templates](Items-Template)
+  * [T4 Templates](T4)
+  * [VSIX Commands](Vsix-Commands)
+* [CLI](CLI)
+  * [CLI Commands](CLIs)
+  * [MCP Tools](MCPs)
+* [Tools](Tools)
+* [Analyzers](Analyzers)
 
 ## Reference
 
 * [HowTos](HowTos)
 * [FAQ](FAQ)
-* [Debug Plugins/Workflows](debug-plugins-workflows)
