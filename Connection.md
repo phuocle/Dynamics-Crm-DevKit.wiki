@@ -1,7 +1,7 @@
 DynamicsCrm.DevKit supports six Dataverse connection types. The same connection model is used by the VSIX and the CLI, but each host supplies values differently:
 
 * The VSIX stores named connections in `DynamicsCrm.DevKit.json` at the Visual Studio solution root.
-* The CLI accepts `--conn`, explicit `--auth` options, or `DEVKIT_*` environment variables.
+* Normal CLI commands accept `--conn`, explicit `--auth` options, or project `.env` values. `devkit mcp` accepts explicit args or OS `DEVKIT_*` environment variables.
 * `FromPac` reuses an existing Power Platform CLI authentication profile.
 
 ## Connection Types
@@ -19,17 +19,19 @@ DynamicsCrm.DevKit supports six Dataverse connection types. The same connection 
 
 Open the DynamicsCrm.DevKit connection dialog from Visual Studio, choose a connection type, enter the required values, then click **Check Connection**. A successful check saves the connection and makes it available in the **Saved Connections** dropdown.
 
-### Use environment variables
+### Use project .env
 
-Enable **Use environment variables** when you want the VSIX to validate the connection with the values you entered, then store those values in Windows user-scoped `DEVKIT_*` environment variables instead of writing credentials into `DynamicsCrm.DevKit.json`.
+Enable **Use project .env** when you want the VSIX to validate the connection with the values you entered, then store those values in the solution-level `.env` file instead of writing credentials into `DynamicsCrm.DevKit.json`.
 
 When this option is enabled:
 
-* The VSIX updates the matching `DEVKIT_*` user environment variables after **Check Connection** succeeds.
-* The saved connection remains visible in **Saved Connections** with an `[Environment Variables]` suffix.
-* `DynamicsCrm.DevKit.json` stores only the connection name, type, and `UseEnvironmentVariables` marker.
-* Generated `.bat` files omit connection arguments and rely on the CLI to read `DEVKIT_*` at runtime.
-* Open a new terminal before running generated `.bat` files, because existing terminals may not see newly written user environment variables.
+* The VSIX updates the matching `DEVKIT_*` keys in the project `.env` file after **Check Connection** succeeds.
+* The saved connection remains visible in **Saved Connections** with a `[Project .env]` suffix.
+* `DynamicsCrm.DevKit.json` stores only the connection name, type, and `UseProjectEnvironment` marker.
+* Generated `.bat` files omit connection arguments and rely on the CLI to read the project `.env` at runtime.
+* Creating `DynamicsCrm.DevKit.Cli.json` also creates `.env` in the same solution root if it does not already exist.
+* Creating `.env` also creates `.env.example`, and DevKit adds the absolute `.env` path to the nearest `.gitignore` when one is found.
+* A project `.env` currently supports one active DevKit connection. If `.env` already contains non-empty `DEVKIT_*` connection values, the VSIX does not overwrite them when creating another project `.env` connection.
 
 The VSIX reads and writes `DynamicsCrm.DevKit.json` in the solution root. The current connection schema is:
 
@@ -51,25 +53,42 @@ The VSIX reads and writes `DynamicsCrm.DevKit.json` in the solution root. The cu
       "PacProfile": "DEV"
     },
     {
-      "Name": "DEV-ENV",
+      "Name": "DEV-PROJECT",
       "Type": "ClientSecret",
-      "UseEnvironmentVariables": true
+      "UseProjectEnvironment": true
     }
   ]
 }
 ```
 
+Project `.env` example:
+
+```dotenv
+DEVKIT_AUTH_TYPE=ClientSecret
+DEVKIT_URL=https://org.crm.dynamics.com
+DEVKIT_CLIENT_ID=00000000-0000-0000-0000-000000000000
+DEVKIT_CLIENT_SECRET=<secret>
+```
+
+Project `.env.example` is created with safe placeholder values and is intended to be committed. The real `.env` contains local secrets and should not be committed.
+
 > [!IMPORTANT]
-> `DynamicsCrm.DevKit.json` is a text file. When the VSIX saves a connection, `Password` and `ClientSecret` values are encrypted before they are written, but this is convenience encryption, not a secret vault. The encryption and decryption implementation is part of the public project source code, so anyone with access to this repository can study how the values are decoded. Use this feature with your own risk, keep real credentials out of shared repositories when possible, and prefer `Interactive`, `DeviceCode`, `FromPac`, environment variables, or CI/CD secret storage for sensitive environments.
+> `DynamicsCrm.DevKit.json` and `.env` are text files. When the VSIX saves a normal connection, `Password` and `ClientSecret` values are encrypted before they are written, but this is convenience encryption, not a secret vault. The encryption and decryption implementation is part of the public project source code, so anyone with access to this repository can study how the values are decoded. Use this feature with your own risk, keep real credentials out of shared repositories when possible, and prefer `Interactive`, `DeviceCode`, `FromPac`, project `.env`, per-user environment variables, or CI/CD secret storage for sensitive environments.
 >
-> DevKit-generated `.bat` files can also contain saved connection arguments. For `ClientSecret`, `OAuth`, and `AD` connections that do not use environment variables, generated batch commands store password or client secret values in encrypted CLI arguments, but those files are still text files and should be treated as sensitive. Review generated `.bat` files before committing them. Connections marked with `UseEnvironmentVariables` generate `.bat` commands without connection arguments.
+> DevKit-generated `.bat` files can also contain saved connection arguments. For `ClientSecret`, `OAuth`, and `AD` connections that do not use project `.env`, generated batch commands store password or client secret values in encrypted CLI arguments, but those files are still text files and should be treated as sensitive. Review generated `.bat` files before committing them. Connections marked with `UseProjectEnvironment` generate `.bat` commands without connection arguments.
 
 ## CLI Connections
 
 The CLI resolves connection values in this order:
 
 1. Explicit command-line arguments.
-2. `DEVKIT_*` environment variables.
+2. Project `.env` file found from the `DynamicsCrm.DevKit.Cli.json` folder or current directory upward.
+3. Empty values, which usually fail validation.
+
+The `devkit mcp` command resolves connection values separately:
+
+1. Explicit command-line arguments.
+2. OS `DEVKIT_*` environment variables.
 3. Empty values, which usually fail validation.
 
 `--conn` has priority when you provide a full Dataverse connection string. Otherwise use `--auth` with the matching fields.
@@ -98,7 +117,7 @@ devkit server --conn "AuthType=OAuth;Url=https://org.crm.dynamics.com;Username=u
 devkit server --json DynamicsCrm.DevKit.Cli.json --profile DEBUG
 ```
 
-The last example relies entirely on `DEVKIT_*` environment variables, which is the command shape generated by VSIX `.bat` templates when the selected connection uses **Use environment variables**.
+The last example relies on project `.env` values. This is the command shape generated by VSIX `.bat` templates when the selected connection uses **Use project .env**.
 
 ## FromPac Notes
 
@@ -116,5 +135,6 @@ Some generated project types cannot use every authentication flow:
 
 * Console project templates on .NET Framework should not use `DeviceCode` or `FromPac`.
 * Console Core project templates should not use `AD`.
+* UI Test project templates use EasyRepro browser login and require an `OAuth` username/password connection.
 
 The VSIX validates these combinations when a project is created.

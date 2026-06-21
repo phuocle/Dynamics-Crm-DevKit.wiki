@@ -66,10 +66,10 @@ These commands still exist for old scripts, but new docs and new generated scrip
 Connection values are resolved in this order:
 
 1. Command-line options.
-2. `DEVKIT_*` environment variables.
+2. Project `.env` file found from the `DynamicsCrm.DevKit.Cli.json` folder or current directory upward.
 3. Empty values.
 
-Environment variables:
+The `mcp` command resolves values from command-line options, then OS `DEVKIT_*` environment variables, then empty values. Project `.env` and MCP environment variables use the same `DEVKIT_*` keys:
 
 | Variable | Matches |
 |---|---|
