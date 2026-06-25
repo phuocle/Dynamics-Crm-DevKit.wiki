@@ -38,7 +38,7 @@ Start here when you create Dataverse projects from Visual Studio.
 
 ## Report Upload VSIX
 
-`DynamicsCrm.DevKit.2019` is a separate lightweight VSIX for uploading existing `.rdl` files to existing Dataverse reports. It exists because Dynamics 365 Report Authoring and SSRS report design workflows still depend on Visual Studio 2019-era tooling. The extension also offers install targets for newer Visual Studio versions, but its scope remains report upload only.
+`DynamicsCrm.DevKit.2019` is a separate lightweight VSIX for uploading existing `.rdl` files to existing Dataverse reports. It exists because Dynamics 365 Report Authoring and SSRS report design workflows still depend on Visual Studio 2019-era tooling. Its scope remains Visual Studio 2019 report upload only.
 
 This VSIX is distributed only through [GitHub Releases](https://github.com/phuocle/Dynamics-Crm-DevKit/releases). It is not published to Visual Studio Marketplace.
 

@@ -2,7 +2,7 @@
 
 ## Why It Exists
 
-Dynamics 365 Report Authoring and SSRS report design workflows still depend on Visual Studio 2019-era tooling. The main `DynamicsCrm.DevKit` VSIX continues to provide the full template and command surface for newer Visual Studio versions, while this lite VSIX keeps a small `.rdl` upload path available for report maintenance.
+Dynamics 365 Report Authoring and SSRS report design workflows still depend on Visual Studio 2019-era tooling. This lite VSIX keeps a small `.rdl` upload path available for report maintenance in Visual Studio 2019.
 
 ## Distribution
 
@@ -22,7 +22,7 @@ It does not create reports, create solutions, deploy web resources, generate cod
 
 ## Visual Studio Targets
 
-The VSIX is built with Visual Studio 2019 tooling and supports Visual Studio 2019. The installer also includes Visual Studio 2022/2026 amd64 targets so the same report upload command can be installed where compatible.
+The VSIX is built with Visual Studio 2019 tooling and supports Visual Studio 2019 only.
 
 ## Mapping Behavior
 
