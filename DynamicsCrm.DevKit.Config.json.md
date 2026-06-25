@@ -1,8 +1,9 @@
 `DynamicsCrm.DevKit.Config.json` is a VSIX configuration file stored in the Visual Studio solution root. It is separate from the connection file `DynamicsCrm.DevKit.json` and the CLI profile file `DynamicsCrm.DevKit.Cli.json`.
 
-The VSIX uses this file for two local solution features:
+The VSIX uses this file for local solution features:
 
 * Web resource mappings: a local file path mapped to a Dataverse web resource.
+* Report mappings: a local `.rdl` file mapped to an existing Dataverse report by the `DynamicsCrm.DevKit.2019` lite VSIX.
 * Custom T4 templates: user-edited template bodies used by item-template customization dialogs.
 
 ## Schema
@@ -16,6 +17,17 @@ The VSIX uses this file for two local solution features:
       "WebResourceId": "00000000-0000-0000-0000-000000000000",
       "IsManaged": false,
       "SolutionUniqueName": "devkit"
+    }
+  ],
+  "Reports": [
+    {
+      "File": "reports\\Top10Account.rdl",
+      "ReportId": "00000000-0000-0000-0000-000000000000",
+      "ReportName": "Top10Account",
+      "ReportFileName": "Top10Account.rdl",
+      "LanguageCode": 1033,
+      "Language": "English",
+      "IsManaged": false
     }
   ],
   "CustomTemplates": [
@@ -43,6 +55,22 @@ The VSIX uses this file for two local solution features:
 
 Once a mapping exists, DevKit can deploy the same local file again without asking the user to select the Dataverse web resource every time.
 
+## `Reports`
+
+`Reports` is updated by the separate `DynamicsCrm.DevKit.2019` lite VSIX when the `Upload Dynamics 365 Report` command maps a local `.rdl` file to an existing Dataverse report. This VSIX is distributed through [GitHub Releases](https://github.com/phuocle/Dynamics-Crm-DevKit/releases), not Visual Studio Marketplace.
+
+| Field | Description |
+|---|---|
+| `File` | Local `.rdl` file selected in Visual Studio. |
+| `ReportId` | Existing Dataverse report ID. |
+| `ReportName` | Dataverse report display name. |
+| `ReportFileName` | Dataverse report filename. |
+| `LanguageCode` | Dataverse report language code. |
+| `Language` | Dataverse report language label. |
+| `IsManaged` | Whether the selected Dataverse report is managed. |
+
+Within one Visual Studio session, the lite VSIX caches the selected mapping after the first confirmation. The next upload of the same `.rdl` deploys directly.
+
 ## `CustomTemplates`
 
 `CustomTemplates` is updated by the T4 customization UI used by item templates.
@@ -62,7 +90,7 @@ Default template names are reserved by the VSIX and cannot be duplicated by a cu
 |---|---|
 | `DynamicsCrm.DevKit.json` | Saved Dataverse connections. |
 | `DynamicsCrm.DevKit.Cli.json` | CLI command profiles. |
-| `DynamicsCrm.DevKit.Config.json` | VSIX web resource mappings and custom T4 templates. |
+| `DynamicsCrm.DevKit.Config.json` | VSIX web resource mappings, report mappings, and custom T4 templates. |
 
 Related pages:
 

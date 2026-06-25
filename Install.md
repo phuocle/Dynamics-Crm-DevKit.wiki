@@ -3,6 +3,7 @@ DynamicsCrm.DevKit is distributed as four developer tools. You can install only 
 | Tool | Package / artifact | Install when you need |
 |---|---|---|
 | Visual Studio extension | [`DynamicsCrm.DevKit` VSIX](https://marketplace.visualstudio.com/items?itemName=PhuocLe.DynamicsCrmDevKit) | Project templates, item templates, T4 customization, connection management, and Visual Studio context-menu commands. |
+| Visual Studio report upload extension | [`DynamicsCrm.DevKit.2019` VSIX](https://github.com/phuocle/Dynamics-Crm-DevKit/releases) | Lightweight report upload command for `.rdl` files. Use when maintaining SSRS reports with Visual Studio 2019-era Report Authoring tooling. |
 | CLI | [`DynamicsCrm.DevKit.Cli`](https://www.nuget.org/packages/DynamicsCrm.DevKit.Cli) | `devkit` command-line automation for deployment, generators, web resources, reports, solution packaging, modelbuilder, and MCP. |
 | DevKit tools | [`DynamicsCrm.DevKit.Tool`](https://www.nuget.org/packages/DynamicsCrm.DevKit.Tool) | `devkit-tool` companion utilities such as documentation generation, code documentation, minification, coverage conversion, password decryption, and other helper commands. |
 | Roslyn analyzers | [`DynamicsCrm.DevKit.Analyzers`](https://www.nuget.org/packages/DynamicsCrm.DevKit.Analyzers) | DEVKIT1001-DEVKIT1021 compile-time diagnostics for Dataverse plugins, workflows, Custom APIs, and related server-side code. |
@@ -12,6 +13,7 @@ DynamicsCrm.DevKit is distributed as four developer tools. You can install only 
 Use the official package pages when installing or verifying the latest published version:
 
 * [Visual Studio Marketplace: DynamicsCrm.DevKit](https://marketplace.visualstudio.com/items?itemName=PhuocLe.DynamicsCrmDevKit)
+* [GitHub Releases: DynamicsCrm.DevKit.2019 report upload VSIX](https://github.com/phuocle/Dynamics-Crm-DevKit/releases)
 * [NuGet: DynamicsCrm.DevKit.Cli](https://www.nuget.org/packages/DynamicsCrm.DevKit.Cli)
 * [NuGet: DynamicsCrm.DevKit.Tool](https://www.nuget.org/packages/DynamicsCrm.DevKit.Tool)
 * [NuGet: DynamicsCrm.DevKit.Analyzers](https://www.nuget.org/packages/DynamicsCrm.DevKit.Analyzers)
@@ -33,6 +35,12 @@ The VSIX adds:
 * The connection dialog that writes the solution-level `DynamicsCrm.DevKit.json` file.
 
 Start here when you create Dataverse projects from Visual Studio.
+
+## Report Upload VSIX
+
+`DynamicsCrm.DevKit.2019` is a separate lightweight VSIX for uploading existing `.rdl` files to existing Dataverse reports. It exists because Dynamics 365 Report Authoring and SSRS report design workflows still depend on Visual Studio 2019-era tooling. The extension also offers install targets for newer Visual Studio versions, but its scope remains report upload only.
+
+This VSIX is distributed only through [GitHub Releases](https://github.com/phuocle/Dynamics-Crm-DevKit/releases). It is not published to Visual Studio Marketplace.
 
 ## CLI
 

@@ -14,6 +14,7 @@
   * [Item Templates](Item-Templates)
   * [T4 Templates](T4-Templates)
   * [VSIX Commands](VSIX-Commands)
+  * [Report Upload VSIX](DynamicsCrm.DevKit.2019-Report-Upload-VSIX)
 * [CLI](CLI)
   * [CLI Commands](CLI-Commands)
   * [MCP Tools](MCP-Tools)

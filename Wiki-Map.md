@@ -57,6 +57,7 @@
 * [DEVKIT1020](DEVKIT1020)
 * [DEVKIT1021](DEVKIT1021)
 * [DevKit-File-Item-Template](DevKit-File-Item-Template)
+* [DynamicsCrm.DevKit.2019-Report-Upload-VSIX](DynamicsCrm.DevKit.2019-Report-Upload-VSIX)
 * [DynamicsCrm.DevKit.Cli](DynamicsCrm.DevKit.Cli)
 * [DynamicsCrm.DevKit.Cli.json](DynamicsCrm.DevKit.Cli.json)
 * [DynamicsCrm.DevKit.Config.json](DynamicsCrm.DevKit.Config.json)
