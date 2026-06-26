@@ -24,4 +24,5 @@
 ## Reference
 * [HowTos](HowTos)
   * [Debug Plugin](howto-debug-plugin)
+  * [Develop Plugin Managed Identity](howto-develop-plugin-managed-identity)
 * [FAQ](FAQ)

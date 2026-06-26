@@ -65,6 +65,7 @@
 * [FAQ](FAQ)
 * [Home](Home)
 * [howto-debug-plugin](howto-debug-plugin)
+* [howto-develop-plugin-managed-identity](howto-develop-plugin-managed-identity)
 * [HowTos](HowTos)
 * [Install](Install)
 * [Item-Templates](Item-Templates)
