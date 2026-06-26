@@ -39,8 +39,6 @@ The project should reference the shared project that contains DevKit helpers suc
 
 In Visual Studio, add item template number 12, **DevKit files**, and choose the managed identity option.
 
-![Managed identity item template](images/howtos/managed-identity/managed.identity.png)
-
 The template adds the setup files to the plugin project:
 
 | File | Purpose |
@@ -469,9 +467,35 @@ In the sample `DynamicsCrm.DevKit.Cli.json`, the server deployment profile decla
 }
 ```
 
+![Managed identity item template](images/howtos/managed-identity/managed.identity.png)
+
 Because `solution` is configured as `all_in_one`, DevKit automatically adds created or updated plugin components to that solution during deployment. This includes plugin assemblies, plugin types, plugin steps, images, and DevKit-managed components such as the Dataverse managed identity record.
 
 ![Solution-aware deployment](images/howtos/managed-identity/managed.identity2.png)
+
+Another important DevKit value is signing. Microsoft requires the plugin assembly used with managed identity to be signed with the certificate associated with the managed identity setup. DevKit reads the generated managed identity assembly attribute, loads the `.pfx` certificate, and signs the deployable plugin artifact during `devkit server`.
+
+This matters for both supported plugin deployment shapes:
+
+| Deployment shape | DevKit behavior |
+|---|---|
+| Classic plugin assembly | Signs the plugin `.dll` before deployment. |
+| Plugin package | Signs the package plugin artifact, including the `.nupkg` deployment flow. |
+
+The certificate values come from `AssemblyInfo2.cs`:
+
+```csharp
+[assembly: DynamicsCrmDevKitPluginManagedIdentityAssembly(
+    TenantId = "49528483-b79b-4b88-b86e-7d882ba68911",
+    ApplicationIds = "e923278c-0071-49ae-b850-83604c672650",
+    CertificateFileName = "Dev.AllInOne.Server2.pfx",
+    CertificatePassword = "P@ssw0rd-Dev.AllInOne.Server2"
+)]
+```
+
+For plugin package projects, the same managed identity deployment flow applies to the package artifact. Use the following as a reference for managed identity deployment with plugin packages:
+
+![Plugin package managed identity deployment](images/howtos/managed-identity/managed.identity5.png)
 
 When the setup config contains multiple environment IDs, the Azure App Registration receives a Power Platform federated credential for each environment:
 
