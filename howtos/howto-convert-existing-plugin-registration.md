@@ -2,7 +2,7 @@
 
 This guide shows how to convert an existing Dataverse plugin and workflow solution so registrations are managed by `CrmPluginRegistration` attributes and deployed by DynamicsCrm.DevKit.
 
-The sample flow is based on `TestAddCrmPluginRegistration`, which starts from an unmanaged solution that already contains these Dataverse components:
+The sample flow is based on [TestAddCrmPluginRegistration](https://github.com/phuocle/Dynamics-Crm-DevKit/tree/master/v5/DynamicsCrm.DevKit.Tests/TestAddCrmPluginRegistration), which starts from an unmanaged solution that already contains these Dataverse components:
 
 | Component | Type | Items |
 |---|---|---|
