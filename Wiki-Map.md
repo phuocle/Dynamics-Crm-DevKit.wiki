@@ -64,6 +64,7 @@
 * [DynamicsCrm.DevKit.json](DynamicsCrm.DevKit.json)
 * [FAQ](FAQ)
 * [Home](Home)
+* [howto-convert-existing-plugin-registration](howto-convert-existing-plugin-registration)
 * [howto-debug-plugin](howto-debug-plugin)
 * [howto-develop-plugin-managed-identity](howto-develop-plugin-managed-identity)
 * [HowTos](HowTos)

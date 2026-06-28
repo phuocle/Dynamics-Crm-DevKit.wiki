@@ -7,6 +7,7 @@ HowTos are short task-focused notes for DynamicsCrm.DevKit workflows.
 ## Plugin Development
 
 * [Develop Plugin Managed Identity](howto-develop-plugin-managed-identity)
+* [Convert Existing Plugin Registrations](howto-convert-existing-plugin-registration)
 
 ## Catalogs
 

@@ -25,4 +25,5 @@
 * [HowTos](HowTos)
   * [Debug Plugin](howto-debug-plugin)
   * [Develop Plugin Managed Identity](howto-develop-plugin-managed-identity)
+  * [Convert Existing Plugin Registrations](howto-convert-existing-plugin-registration)
 * [FAQ](FAQ)
