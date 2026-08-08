@@ -22,22 +22,14 @@ WHEN TO USE:
 
 ## Parameters
 
-| Name | Type | Required | Default | Description |
-|---|---|:---:|---|---|
-| `include_token` | `boolean` | No | `false` | Include OAuth access token (~400 tokens extra). For direct Web API calls only. |
+This tool has no parameters.
 
 ## Input Schema
 
 ```json
 {
   "type": "object",
-  "properties": {
-    "include_token": {
-      "type": "boolean",
-      "description": "Include OAuth access token (~400 tokens extra). For direct Web API calls only.",
-      "default": false
-    }
-  },
+  "properties": {},
   "required": []
 }
 ```
@@ -61,9 +53,7 @@ This tool does not require any MCP resources.
 ## Example
 
 ```json
-{
-  "include_token": true
-}
+{}
 ```
 
 ## Output
