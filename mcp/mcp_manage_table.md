@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Tool name | `upsert_table` |
+| Tool name | `manage_table` |
 | MCP title | `Create or update a Dataverse table` |
 | Category | `advanced` |
-| Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/UpsertTableTool.cs` |
+| Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageTableTool.cs` |
 | Estimated token count | `~686 tokens (tools/list tool JSON, o200k_base, measured 2026-06-18)` |
 | Last verified | `2026-06-18` |
 
@@ -13,7 +13,7 @@
 
 ```text
 Create or update a Dataverse table (auto-detect by entity lookup).
-- CREATE (no entity): need display_name + display_collection_name + solution_name. Auto-creates primary name. Next: upsert_column → manage_form(action='update', operations=[...]).
+- CREATE (no entity): need display_name + display_collection_name + solution_name. Auto-creates primary name. Next: manage_column → manage_form(action='update', operations=[...]).
 - UPDATE (entity exists): need entity_name only. Mutable: display_name, display_collection_name, description, is_audit_enabled, is_quick_create_enabled, is_search_enabled. Others immutable.
 
 CREATE uses the publisher prefix from solution_name directly. confirmed_prefix is optional and only validates the resolved prefix when supplied.
@@ -144,7 +144,7 @@ FUZZY/AMBIGUITY:
 
 | Resource | URI / URI template | MIME type | Reason |
 |---|---|---|---|
-| `schema_tools_guide` | `docs://schema_tools_guide` | `text/markdown` | Inferred from source: Rules, type matrices, and immutable property lists for schema tools. Read this when upsert_table, upsert_column, or upsert_relationship returns an error. |
+| `schema_tools_guide` | `docs://schema_tools_guide` | `text/markdown` | Inferred from source: Rules, type matrices, and immutable property lists for schema tools. Read this when manage_table, manage_column, or manage_relationship returns an error. |
 
 ## When To Use
 
@@ -167,7 +167,7 @@ FUZZY/AMBIGUITY:
 
 ## Output
 
-Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `UpsertTableTool.upsert_table`.
+Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageTableTool.manage_table`.
 
 ## Prompt Examples
 

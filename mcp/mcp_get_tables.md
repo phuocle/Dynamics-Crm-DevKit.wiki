@@ -32,12 +32,12 @@ WHEN TO USE:
 
 CLONE / COPY COLUMNS:
 - To clone or copy a column from entity B to entity C, AI MUST read the source column with detail_level='full' first.
-- Full mode returns all metadata required by upsert_column: type, length, precision, picklist options, lookup targets, formula definition, default value, audit/security/sortable flags, etc.
+- Full mode returns all metadata required by manage_column: type, length, precision, picklist options, lookup targets, formula definition, default value, audit/security/sortable flags, etc.
 - Compact and standard modes do NOT include enough metadata for safe cloning.
 
 FORMULA CLONE (Calculated/Rollup/PowerFx):
 - Formula columns expose `formulaDefinition` as `table_logical_name:column_logical_name`; raw formula XML/text is never returned.
-- Pass this reference unchanged to upsert_column's `formula_definition`. The server retrieves the source formula and kind directly from Dataverse and rewrites them for the target column. Do not parse or construct formula content.
+- Pass this reference unchanged to manage_column's `formula_definition`. The server retrieves the source formula and kind directly from Dataverse and rewrites them for the target column. Do not parse or construct formula content.
 - `formula_source_type` is only needed when intentionally creating an empty formula column without `formula_definition`.
 ```
 

@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Tool name | `upsert_relationship` |
+| Tool name | `manage_relationship` |
 | MCP title | `Create, update, or delete Dataverse relationships` |
 | Category | `advanced` |
-| Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/UpsertRelationshipTool.cs` |
+| Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageRelationshipTool.cs` |
 | Estimated token count | `~848 tokens (tools/list tool JSON, o200k_base, measured 2026-06-18)` |
 | Last verified | `2026-06-18` |
 
@@ -187,7 +187,7 @@ FUZZY/AMBIGUITY:
 
 | Resource | URI / URI template | MIME type | Reason |
 |---|---|---|---|
-| `schema_tools_guide` | `docs://schema_tools_guide` | `text/markdown` | Mentioned in MCP metadata: Rules, type matrices, and immutable property lists for schema tools. Read this when upsert_table, upsert_column, or upsert_relationship returns an error. |
+| `schema_tools_guide` | `docs://schema_tools_guide` | `text/markdown` | Mentioned in MCP metadata: Rules, type matrices, and immutable property lists for schema tools. Read this when manage_table, manage_column, or manage_relationship returns an error. |
 
 ## When To Use
 
@@ -210,7 +210,7 @@ FUZZY/AMBIGUITY:
 
 ## Output
 
-Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `UpsertRelationshipTool.upsert_relationship`.
+Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageRelationshipTool.manage_relationship`.
 
 ## Prompt Examples
 

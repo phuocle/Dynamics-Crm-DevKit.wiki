@@ -20,7 +20,7 @@ OPTION COLORS: Use option_colors='Label:#RRGGBB;...' or 'value:#RRGGBB;...' to a
 
 WHEN TO USE:
 - Resolve label for picklist fields in FetchXML / query results
-- Create a global choice for upsert_column to reference
+- Create a global choice for manage_column to reference
 - Add, rename, or remove option values on an existing global choice
 
 SAFETY:
@@ -119,7 +119,7 @@ This tool does not require any MCP resources.
 ## When To Use
 
 - Resolve label for picklist fields in FetchXML / query results
-- Create a global choice for upsert_column to reference
+- Create a global choice for manage_column to reference
 - Add, rename, or remove option values on an existing global choice
 
 ## Notes
