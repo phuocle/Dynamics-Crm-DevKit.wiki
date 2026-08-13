@@ -21,6 +21,7 @@ devkit mcp --setup-guide
 | `--tools` | List available MCP tools. |
 | `--category` | Tool category: `readonly` or `all`. Default: `all`. |
 | `--dry-run` | Prevent mutating MCP operations from executing. |
+| `--as-user` | Impersonate a user (systemuserid GUID or email) for the entire session. Requires System Administrator. |
 
 ## Related Pages
 
