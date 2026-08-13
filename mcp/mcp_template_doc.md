@@ -38,7 +38,7 @@ If a tool references MCP resources, the resource metadata must come from `resour
 
 ## Expected Tool Count
 
-For the current v5 MCP server, `--category advanced` or default `all` should expose 33 tools.
+For the current v5 MCP server, default `all` should expose 36 tools (16 `readonly` via `--category readonly`).
 
 Before writing tool docs, verify:
 
@@ -189,12 +189,11 @@ DynamicsCrm.DevKit.Cli/Mcp/Tools/Helper/*.cs
 DynamicsCrm.DevKit.Cli/Mcp/Resources/*.cs
 ```
 
-`McpServerHost.ToolCategoryMap` determines category:
+Category derives from `[McpServerTool(ReadOnly = ...)]` on the tool method:
 
 ```text
-basic
-standard
-advanced
+readonly   (ReadOnly = true)
+mutation   (ReadOnly = false)
 ```
 
 The tool implementation class has `[McpServerToolType]`. The public tool method has `[McpServerTool(Name = "...")]`.
@@ -222,7 +221,7 @@ Copy this skeleton into each generated `mcp_<tool_name>.md` file and replace eve
 |---|---|
 | Tool name | `<tool.name>` |
 | MCP title | `<tool.title or "-">` |
-| Category | `<basic/standard/advanced>` |
+| Category | `<readonly/mutation>` |
 | Implementation | `<relative/source/path.cs>` |
 | Estimated token count | `~<N> tokens (<method>, measured <YYYY-MM-DD>)` |
 | Last verified | `<YYYY-MM-DD>` |
@@ -309,7 +308,7 @@ Get-ChildItem .\DynamicsCrm.DevKit.Wiki\mcp\mcp_*.md |
 4. Confirm every page has an "MCP Tool Description (Exact)" section copied from `tools/list`.
 5. Confirm every page has an estimated token count and records the counting method.
 6. Confirm no generated page uses paraphrased descriptions in the exact description section.
-7. Confirm source paths and categories match `McpServerHost.ToolCategoryMap`.
+7. Confirm source paths match and categories match the tool method's `ReadOnly` attribute.
 8. Confirm every page has a "Related MCP Resources" section.
 9. Confirm listed resources exist in `resources/list` or `resources/templates/list` from the same server run.
 10. Confirm every generated page has a "Prompt Examples" section with at least three practical English prompts.

@@ -126,7 +126,7 @@ devkit solution --auth FromPac --pacprofile DEV --json DynamicsCrm.DevKit.Cli.js
 Start MCP:
 
 ```powershell
-devkit mcp DynamicsCrm.DevKit --auth FromPac --pacprofile DEV --category standard --dry-run
+devkit mcp DynamicsCrm.DevKit --auth FromPac --pacprofile DEV --category readonly
 ```
 
 ## Related Pages

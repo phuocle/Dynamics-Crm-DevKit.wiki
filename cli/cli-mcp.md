@@ -19,7 +19,7 @@ devkit mcp --setup-guide
 | `--transport` | MCP transport type. Default: `stdio`. |
 | `--setup-guide` | Show MCP setup guide. |
 | `--tools` | List available MCP tools. |
-| `--category` | Tool category: `basic`, `standard`, `advanced`, or `all`. |
+| `--category` | Tool category: `readonly` or `all`. Default: `all`. |
 | `--dry-run` | Prevent mutating MCP operations from executing. |
 
 ## Related Pages

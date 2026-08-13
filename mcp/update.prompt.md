@@ -79,12 +79,11 @@ D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Cli\Mcp\Tools\Models\*.cs
 D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Cli\Mcp\Tools\Helper\*.cs
 ```
 
-`McpServerHost.ToolCategoryMap` is the category source:
+Category derives from `[McpServerTool(ReadOnly = ...)]` on the tool method:
 
 ```text
-basic
-standard
-advanced
+readonly   (ReadOnly = true)
+mutation   (ReadOnly = false)
 ```
 
 ## Step-By-Step Workflow
@@ -320,9 +319,8 @@ One row per current tool:
 Sort rows by category order and tool name, unless the current index already has a clearly intentional order. Category order:
 
 ```text
-basic
-standard
-advanced
+readonly
+mutation
 ```
 
 If a tool count changes, `MCP.md` must reflect the new count exactly.
