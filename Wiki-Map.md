@@ -111,6 +111,7 @@
 * [mcp_whoami](mcp_whoami)
 * [MCP-Tools](MCP-Tools)
 * [New-Report](New-Report)
+* [Manage-Report-Datasets](Manage-Report-Datasets)
 * [New-WebResource](New-WebResource)
 * [Package-Project-Template](Package-Project-Template)
 * [Project-Templates](Project-Templates)
