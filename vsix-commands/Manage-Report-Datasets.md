@@ -1,8 +1,8 @@
 # Manage Report Datasets
 
-Right-click an `.rdl` file in Solution Explorer and select **DynamicsCrm.DevKit → Manage Datasets...** to create, inspect, update, or delete local report datasets.
+Right-click an `.rdl` file in Solution Explorer and select **DynamicsCrm.DevKit → Manage Datasets...** to create, inspect, and update local report datasets. Dataset deletion is intentionally not exposed by the dialog.
 
-This command is available in the main VSIX and targets organization-owned Dataverse Fetch reports that use the `Dynamics365` data source and `MSCRMFETCH` provider. It edits the local RDL only. Deploying the report to Dataverse remains a separate **Deploy Report** or **Deploy New Report** step.
+This command is available in the main VSIX and targets supported FetchXML reports. The dialog assumes the selected report is already a supported FetchXML report and preserves each dataset's existing data-source reference. It edits the local RDL only. Deploying the report to Dataverse remains a separate **Deploy Report** or **Deploy New Report** step.
 
 ## FetchXML editor
 
@@ -14,12 +14,12 @@ FetchXML tokens such as `@para1` are discovered recursively and mapped to datase
 
 ## Optional pre-filtering
 
-Pre-filtering is disabled by default for a new dataset. Enable it in the **Pre-filter** tab, then choose the root entity and/or linked entities. Each selected entity has its own editable `CRM_` parameter name. The command updates the FetchXML prefilter attributes, dataset query parameter, hidden report parameter with a default `<all-attributes/>` FetchXML value, parameter layout, and the existing Dynamics report-filter block when present.
+Pre-filtering is disabled by default for a new dataset. Enable or disable it per root or linked entity with the checkbox in that entity's row in the **Pre-filter** tab. Entity, alias, path, and parameter name values are read-only indicators. The command updates the FetchXML prefilter attributes, dataset query parameter, hidden report parameter with a default `<all-attributes/>` FetchXML value, parameter layout, and the existing report-filter block when present.
 
 When pre-filtering is removed, dataset-owned query artifacts are removed. Report-level artifacts are retained when safe ownership cannot be proven, and the dialog reports a warning.
 
 ## Safe local editing
 
-Add, update, and delete operations modify an in-memory working copy until **Save** is selected. Updating a dataset warns before projected fields are removed. Deleting a referenced dataset lists the detected RDL dependency paths and defaults to cancellation.
+Add and update operations modify an in-memory working copy until **Save RDL** is selected. Updating a dataset warns before projected fields are removed.
 
 Save is blocked when the RDL has changed outside the dialog. Before atomic replacement, the command creates a timestamped backup under the solution's `.devkit/manage_report/backups` folder, or under the RDL directory when a solution folder is unavailable. The original encoding, byte-order mark, XML declaration, and newline style are preserved where possible.
