@@ -28,9 +28,9 @@ ABC.DEF -> ABC.DEF.ConsoleCore
 |---|---|
 | `Program.cs` | Console entry point. |
 | `App.cs` | Main application logic. |
-| `Helper.cs` | Dataverse helper methods. |
-| `TracingServiceFake.cs` | Simple tracing service for local debugging. |
 | `AppSettings.json` | Configuration file for connection settings. |
+| `Lib/Helper.cs` | Dataverse helper methods. |
+| `Lib/TracingServiceFake.cs` | Simple tracing service for local debugging. |
 | `README.md` | Project-local notes. |
 
 ## Technology

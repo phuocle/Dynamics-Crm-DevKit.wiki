@@ -37,15 +37,17 @@ ABC.DEF.IJK -> ABC.DEF.IJK.Shared
 | File | Purpose |
 |---|---|
 | `Shared.shproj` + `Shared.projitems` | Shared project container and item list. |
-| `EntityBase.cs` | Base class for generated late-bound entity classes. |
-| `PluginCore.cs` | Base plumbing for plugin classes. |
-| `PluginExecutionContext7Wrapper.cs` | Execution context wrapper helpers. |
-| `DocumentMethodAttribute.cs` | Attribute used to document generated methods. |
-| `Date.cs` | Date/time helpers. |
-| `DevKitJson.cs` | DevKit JSON configuration model. |
-| `Extension.cs` | Shared extension methods. |
-| `generator.bat` + `generator.sh` | Run DevKit code generation from the command line. |
+| `Lib/EntityBase.cs` | Base class for generated late-bound entity classes. |
+| `Lib/PluginCore.cs` | Base plumbing for plugin classes. |
+| `Lib/PluginExecutionContext7Wrapper.cs` | Execution context wrapper helpers. |
+| `Lib/DocumentMethodAttribute.cs` | Attribute used to document generated methods. |
+| `Lib/Date.cs` | Date/time helpers. |
+| `Lib/DevKitJson.cs` | DevKit JSON configuration model. |
+| `Lib/Extension.cs` | Shared extension methods. |
+| `Entities/generator.bat` | Runs DevKit code generation for the entity classes in `Entities/`. |
 | `README.md` | Project-local notes. |
+
+Adding [C# Late Bound Class](CSharp-Late-Bound-Class-Item-Template) items creates `{Entity}.cs` + `{Entity}.generated.cs` under `Entities/`.
 
 The wizard also adds a `DynamicsCrm.DevKit.Cli.json` connection configuration to the solution.
 

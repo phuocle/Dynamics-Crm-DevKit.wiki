@@ -28,16 +28,16 @@ ABC.DEF -> ABC.DEF.WebResource.Module1
 
 | File or folder | Purpose |
 |---|---|
-| `devkit.js` | DevKit JavaScript helper library for Dataverse form scripting. |
-| `DevKit.d.ts` | TypeScript declaration file for IntelliSense. |
 | `jsconfig.json` | JavaScript project IntelliSense configuration. |
 | `package.json` | npm metadata and dependencies. |
-| `generator.form.bat` + `generator.form.sh` | Run form code generation. |
-| `generator.webapi.bat` + `generator.webapi.sh` | Run Web API code generation. |
-| `deploy.debug.bat` + `deploy.debug.sh` | Deploy web resources to Dataverse. |
+| `deploy.debug.bat` | Deploys web resources to Dataverse. |
+| `lib/devkit.js` | DevKit JavaScript helper library for Dataverse form scripting. |
+| `entities/devkit.d.ts` | TypeScript declarations for IntelliSense. |
+| `entities/generator.form.bat` | Runs form code generation into `entities/`. |
+| `entities/generator.webapi.bat` | Runs Web API code generation into `entities/`. |
 | `README.md` | Project-local notes. |
 
-The code generator creates an `entities` folder with generated per-entity scripts and typings when you run `generator.form.bat` / `generator.webapi.bat` or add [JavaScript Form](JavaScript-Form-Item-Template) / [JavaScript WebApi](JavaScript-WebApi-Item-Template) items.
+Running the generator scripts or adding [JavaScript Form](JavaScript-Form-Item-Template) / [JavaScript WebApi](JavaScript-WebApi-Item-Template) items creates per-entity scripts and typings under `entities/`. Adding files through the [DevKit files item](DevKit-File-Item-Template) places them under `bat/`.
 
 ## When To Use
 

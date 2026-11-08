@@ -27,8 +27,8 @@ ABC.DEF.sln -> ABC.DEF.SolutionPackager.Module1
 
 | File | Purpose |
 |---|---|
-| `Extract-Both.bat` + `Extract-Both.sh` | Extract managed and unmanaged solution zip files via the DevKit CLI. |
-| `Pack-Both.bat` + `Pack-Both.sh` | Pack managed and unmanaged solution folders back into zip files via the DevKit CLI. |
+| `Extract-Both.bat` | Extracts managed and unmanaged solution zip files via the DevKit CLI. |
+| `Pack-Both.bat` | Packs managed and unmanaged solution folders back into zip files via the DevKit CLI. |
 | `mapping.xml` | Controls how solution components map to folders and files. |
 | `README.md` | Project-local notes. |
 

@@ -31,7 +31,7 @@ ABC.DEF.sln -> ABC.DEF.LuckyStar.UiTest
 |---|---|
 | `App.cs` | Main UI test logic and test methods. |
 | `TestSettings.cs` | Browser, credential, and environment settings. |
-| `UiTest.runsettings` | MSTest run settings. |
+| `{ProjectName}.runsettings` | MSTest run settings. |
 | `App.config` | App configuration. |
 | `README.md` | Project-local notes. |
 

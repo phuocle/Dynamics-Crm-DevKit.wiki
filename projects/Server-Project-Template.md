@@ -26,9 +26,9 @@ ABC.DEF -> ABC.DEF.Server
 
 | File | Purpose |
 |---|---|
-| `key.snk` | Strong-name key used to sign the server assembly. |
-| `deploy.debug.bat` + `deploy.debug.sh` | Build and deploy server-side components. |
-| `deploy.debug.only.bat` + `deploy.debug.only.sh` | Deploy without rebuilding. |
+| `{ProjectName}.snk` | Strong-name key used to sign the server assembly. |
+| `deploy.debug.bat` | Builds and deploys server-side components. |
+| `deploy.debug.only.bat` | Deploys without rebuilding. |
 | `README.md` | Project-local notes generated from the template. |
 
 ## Technology

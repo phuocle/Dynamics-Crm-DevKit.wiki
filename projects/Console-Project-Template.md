@@ -51,9 +51,9 @@ ABC.DEF.IJK -> ABC.DEF.IJK.Console
 |---|---|
 | `App.cs` | Main application logic, including `CheckWhoAmI()` and `DebugPlugin()`. |
 | `Program.cs` | Console entry point. |
-| `Helper.cs` | Dataverse helper methods. |
-| `TracingServiceFake.cs` | Simple tracing service for local debugging. |
 | `App.config` | Connection settings, generated from the selected connection. |
+| `Lib/Helper.cs` | Dataverse helper methods. |
+| `Lib/TracingServiceFake.cs` | Simple tracing service for local debugging. |
 | `README.md` | Project-local notes. |
 
 ## Technology

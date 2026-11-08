@@ -26,18 +26,19 @@ ABC.DEF -> ABC.DEF.WebResourceTs.Module1
 
 | File or folder | Purpose |
 |---|---|
-| `devkit.ts` | DevKit TypeScript helper library for Dataverse form scripting. |
-| `devkitts.d.ts` | TypeScript declarations used by the project. |
-| `build.js` | esbuild configuration for bundling and minification. |
 | `tsconfig.json` | TypeScript compiler configuration. |
 | `.eslintrc.json` | ESLint configuration. |
+| `build.js` | esbuild configuration for bundling and minification. |
 | `package.json` | npm scripts and build dependencies. |
-| `generator.form.bat` + `generator.form.sh` | Run DevKit form code generation. |
-| `generator.webapi.bat` + `generator.webapi.sh` | Run DevKit Web API code generation. |
-| `deploy.debug.bat` + `deploy.debug.sh` | Deploy generated and built web resources to Dataverse. |
-| `deploy.release.bat` + `deploy.release.sh` | Deploy the release build to Dataverse. |
+| `deploy.debug.bat` | Deploys generated and built web resources to Dataverse. |
+| `deploy.release.bat` | Deploys the release build to Dataverse. |
+| `lib/devkit.ts` | DevKit TypeScript helper library for Dataverse form scripting. |
+| `lib/devkit.d.ts` | TypeScript declarations used by the project. |
+| `entities/generator.form.bat` | Runs DevKit form code generation into `entities/`. |
+| `entities/generator.webapi.bat` | Runs DevKit Web API code generation into `entities/`. |
+| `README.md` | Project-local notes. |
 
-The code generator creates an `entities` folder with generated per-entity typings and scripts when you run `generator.form.bat` / `generator.webapi.bat` or add [TypeScript Form](TypeScript-Form-Item-Template) / [TypeScript WebApi](TypeScript-WebApi-Item-Template) items.
+Running the generator scripts or adding [TypeScript Form](TypeScript-Form-Item-Template) / [TypeScript WebApi](TypeScript-WebApi-Item-Template) items creates per-entity typings and scripts under `entities/`. Adding files through the [DevKit files item](DevKit-File-Item-Template) places them under `bat/`.
 
 ## When To Use
 
@@ -56,8 +57,8 @@ The code generator creates an `entities` folder with generated per-entity typing
 ```powershell
 npm install
 npm run build
-.\generator.form.bat
-.\generator.webapi.bat
+.\entities\generator.form.bat
+.\entities\generator.webapi.bat
 .\deploy.debug.bat
 ```
 

@@ -26,8 +26,8 @@ ABC.DEF -> ABC.DEF.Package
 
 | File | Purpose |
 |---|---|
-| `deploy.debug.bat` + `deploy.debug.sh` | Build, package dependencies, and deploy. |
-| `deploy.debug.only.bat` + `deploy.debug.only.sh` | Deploy without rebuilding. |
+| `deploy.debug.bat` | Builds, packages dependencies, and deploys. |
+| `deploy.debug.only.bat` | Deploys without rebuilding. |
 | `README.md` | Project-local notes generated from the template. |
 
 ## Technology

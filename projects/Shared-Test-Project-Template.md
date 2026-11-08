@@ -29,14 +29,14 @@ ABC.DEF -> ABC.DEF.Shared.Test
 |---|---|
 | `Shared.shproj` + `Shared.projitems` | Shared project container and item list, imported by the Test project. |
 | `FakeXrmEasyTestBase.cs` | Base class for FakeXrmEasy tests. |
-| `PluginContextBuilder.cs` | Fluent builder for plugin execution contexts. |
-| `FakerHelper.cs` | Test data generation helpers using Bogus. |
-| `TestHelper.cs` | Common test helper methods. |
-| `TestTracingService.cs` | Captures `ITracingService` output. |
-| `TestDataLoader.cs` | Loads DevKitJson test data into FakeXrmEasy. |
-| `Extension.cs` | Test extension methods. |
-| `Guids.cs` | Centralized GUID values for tests. |
-| `CalculateRollupFieldRequestExecutor.cs` | FakeXrmEasy executor for rollup calculations. |
+| `Lib/PluginContextBuilder.cs` | Fluent builder for plugin execution contexts. |
+| `Lib/FakerHelper.cs` | Test data generation helpers using Bogus. |
+| `Lib/TestHelper.cs` | Common test helper methods. |
+| `Lib/TestTracingService.cs` | Captures `ITracingService` output. |
+| `Lib/TestDataLoader.cs` | Loads DevKitJson test data into FakeXrmEasy. |
+| `Lib/Extension.cs` | Test extension methods. |
+| `Lib/Guids.cs` | Centralized GUID values for tests. |
+| `Executor/CalculateRollupFieldRequestExecutor.cs` | FakeXrmEasy executor for rollup calculations. |
 | `README.md` | Project-local notes. |
 
 ## When To Use
