@@ -3,10 +3,20 @@ You are updating the DynamicsCrm.DevKit MCP wiki documentation.
 Read this file first, then read:
 
 ```text
-D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Wiki\mcp\mcp_template_doc.md
+<repo-root>\DynamicsCrm.DevKit.Wiki\mcp\mcp_template_doc.md
 ```
 
 The template is the documentation contract. Follow it unless the user explicitly asks to change the structure.
+
+## Repository Paths
+
+All paths in this file are relative to the repository root:
+
+```text
+E:\src\github\Dynamics-Crm-DevKit\v5
+```
+
+Older copies of this prompt used `D:\github\Dynamics-Crm-DevKit\v5` (a different machine). Resolve every path below against the root above.
 
 ## Goal
 
@@ -15,7 +25,7 @@ Synchronize the MCP wiki docs with the real current MCP server/tool metadata.
 The docs live here:
 
 ```text
-D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Wiki\mcp
+<repo-root>\DynamicsCrm.DevKit.Wiki\mcp
 ```
 
 Each tool gets exactly one page:
@@ -27,16 +37,16 @@ mcp_<exact_tool_name>.md
 The root index lives here:
 
 ```text
-D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Wiki\MCP.md
+<repo-root>\DynamicsCrm.DevKit.Wiki\MCP-Tools.md
 ```
 
-`MCP.md` must stay similar to:
+`MCP-Tools.md` must stay similar to:
 
 ```text
-D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Wiki\Analyzers.md
+<repo-root>\DynamicsCrm.DevKit.Wiki\Analyzers.md
 ```
 
-That means a compact Markdown table linking to each tool page.
+That means a compact Markdown table linking to each tool page. There is no `MCP.md` in this repo — do not create one.
 
 ## Non-Negotiable Rules
 
@@ -47,19 +57,18 @@ That means a compact Markdown table linking to each tool page.
 5. Do not change `mcp_template_doc.md` unless the template itself must evolve. If you change it, explain why.
 6. Preserve the existing page structure unless the user explicitly requests a new structure.
 7. Preserve file naming: `mcp_<tool.name>.md`.
-8. Update `MCP.md` whenever tool docs are added, removed, renamed, or token counts change.
+8. Update `MCP-Tools.md` whenever tool docs are added, removed, renamed, or token counts change.
 9. Keep generated temp metadata outside the Wiki folder, or clean it up before finishing.
 10. Do not run full solution builds for documentation-only work.
+11. The live tool count is authoritative. Never hardcode a count from this prompt, from `mcp_template_doc.md` (which still mentions older counts such as 33/36), or from an old page. The count comes from `devkit mcp --tools` and the `tools/list` probe in the same run. Reference counts written anywhere else are informational only.
+12. Touch only Wiki `.md` files in this task. The Wiki is a git submodule of the main repo: commit inside `DynamicsCrm.DevKit.Wiki` first, then the main repo picks up the pointer bump — and only when the user asks for a commit. Preserve unrelated working-tree changes everywhere.
 
 ## Source Of Truth
 
-Preferred source:
+Preferred source, in order:
 
-```text
-MCP tools/list response from the currently running DevKit MCP server
-MCP resources/list response from the same server
-MCP resources/templates/list response from the same server
-```
+1. MCP `tools/list` response from a probe of the currently installed `devkit` (the build under `Published/<version>/` — see step 3 for the exact probe recipe).
+2. MCP `resources/list` and `resources/templates/list` from the same probe run.
 
 Also verify with:
 
@@ -67,24 +76,36 @@ Also verify with:
 devkit mcp --tools
 ```
 
-Source code is only for cross-checking category, implementation path, related resources, output shape, behavior notes, and examples.
+That command gives the tool count and one-line summaries only. Full descriptions and input schemas require the `tools/list` probe — do not document from the summary lines.
+
+Caution: tool definitions exposed inside an AI session's own toolset may be stale until the MCP client reconnects (especially right after a release). The stdio probe of the installed `devkit.exe` wins over the session toolset whenever they disagree.
+
+Source code is only for cross-checking category, implementation path, related resources, output shape, behavior notes, and examples. For real output shape, also cross-check:
+
+```text
+<repo-root>\DynamicsCrm.DevKit.Docs\TestAllMcpCall\
+```
+
+(one file per tool, numbered readonly `1`–`18` then mutation `19`–`40`; golden reference `3.get_audit_history.md`, format spec `format-template.md`).
 
 Important source files:
 
 ```text
-D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Cli\Mcp\McpServerHost.cs
-D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Cli\Mcp\Tools\*.cs
-D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Cli\Mcp\Resources\*.cs
-D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Cli\Mcp\Tools\Models\*.cs
-D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Cli\Mcp\Tools\Helper\*.cs
+DynamicsCrm.DevKit.Cli/Mcp/McpServerHost.cs
+DynamicsCrm.DevKit.Cli/Mcp/Tools/*.cs
+DynamicsCrm.DevKit.Cli/Mcp/Resources/*.cs
+DynamicsCrm.DevKit.Cli/Mcp/Tools/Models/*.cs
+DynamicsCrm.DevKit.Cli/Mcp/Tools/Helper/*.cs
 ```
 
-Category derives from `[McpServerTool(ReadOnly = ...)]` on the tool method:
+Category derives from the tool's `annotations.readOnlyHint` in `tools/list` (fastest), cross-checked against `[McpServerTool(ReadOnly = ...)]` on the tool method:
 
 ```text
 readonly   (ReadOnly = true)
 mutation   (ReadOnly = false)
 ```
+
+These are the only two category values. Old pages using `basic`/`standard`/`advanced` are stale — replace them.
 
 ## Step-By-Step Workflow
 
@@ -93,41 +114,41 @@ mutation   (ReadOnly = false)
 Run:
 
 ```powershell
-Get-ChildItem -LiteralPath 'D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Wiki\mcp' -File |
+Get-ChildItem -LiteralPath '<repo-root>\DynamicsCrm.DevKit.Wiki\mcp' -File |
   Select-Object Name,Length
 
-Get-Content -LiteralPath 'D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Wiki\mcp\mcp_template_doc.md' -TotalCount 360
+Get-Content -LiteralPath '<repo-root>\DynamicsCrm.DevKit.Wiki\mcp\mcp_template_doc.md' -TotalCount 360
 
-Get-Content -LiteralPath 'D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Wiki\MCP.md' -TotalCount 120
+Get-Content -LiteralPath '<repo-root>\DynamicsCrm.DevKit.Wiki\MCP-Tools.md' -TotalCount 120
 ```
 
 Confirm the existing structure before editing.
 
 ### 2. Verify MCP availability
 
-If the DevKit MCP server is available as callable tools, call a harmless read tool such as `whoami`.
-
-Also run:
+Run:
 
 ```powershell
 devkit mcp --tools
 ```
 
-Record the current tool count from this output.
+Record the current tool count from this output. It works from any folder — no connection needed.
 
-If MCP is dead or metadata cannot be obtained, stop and tell the user to restart MCP. Do not update docs from stale memory.
+If a full metadata probe fails with stderr `[DevKit MCP ERROR] --auth or --conn is required for MCP server`, that is NOT "MCP is dead": the server was started from a folder without a `.env`. Re-run the probe with the working directory set to a folder that has one (see step 3). Only stop and ask the user to restart MCP if the probe still fails from a `.env` folder. Do not update docs from stale memory.
 
 ### 3. Export real MCP metadata
 
-Export these from the same running MCP server:
+Probe the installed CLI over MCP stdio (newline-delimited JSON-RPC):
 
-```text
-tools/list
-resources/list
-resources/templates/list
-```
-
-Save temporary JSON outside the Wiki folder, for example:
+1. Spawn `devkit mcp` with the working directory set to a folder containing a `.env` with `DEVKIT_*` connection values — for example `<repo-root>\DynamicsCrm.DevKit.Tests\TestAllInOne2`. The server walks up from cwd for `.env`; without it the server exits with the auth error above.
+2. Send these lines to stdin, each on one line:
+   - `initialize` request (`protocolVersion` e.g. `2024-11-05`, any `clientInfo`)
+   - `notifications/initialized`
+   - `tools/list`
+   - `resources/list`
+   - `resources/templates/list`
+3. Collect the JSON-RPC results from stdout. The stderr log shows the server banner `DynamicsCrm.DevKit (all) <version>` — confirm the version matches the current build (`Const.Version` / `Published/<version>/` manifest) before trusting the export.
+4. Save the three result objects outside the Wiki folder, for example:
 
 ```text
 %TEMP%\devkit-mcp-docs\tools-list.json
@@ -135,7 +156,9 @@ Save temporary JSON outside the Wiki folder, for example:
 %TEMP%\devkit-mcp-docs\resource-templates-list.json
 ```
 
-If the current environment exposes DevKit MCP tool definitions directly and they are confirmed to come from the same current build, those definitions may be used as equivalent metadata. Otherwise, use the real MCP protocol responses.
+A small Node script (`node:child_process` spawn + line-buffered stdout parse) is the proven way to do this. Do not paste temp exports into the Wiki folder.
+
+If the AI environment exposes DevKit MCP tool definitions directly and they are confirmed to come from the same current build (server banner/version match), those definitions may be used as equivalent metadata. Otherwise, use the probe responses.
 
 ### 4. Compare metadata to current docs
 
@@ -168,10 +191,12 @@ Rules:
 For every current tool, create/update:
 
 ```text
-D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Wiki\mcp\mcp_<tool.name>.md
+<repo-root>\DynamicsCrm.DevKit.Wiki\mcp\mcp_<tool.name>.md
 ```
 
 Use the skeleton in `mcp_template_doc.md`.
+
+Recommended pipeline (proven 2026-11-08): generate the mechanical sections by script directly from the exported JSON — Summary table, `MCP Tool Description (Exact)` block, Parameters table, `Input Schema` block, token line — so descriptions and schemas are byte-exact by construction. Then author only the semantic sections (When To Use, Notes, Example, Output, Prompt Examples, resource reasons) from source code and the TestAllMcpCall reference. Finish with the validator in step 7 comparing every page back against the JSON.
 
 Mandatory sections:
 
@@ -218,7 +243,9 @@ tool.inputSchema.required
 
 Defaults must come from schema defaults when present. If no default exists, write `-`.
 
-### Related resources
+File conventions: UTF-8 without BOM, CRLF line endings, no Markdown H1 headings (GitHub Wiki renders the page title from the file name), no leftover placeholders/markers in the finished page.
+
+#### Related resources
 
 Use resources from `resources/list` or `resources/templates/list`.
 
@@ -227,11 +254,11 @@ Related resources can be identified by:
 ```text
 URI/name mentioned in tool.description
 URI/name mentioned in parameter description
-implementation source references
+implementation source references (e.g. ToolResourceMap in McpServerHost.cs)
 resource description explicitly naming the tool family
 ```
 
-Only list resources that are useful for that tool. Do not list every resource on every page.
+Only list resources that are useful for that tool. Do not list every resource on every page. Exception: the `read_instruction` tool is the resource reader itself — its page lists the full resource catalog.
 
 If no related resources:
 
@@ -239,14 +266,22 @@ If no related resources:
 This tool does not require any MCP resources.
 ```
 
-### Token estimate
+#### Token estimate
 
-Estimate each tool's token count from the single minified JSON object for that one tool as returned by `tools/list`.
+Estimate each tool's token count from the single minified JSON object for that one tool as returned by `tools/list` (the whole object: `name`, `title`, `description`, `inputSchema`, `outputSchema`, `annotations`).
 
 Use:
 
 ```text
 o200k_base
+```
+
+Python/tiktoken may not be installed on this machine. The proven method is Node with `js-tiktoken` (`npm i js-tiktoken` in the temp folder, never in the Wiki):
+
+```js
+const { getEncoding } = require("js-tiktoken");
+const enc = getEncoding("o200k_base");
+const tokens = enc.encode(JSON.stringify(tool)).length;
 ```
 
 Preferred wording:
@@ -255,7 +290,7 @@ Preferred wording:
 ~123 tokens (tools/list tool JSON, o200k_base, measured YYYY-MM-DD)
 ```
 
-If tokenizer is unavailable, use char_count/4 fallback and say so:
+If no tokenizer is available, use char_count/4 fallback and say so:
 
 ```text
 ~123 tokens (tools/list tool JSON, char_count/4 fallback, measured YYYY-MM-DD)
@@ -263,7 +298,7 @@ If tokenizer is unavailable, use char_count/4 fallback and say so:
 
 Do not include resource bodies in the tool token count.
 
-### Prompt examples
+#### Prompt examples
 
 Every generated tool page must end with:
 
@@ -283,7 +318,7 @@ Rules:
 - Use practical Dataverse scenarios that match the tool purpose.
 - Do not include Markdown H1 headings in generated tool pages. GitHub Wiki already renders the page title from the file name.
 
-### Implementation path
+#### Implementation path
 
 Use source code cross-checking to fill:
 
@@ -293,12 +328,12 @@ DynamicsCrm.DevKit.Cli/Mcp/Tools/<ToolClass>.cs
 
 Do not use absolute paths inside the page summary.
 
-## 6. Update the root MCP index
+### 6. Update the root MCP index
 
 Update:
 
 ```text
-D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Wiki\MCP.md
+<repo-root>\DynamicsCrm.DevKit.Wiki\MCP-Tools.md
 ```
 
 Keep the same compact table style as `Analyzers.md`.
@@ -323,32 +358,37 @@ readonly
 mutation
 ```
 
-If a tool count changes, `MCP.md` must reflect the new count exactly.
+If a tool count changes, `MCP-Tools.md` must reflect the new count exactly.
 
-## 7. Validate
+### 7. Validate
 
-Run a validation script or equivalent checks.
+Run a validation script or equivalent checks. Compare page content programmatically against the exported JSON — do not eyeball it.
 
 Minimum checks:
 
 ```text
 1. Current MCP tool count from devkit mcp --tools.
 2. Number of generated tool pages equals current tool count.
-3. Every expected filename exists.
+3. Every expected filename exists (mcp_<tool.name>.md).
 4. Every generated page has all mandatory sections.
-5. Every exact description matches tools/list exactly.
-6. Every generated page has an estimated token count.
+5. Every exact description matches tools/list exactly — compare after normalizing line endings on both sides (the JSON meta uses \n inside strings; the wiki files are CRLF).
+6. Every generated page has an estimated token count with the counting method recorded.
 7. Every generated page has Related MCP Resources.
 8. Every listed resource exists in resources/list or resources/templates/list.
 9. Every generated page has a Prompt Examples section with at least three practical English prompts.
-10. MCP.md has one row per current tool.
+10. MCP-Tools.md has one row per current tool, with matching category and token estimate.
 11. No temp metadata files remain in the Wiki folder.
+12. No leftover placeholders/markers (FILL, TODO) and no H1 headings in any page.
+13. Every page is UTF-8 without BOM with uniform CRLF line endings.
+14. Parameters tables match inputSchema properties (names, order, required, defaults, exact descriptions).
 ```
+
+Line-ending comparison note: normalize `\r\n` → `\n` on both the page excerpt and the JSON value before comparing; the content must be identical after normalization.
 
 Example verification approach:
 
 ```powershell
-$mcp = 'D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Wiki\mcp'
+$mcp = '<repo-root>\DynamicsCrm.DevKit.Wiki\mcp'
 $pages = Get-ChildItem -LiteralPath $mcp -Filter 'mcp_*.md' -File |
   Where-Object { $_.Name -notin @('mcp_template_doc.md') }
 $pages.Count
@@ -357,10 +397,10 @@ $pages.Count
 Also check git status:
 
 ```powershell
-git -C 'D:\github\Dynamics-Crm-DevKit\v5\DynamicsCrm.DevKit.Wiki' status --short -- MCP.md mcp
+git -C '<repo-root>\DynamicsCrm.DevKit.Wiki' status --short -- MCP-Tools.md mcp
 ```
 
-## 8. Final response
+### 8. Final response
 
 Report:
 
@@ -369,7 +409,7 @@ Report:
 - Number of tool pages created/updated.
 - New tools, if any.
 - Stale pages, if any.
-- Whether MCP.md was updated.
+- Whether MCP-Tools.md was updated.
 - Validation summary.
 ```
 
@@ -379,12 +419,15 @@ If stale pages exist and the user did not ask to delete them, explicitly say the
 
 - Do not update from memory.
 - Do not trust old generated pages as the metadata source.
+- Do not trust the AI session's exposed toolset blindly — re-probe the installed devkit after any release.
+- Do not treat the auth error from a probe started without `.env` as "MCP dead" — rerun from a `.env` folder first.
 - Do not paraphrase exact descriptions.
 - Do not delete stale pages silently.
-- Do not hardcode the old count of 33 if MCP now exposes a different count.
+- Do not hardcode any tool count written in this prompt, the template, or old pages — the live count wins.
 - Do not place temporary JSON exports in the Wiki folder.
 - Do not change unrelated Wiki files.
 - Do not modify CLI source code for this documentation task.
+- Do not run builds or tests for this documentation task.
 
 ## Prompt Examples
 
