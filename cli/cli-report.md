@@ -41,14 +41,15 @@ see [CLI-Commands](CLI-Commands) and the project `.env` fallback.
 | `--prefilter`, `-p` | dataset: pre-filter toggles. | `--prefilter "account=on,ctry=off"` |
 | `--force` | dataset: skip confirmations (removed fields on update, references on delete). | `--force` |
 | `--report`, `-r` | upload fast deploy: name, filename, or GUID of the report in Dataverse. | `--report "Revenue"` |
-| `--language`, `-l` | upload fast deploy: language name (e.g. `English`) or LCID. Default: `1033`. | `--language "1033"` |
+| `--reportid` (shorthand `-rid`) | upload fast deploy: deploy `--file` straight to this report GUID — no Config.json mapping, no name search, no language filter; exclusive with `--report`. | `--reportid "11111111-1111-1111-1111-111111111111"` |
+| `--language`, `-l` | upload fast deploy: language name (e.g. `English`) or LCID. Default: `1033` (ignored with `--reportid`). | `--language "1033"` |
 
 ### Option sets per type
 
 | `--type` | Allowed options |
 |---|---|
 | `dataset` | `--file`, `--action`, `--name`, `--new-name`, `--fetchxml`, `--fetchxml-file`, `--prefilter`, `--force` |
-| `upload` | `--file`, `--report`, `--language` |
+| `upload` | `--file`, `--report`, `--reportid`, `--language` |
 | `download` | (none — only the shared `--json` / `--profile`) |
 
 ## JSON Configuration
