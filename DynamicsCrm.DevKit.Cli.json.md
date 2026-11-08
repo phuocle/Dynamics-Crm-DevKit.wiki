@@ -16,7 +16,7 @@ The current JSON model supports these root sections:
 | `downloadwebresources` | `devkit webresource --type download` | Active |
 | `downloadreports` | `devkit report --type download` | Active |
 | `uploadreports` | `devkit report --type upload` | Active |
-| `datasources` | `devkit datasource` | Active |
+| `datasources` | `devkit server --type datasources` | Active |
 | `plugins` | `devkit plugin` or `devkit server --type plugins` | Compatibility |
 | `workflows` | `devkit workflow` or `devkit server --type workflows` | Compatibility |
 | `dataproviders` | `devkit dataprovider` or `devkit server --type dataproviders` | Compatibility |

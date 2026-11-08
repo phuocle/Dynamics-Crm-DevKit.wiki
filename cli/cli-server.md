@@ -25,7 +25,7 @@ devkit server --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json"
 |-----------|-------------|---------|
 | `--sdk-login` | Use SDK login dialog | `--sdk-login` |
 | `--onlyupdateassembly`, `--only-assembly` | Only update assembly without registering steps | `--only-assembly` |
-| `--type` | Optional server profile type: `servers`, `plugins`, `workflows`, `dataproviders`. | `--type plugins` |
+| `--type` | Optional server profile type: `servers`, `plugins`, `workflows`, `dataproviders`, `datasources` (alias `datasource`). | `--type plugins` |
 
 ## JSON Configuration
 

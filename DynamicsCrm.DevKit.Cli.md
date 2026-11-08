@@ -22,7 +22,7 @@ The CLI also converts legacy `/arg:value` arguments to the modern form so existi
 | Command | Purpose | Config section |
 |---|---|---|
 | `generator` | Generate C#, JavaScript, and TypeScript files from Dataverse metadata. | `generators` |
-| `server` | Deploy plugins, workflow activities, Custom APIs, custom actions, data providers, assemblies, and plugin packages. | `servers`, `plugins`, `workflows`, `dataproviders` |
+| `server` | Deploy plugins, workflow activities, Custom APIs, custom actions, data providers, assemblies, and plugin packages; create data source entities. | `servers`, `plugins`, `workflows`, `dataproviders`, `datasources` |
 | `webresource` | Deploy (default `--type upload`) or download (`--type download`) web resources. | `webresources`, `downloadwebresources` |
 | `modelbuilder` | Generate early-bound classes using PAC ModelBuilder. | `modelbuilders` |
 | `solution` | Extract or pack Dataverse solutions using Power Platform CLI. | `solutionpackagers` |
@@ -30,7 +30,7 @@ The CLI also converts legacy `/arg:value` arguments to the modern form so existi
 | `report` | Report operations selected by `--type`: `dataset` (manage FetchXML datasets in a .rdl), `upload`, `download`. | `downloadreports`, `uploadreports` |
 | `downloadreport` | Deprecated alias redirecting to `report --type download`. | `downloadreports` |
 | `uploadreport` | Deprecated alias redirecting to `report --type upload`. | `uploadreports` |
-| `datasource` | Create data source entities. | `datasources` |
+| `datasource` | Deprecated alias redirecting to `server --type datasources`. | `datasources` |
 | `mcp` | Start the MCP server for AI-assisted Dataverse work. | command options only |
 
 ## Compatibility Commands
