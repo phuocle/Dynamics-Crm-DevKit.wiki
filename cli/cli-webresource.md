@@ -1,12 +1,15 @@
 > **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-webresource
 
 ## Overview
-The `webresource` command uploads web resources (HTML, CSS, JavaScript, images, etc.) to Dynamics 365 / Dataverse.
+The `webresource` command uploads web resources (HTML, CSS, JavaScript, images, etc.) to Dynamics 365 / Dataverse, or downloads them from a solution with `--type download` (moved from the deprecated `devkit downloadwebresource`).
 
 ## Command Line Syntax
 
 ```cmd
 devkit webresource --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
+
+:: download web resources from a solution
+devkit webresource --type download --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
 ```
 
 ## Parameters
@@ -23,9 +26,11 @@ devkit webresource --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
+| `--type`, `-t` | `upload` (default) or `download` (uses the `downloadwebresources` section). | `--type download` |
 | `--sdk-login` | Use SDK login dialog | `--sdk-login` |
-| `--file`, `-f` | Deploy a single file without requiring a profile. | `--file ".\webresources\account.js"` |
-| `--webresource`, `-w` | Unique web resource name in Dataverse when using `--file`. | `--webresource "devkit_/account.js"` |
+| `--file`, `-f` | Deploy a single file without requiring a profile (upload only). | `--file ".\webresources\account.js"` |
+| `--webresource`, `-w` | Unique web resource name in Dataverse when using `--file` (upload only). | `--webresource "devkit_/account.js"` |
+| `--webresourceid` (shorthand `-wid`) | Deploy `--file` straight to this web resource GUID — no Config.json mapping and no name lookup; the id must already exist (upload only, exclusive with `--webresource`). | `--webresourceid "11111111-1111-1111-1111-111111111111"` |
 
 ## JSON Configuration
 

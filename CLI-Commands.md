@@ -6,13 +6,13 @@
 |---|---|---|---|
 | `generator` | Current | Generate C# late-bound classes, JavaScript form typings, and Web API helper code from Dataverse metadata. | [cli-generator](cli-generator) |
 | `server` | Current | Deploy plugins, workflows, custom actions, custom APIs, and data providers. | [cli-server](cli-server) |
-| `webresource` | Current | Deploy web resources from a profile or deploy one file directly. | [cli-webresource](cli-webresource) |
+| `webresource` | Current | Deploy web resources (default `--type upload`) or download them from a solution (`--type download`). | [cli-webresource](cli-webresource) |
 | `modelbuilder` | Current | Generate early-bound classes through PAC ModelBuilder. | [cli-modelbuilder](cli-modelbuilder) |
 | `solution` | Current | Extract or pack Dataverse solutions through PAC CLI. | [cli-solution](cli-solution) |
 | `report` | Current | Report operations selected by `--type`: `dataset` (manage FetchXML datasets in a .rdl), `upload`, `download`. | |
 | `downloadreport` | Deprecated | Compatibility alias that redirects to `report --type download`. | [cli-downloadreport](cli-downloadreport) |
 | `uploadreport` | Deprecated | Compatibility alias that redirects to `report --type upload`. | [cli-uploadreport](cli-uploadreport) |
-| `downloadwebresource` | Current | Download web resources from a Dataverse solution. | [cli-downloadwebresource](cli-downloadwebresource) |
+| `downloadwebresource` | Deprecated | Compatibility alias that redirects to `webresource --type download`. | [cli-downloadwebresource](cli-downloadwebresource) |
 | `datasource` | Current | Create virtual table data source records from configuration. | [cli-datasource](cli-datasource) |
 | `mcp` | Current | Start the DevKit MCP server or list/setup MCP tools. | [cli-mcp](cli-mcp) |
 | `plugin` | Deprecated | Compatibility alias for server deployment with `plugins` profile type. Use `server`. | [cli-plugin](cli-plugin) |

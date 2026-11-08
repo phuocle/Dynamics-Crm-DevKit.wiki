@@ -13,7 +13,7 @@ The current JSON model supports these root sections:
 | `generators` | `devkit generator` | Active |
 | `modelbuilders` | `devkit modelbuilder` | Active |
 | `solutionpackagers` | `devkit solution` | Active |
-| `downloadwebresources` | `devkit downloadwebresource` | Active |
+| `downloadwebresources` | `devkit webresource --type download` | Active |
 | `downloadreports` | `devkit report --type download` | Active |
 | `uploadreports` | `devkit report --type upload` | Active |
 | `datasources` | `devkit datasource` | Active |

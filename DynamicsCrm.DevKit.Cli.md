@@ -23,10 +23,10 @@ The CLI also converts legacy `/arg:value` arguments to the modern form so existi
 |---|---|---|
 | `generator` | Generate C#, JavaScript, and TypeScript files from Dataverse metadata. | `generators` |
 | `server` | Deploy plugins, workflow activities, Custom APIs, custom actions, data providers, assemblies, and plugin packages. | `servers`, `plugins`, `workflows`, `dataproviders` |
-| `webresource` | Deploy web resources from a JSON profile or a single file. | `webresources` |
+| `webresource` | Deploy (default `--type upload`) or download (`--type download`) web resources. | `webresources`, `downloadwebresources` |
 | `modelbuilder` | Generate early-bound classes using PAC ModelBuilder. | `modelbuilders` |
 | `solution` | Extract or pack Dataverse solutions using Power Platform CLI. | `solutionpackagers` |
-| `downloadwebresource` | Download web resources from a Dataverse solution. | `downloadwebresources` |
+| `downloadwebresource` | Deprecated alias redirecting to `webresource --type download`. | `downloadwebresources` |
 | `report` | Report operations selected by `--type`: `dataset` (manage FetchXML datasets in a .rdl), `upload`, `download`. | `downloadreports`, `uploadreports` |
 | `downloadreport` | Deprecated alias redirecting to `report --type download`. | `downloadreports` |
 | `uploadreport` | Deprecated alias redirecting to `report --type upload`. | `uploadreports` |
