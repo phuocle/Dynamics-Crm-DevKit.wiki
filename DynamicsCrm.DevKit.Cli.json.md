@@ -14,8 +14,8 @@ The current JSON model supports these root sections:
 | `modelbuilders` | `devkit modelbuilder` | Active |
 | `solutionpackagers` | `devkit solution` | Active |
 | `downloadwebresources` | `devkit downloadwebresource` | Active |
-| `downloadreports` | `devkit downloadreport` | Active |
-| `uploadreports` | `devkit uploadreport` | Active |
+| `downloadreports` | `devkit report --type download` | Active |
+| `uploadreports` | `devkit report --type upload` | Active |
 | `datasources` | `devkit datasource` | Active |
 | `plugins` | `devkit plugin` or `devkit server --type plugins` | Compatibility |
 | `workflows` | `devkit workflow` or `devkit server --type workflows` | Compatibility |

@@ -27,8 +27,9 @@ The CLI also converts legacy `/arg:value` arguments to the modern form so existi
 | `modelbuilder` | Generate early-bound classes using PAC ModelBuilder. | `modelbuilders` |
 | `solution` | Extract or pack Dataverse solutions using Power Platform CLI. | `solutionpackagers` |
 | `downloadwebresource` | Download web resources from a Dataverse solution. | `downloadwebresources` |
-| `downloadreport` | Download reports from a Dataverse solution. | `downloadreports` |
-| `uploadreport` | Upload reports and add them to a Dataverse solution. | `uploadreports` |
+| `report` | Report operations selected by `--type`: `dataset` (manage FetchXML datasets in a .rdl), `upload`, `download`. | `downloadreports`, `uploadreports` |
+| `downloadreport` | Deprecated alias redirecting to `report --type download`. | `downloadreports` |
+| `uploadreport` | Deprecated alias redirecting to `report --type upload`. | `uploadreports` |
 | `datasource` | Create data source entities. | `datasources` |
 | `mcp` | Start the MCP server for AI-assisted Dataverse work. | command options only |
 

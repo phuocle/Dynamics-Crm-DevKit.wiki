@@ -9,8 +9,9 @@
 | `webresource` | Current | Deploy web resources from a profile or deploy one file directly. | [cli-webresource](cli-webresource) |
 | `modelbuilder` | Current | Generate early-bound classes through PAC ModelBuilder. | [cli-modelbuilder](cli-modelbuilder) |
 | `solution` | Current | Extract or pack Dataverse solutions through PAC CLI. | [cli-solution](cli-solution) |
-| `downloadreport` | Current | Download reports from a Dataverse solution. | [cli-downloadreport](cli-downloadreport) |
-| `uploadreport` | Current | Upload reports to a Dataverse solution. | [cli-uploadreport](cli-uploadreport) |
+| `report` | Current | Report operations selected by `--type`: `dataset` (manage FetchXML datasets in a .rdl), `upload`, `download`. | |
+| `downloadreport` | Deprecated | Compatibility alias that redirects to `report --type download`. | [cli-downloadreport](cli-downloadreport) |
+| `uploadreport` | Deprecated | Compatibility alias that redirects to `report --type upload`. | [cli-uploadreport](cli-uploadreport) |
 | `downloadwebresource` | Current | Download web resources from a Dataverse solution. | [cli-downloadwebresource](cli-downloadwebresource) |
 | `datasource` | Current | Create virtual table data source records from configuration. | [cli-datasource](cli-datasource) |
 | `mcp` | Current | Start the DevKit MCP server or list/setup MCP tools. | [cli-mcp](cli-mcp) |
