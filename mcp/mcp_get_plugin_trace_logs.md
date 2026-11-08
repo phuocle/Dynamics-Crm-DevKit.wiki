@@ -4,36 +4,37 @@
 |---|---|
 | Tool name | `get_plugin_trace_logs` |
 | MCP title | `List and inspect plugin trace logs` |
-| Category | `standard` |
+| Category | `readonly` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/GetPluginTraceLogsTool.cs` |
-| Estimated token count | `~361 tokens (tools/list tool JSON, o200k_base, measured 2026-06-18)` |
-| Last verified | `2026-06-18` |
+| Estimated token count | `~532 tokens (tools/list tool JSON, o200k_base, measured 2026-11-08)` |
+| Last verified | `2026-11-08` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Plugin trace logs for debugging plugin/custom action. record_id empty = list (filtered, default last 60 min). Set = detail (full messageblock + exceptiondetails). Requires Plugin Trace Log enabled (System Settings > Customization).
-
-FILTER SEMANTICS: type_name filters plugintracelog.typename (plugin class/type name), NOT the Dataverse table. Use entity_name to filter logs by primary table/entity.
+List recent plugin trace logs or inspect one trace with diagnostic details.
 
 WHEN TO USE:
-- Debug failing plugin (list first → detail with record_id for full trace)
-- Trace one request across logs (correlation_id)
-- Async plugin failures: combine with get_system_jobs
+- Diagnose synchronous or asynchronous plugin execution
+- Correlate traces by entity, message, plugin type, or request ID
+
+RELATED TOOLS:
+- get_plugins → plugin registrations and steps
+- get_system_jobs → asynchronous job failures
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `record_id` | `string` | No | `""` | GUID → detail mode. Empty = list. Use parse_record_url. |
-| `type_name` | `string` | No | `""` | Plugin type name (contains). E.g. 'AccountPlugin'. |
-| `entity_name` | `string` | No | `""` | Primary table/entity filter, Display Name or logical name. Filters plugintracelog.primaryentity. |
+| `record_id` | `string` | No | `""` | plugintracelog GUID → detail. Empty = list. |
+| `type_name` | `string` | No | `""` | Plugin type name (contains). NOT table name. |
+| `entity_name` | `string` | No | `""` | Primary entity Display/logical name. |
 | `message_name` | `string` | No | `""` | SDK message: Create, Update, Delete, etc. |
 | `mode` | `string` | No | `""` | 'sync' / 'async'. Empty = both. |
 | `correlation_id` | `string` | No | `""` | GUID. Trace one request across logs. |
-| `minutes_ago` | `integer` | No | `0` | 0 = 60 min default. Max 1440. |
-| `max_records` | `integer` | No | `50` | Max 200. |
+| `minutes_ago` | `integer` | No | `0` | 0 = 60 min default. Max 43200 (30d). |
+| `max_records` | `integer` | No | `50` | Default 50. Max 200. |
 
 ## Input Schema
 
@@ -42,80 +43,88 @@ WHEN TO USE:
   "type": "object",
   "properties": {
     "record_id": {
+      "description": "plugintracelog GUID → detail. Empty = list.",
       "type": "string",
-      "description": "GUID → detail mode. Empty = list. Use parse_record_url.",
       "default": ""
     },
     "type_name": {
+      "description": "Plugin type name (contains). NOT table name.",
       "type": "string",
-      "description": "Plugin type name (contains). E.g. 'AccountPlugin'.",
       "default": ""
     },
     "entity_name": {
+      "description": "Primary entity Display/logical name.",
       "type": "string",
-      "description": "Primary table/entity filter, Display Name or logical name. Filters plugintracelog.primaryentity.",
       "default": ""
     },
     "message_name": {
-      "type": "string",
       "description": "SDK message: Create, Update, Delete, etc.",
+      "type": "string",
       "default": ""
     },
     "mode": {
-      "type": "string",
       "description": "'sync' / 'async'. Empty = both.",
+      "type": "string",
       "default": ""
     },
     "correlation_id": {
-      "type": "string",
       "description": "GUID. Trace one request across logs.",
+      "type": "string",
       "default": ""
     },
     "minutes_ago": {
+      "description": "0 = 60 min default. Max 43200 (30d).",
       "type": "integer",
-      "description": "0 = 60 min default. Max 1440.",
       "default": 0
     },
     "max_records": {
+      "description": "Default 50. Max 200.",
       "type": "integer",
-      "description": "Max 200.",
       "default": 50
     }
-  },
-  "required": []
+  }
 }
 ```
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `server_logic_guide` | `docs://server_logic_guide` | `text/markdown` | Inferred from source: Filtering patterns, list/detail modes, and entity scoping for server-logic tools. Read this when get_plugins, get_workflows, get_flows, etc. returns an error. |
+```text
+This tool does not require any MCP resources.
+```
 
 ## When To Use
 
-- Debug failing plugin (list first → detail with record_id for full trace)
-- Trace one request across logs (correlation_id)
-- Async plugin failures: combine with get_system_jobs
+- List recent plugin traces with assembly-qualified type name, message, entity, sync/async mode, depth, and duration.
+- Correlate every trace of one request by passing its `correlation_id`.
+- Filter traces by plugin type substring (`type_name`), primary entity, or SDK message to isolate the step you are debugging.
+- Inspect one trace in detail mode to read the full `messageBlock` trace output and `exceptionDetails` of a failing plugin.
 
 ## Notes
 
-- FILTER SEMANTICS: type_name filters plugintracelog.typename (plugin class/type name), NOT the Dataverse table. Use entity_name to filter logs by primary table/entity.
+- `record_id` switches to detail mode (adds `messageBlock`/`exceptionDetails`); a non-GUID or not-found ID returns `[Error]` with a hint to use list mode first.
+- List filters: `type_name` is a contains-match on the plugin type name (not the table name); `entity_name` is resolved Display Name first; `message_name` matches exactly; `mode` accepts sync/async (also 'synchronous'/'asynchronous') and any other value is rejected.
+- `minutes_ago` defaults to 60 when 0 or negative and is clamped to 43200 (30 days); `max_records` is clamped to 1-200 (default 50).
+- Traces exist only where plugin trace logging is enabled on the step — 0 results is a success (`totalCount: 0`), not an error.
+- Read-only; list results are ordered by `createdon` descending and `timeScope` is echoed in the response (e.g. `last 1d`).
 
 ## Example
 
 ```json
 {
-  "record_id": "string"
+  "entity_name": "account",
+  "message_name": "Create",
+  "minutes_ago": 43200,
+  "max_records": 5
 }
 ```
 
 ## Output
 
-Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetPluginTraceLogsTool.get_plugin_trace_logs`.
+Success returns structured `GetPluginTraceLogsResult` JSON: `mode` (list/detail), `totalCount`, `timeScope`, `entityName` (when filtered), and `traces[]` — list entries carry id, typeName, messageName, primaryEntity, mode, operationType, depth, durationMs, correlationId, pluginStepId, requestId, isSystemCreated, createdOn; detail entries add `messageBlock` and `exceptionDetails`; `summary` starts with `[Success]`, e.g. `[Success] 1 plugin trace log on account (last 30d).`
+Errors return `[Error]` plus `[Hint]` — invalid mode, non-GUID record_id/correlation_id, or a not-found trace.
 
 ## Prompt Examples
 
-- "Show recent failed plugin trace logs for Account updates and include correlation IDs."
-- "Open this plugin trace log and summarize the exception details."
-- "Find trace logs for this plugin type in the last hour and group them by message."
+- "Show me how to use `get_plugin_trace_logs` to debug why my async plugin failed on account create."
+- "Use `get_plugin_trace_logs` to pull all traces recorded today for one correlation id."
+- "Check the latest plugin traces on the contact table with `get_plugin_trace_logs` and summarize what I should do next."

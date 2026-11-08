@@ -4,42 +4,38 @@
 |---|---|
 | Tool name | `manage_form` |
 | MCP title | `Manage entity forms` |
-| Category | `standard` |
+| Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageFormTool.cs` |
-| Estimated token count | `~725 tokens (tools/list tool JSON, o200k_base, measured 2026-06-18)` |
-| Last verified | `2026-06-18` |
+| Estimated token count | `~936 tokens (tools/list tool JSON, o200k_base, measured 2026-11-08)` |
+| Last verified | `2026-11-08` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Form definitions for a Dataverse entity. Actions: list (optional form_type/include_formxml); detail (form_id or form_name); update (form_id+operations or form_id+formxml); rename (form_id+form_name); undo (form_id+backup path). Update flow: manage_form(update, operations=[...]) → auto-builds FormXML+backup+validate+import+publish. Operations support manage_tab, manage_section, manage_fields, manage_subgrid, manage_library, manage_event. Safety: auto-backup, XSD validate, backup failure blocks update. See schema://formxml + docs://instructions_for_formxml.
-
-OPERATION JSON: when tool action='update', each item in operations needs action='manage_tab|manage_section|manage_fields|manage_subgrid|manage_library|manage_event' plus manage_action='add|update|rename|move|remove|delete' (availability depends on family). For JavaScript events use library_name, event_name, function_name, pass_execution_context. Example: [{"action":"manage_event","manage_action":"add","event_name":"onload","function_name":"Namespace.onLoad","library_name":"new_/js/account.js","pass_execution_context":true}].
+Manage form definitions (systemform) for a Dataverse entity. Actions: 'list', 'detail' (read-only) | 'update', 'rename', 'undo' (mutations — require System Administrator).
 
 WHEN TO USE:
-- Inspect existing forms (list, detail) before editing
-- Apply operations via action=update (recommended) or provide raw formxml (advanced)
-- Rename a form, restore from backup (undo)
+- List or inspect forms of an entity (list, detail) before editing
+- Apply form operations via action=update (recommended: operations JSON) or raw formxml (advanced/undo)
+- Rename a form, or restore a form from a .formxml backup (undo) — the result's backupPath points to the pre-change backup; pass it as formxml to action='undo' to restore
 
-NAME RESOLUTION: entity_name and operation field references accept Display Name or logical/schema name. Display Name contains is resolved first, then logical/schema contains.
-
-Fuzzy on form_name (contains): 0/multi → tool returns disambiguation list and stops; AI must ask user. 1 → auto-detail.
+RELATED TOOLS:
+- get_tables → entity logical names; manage_view → entity views; publish_customizations → batch publish
+- See schema://formxml + docs://instructions_for_formxml for FormXML structure and operation examples
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `action` | `string` | Yes | `-` | 'list', 'detail', 'update', 'rename', 'undo'. |
-| `entity_name` | `string` | Yes | `-` | Entity Display Name or logical name (Display Name is resolved first; e.g. 'Account' or 'account'). |
-| `form_id` | `string` | No | `""` | GUID. Required: detail/update/rename/undo. |
-| `form_name` | `string` | No | `""` | Name contains. 1 match → auto-detail. Ignored if form_id set. |
-| `form_type` | `integer` | No | `0` | 2=Main, 5=Mobile, 6=QuickView, 7=QuickCreate. 0 = all. |
-| `include_formxml` | `boolean` | No | `false` | List mode only. Detail always includes. |
-| `formxml` | `string` | No | `""` | update (advanced/undo): raw FormXML or backup file path (.formxml). Auto-detects. Use 'operations' for recommended flow. |
-| `operations` | `string` | No | `""` | update (recommended): JSON array. Example: [{"action":"manage_event","manage_action":"add","event_name":"onload","function_name":"Namespace.onLoad","library_name":"new_/js/account.js","pass_execution_context":true}]. Read docs://instructions_for_formxml. |
-| `validate` | `boolean` | No | `true` | XSD validate before write. |
-| `backup` | `boolean` | No | `true` | Backup before overwrite. Failure blocks update. |
+| `action` | `string` | No | `""` | 'list', 'detail', 'update', 'rename', 'undo'. |
+| `entity_name` | `string` | No | `""` | Entity Display Name or logical name (Display Name is resolved first; e.g. 'Account' or 'account'). |
+| `form_id` | `string` | No | `""` | Form GUID. Required for update/rename/undo. For detail, provide form_id or a form_name filter; use the GUID when name matches are ambiguous. |
+| `form_name` | `string` | No | `""` | list/detail: name contains filter; one match returns detail. In detail, ignored if form_id is set. rename: new form name; form_id identifies the form. |
+| `form_type` | `integer` | No | `0` | 2=Main, 4=Preview, 5=Mobile, 6=QuickView, 7=QuickCreate, 8=Dialog, 11=MainInteractive, 12=Card. 0 or omit = all types. |
+| `include_formxml` | `boolean` | No | `false` | List mode only — include formxml in each entry. Detail always includes formxml. |
+| `formxml` | `string` | No | `""` | update (advanced) / undo: raw FormXML string or backup file path (.formxml). Auto-detects. Use 'operations' for the recommended flow. |
+| `operations` | `string` | No | `""` | update (recommended): string containing a JSON array of operations. Each object uses action for the operation family (e.g. manage_tab) and manage_action for its verb (e.g. add). Read docs://instructions_for_formxml for fields and examples; serialize the array once. |
 
 ## Input Schema
 
@@ -48,58 +44,46 @@ Fuzzy on form_name (contains): 0/multi → tool returns disambiguation list and 
   "type": "object",
   "properties": {
     "action": {
+      "description": "'list', 'detail', 'update', 'rename', 'undo'.",
       "type": "string",
-      "description": "'list', 'detail', 'update', 'rename', 'undo'."
+      "default": ""
     },
     "entity_name": {
+      "description": "Entity Display Name or logical name (Display Name is resolved first; e.g. 'Account' or 'account').",
       "type": "string",
-      "description": "Entity Display Name or logical name (Display Name is resolved first; e.g. 'Account' or 'account')."
+      "default": ""
     },
     "form_id": {
+      "description": "Form GUID. Required for update/rename/undo. For detail, provide form_id or a form_name filter; use the GUID when name matches are ambiguous.",
       "type": "string",
-      "description": "GUID. Required: detail/update/rename/undo.",
       "default": ""
     },
     "form_name": {
+      "description": "list/detail: name contains filter; one match returns detail. In detail, ignored if form_id is set. rename: new form name; form_id identifies the form.",
       "type": "string",
-      "description": "Name contains. 1 match → auto-detail. Ignored if form_id set.",
       "default": ""
     },
     "form_type": {
+      "description": "2=Main, 4=Preview, 5=Mobile, 6=QuickView, 7=QuickCreate, 8=Dialog, 11=MainInteractive, 12=Card. 0 or omit = all types.",
       "type": "integer",
-      "description": "2=Main, 5=Mobile, 6=QuickView, 7=QuickCreate. 0 = all.",
       "default": 0
     },
     "include_formxml": {
+      "description": "List mode only — include formxml in each entry. Detail always includes formxml.",
       "type": "boolean",
-      "description": "List mode only. Detail always includes.",
       "default": false
     },
     "formxml": {
+      "description": "update (advanced) / undo: raw FormXML string or backup file path (.formxml). Auto-detects. Use 'operations' for the recommended flow.",
       "type": "string",
-      "description": "update (advanced/undo): raw FormXML or backup file path (.formxml). Auto-detects. Use 'operations' for recommended flow.",
       "default": ""
     },
     "operations": {
+      "description": "update (recommended): string containing a JSON array of operations. Each object uses action for the operation family (e.g. manage_tab) and manage_action for its verb (e.g. add). Read docs://instructions_for_formxml for fields and examples; serialize the array once.",
       "type": "string",
-      "description": "update (recommended): JSON array. Example: [{\"action\":\"manage_event\",\"manage_action\":\"add\",\"event_name\":\"onload\",\"function_name\":\"Namespace.onLoad\",\"library_name\":\"new_/js/account.js\",\"pass_execution_context\":true}]. Read docs://instructions_for_formxml.",
       "default": ""
-    },
-    "validate": {
-      "type": "boolean",
-      "description": "XSD validate before write.",
-      "default": true
-    },
-    "backup": {
-      "type": "boolean",
-      "description": "Backup before overwrite. Failure blocks update.",
-      "default": true
     }
-  },
-  "required": [
-    "action",
-    "entity_name"
-  ]
+  }
 }
 ```
 
@@ -107,34 +91,42 @@ Fuzzy on form_name (contains): 0/multi → tool returns disambiguation list and 
 
 | Resource | URI / URI template | MIME type | Reason |
 |---|---|---|---|
-| `formxml_instructions` | `docs://instructions_for_formxml` | `text/markdown` | Mentioned in MCP metadata: Rules and best practices for modifying Dataverse form XML definitions. Read this before making any changes to FormXML via manage_form. |
-| `formxml_schema` | `schema://formxml` | `application/xml` | Mentioned in MCP metadata: Returns the XML schema defining the structure of Dataverse forms. FormType is the root element. Structure: form > tabs > tab > columns > column > sections > section > rows > row > cell > control. Read this schema before creating or modifying FormXML. |
+| `formxml_instructions` | `docs://instructions_for_formxml` | `text/markdown` | The tool description points to docs://instructions_for_formxml for the operations contract (`manage_tab` families with `manage_action` verbs) and FormXML edit examples. |
+| `formxml_schema` | `schema://formxml` | `application/xml` | Modified FormXML is always validated against this XSD before saving — read schema://formxml before hand-crafting formxml so the structure passes validation. |
 
 ## When To Use
 
-- Inspect existing forms (list, detail) before editing
-- Apply operations via action=update (recommended) or provide raw formxml (advanced)
-- Rename a form, restore from backup (undo)
+- List or inspect the forms of an entity (type, default/active/managed flags, pretty-printed formxml) before editing anything.
+- Apply structured form operations — add, remove, or reorder tabs, sections, and fields — via `action='update'` with an `operations` JSON array (the recommended flow).
+- Replace raw FormXML directly (`formxml` parameter, advanced) or restore a form from the `.formxml` backup returned by a previous mutation (`action='undo'`).
+- Rename a form safely with a pre-change backup and automatic publish.
 
 ## Notes
 
-- NAME RESOLUTION: entity_name and operation field references accept Display Name or logical/schema name. Display Name contains is resolved first, then logical/schema contains.
+- Mutations (`update`/`rename`/`undo`) require the System Administrator role — other users are rejected early with their current roles listed; `list`/`detail` are open to everyone.
+- `update` accepts either `operations` or `formxml`, never both; the modified FormXML is always XSD-validated (no bypass) and validation errors block the change with `status: "blocked_validation"`.
+- Every mutation snapshots the pre-change FormXML to a `.formxml` backup and returns its path as `backupPath`; `undo` reads that file (raw XML or the JSON backup envelope), re-validates, restores, and publishes.
+- `update` and `rename` publish the entity automatically; when Dataverse rejects the publish the result reports `updated_publish_failed`/`renamed_publish_failed` with `published: false`.
+- Name-based `detail` with multiple matches returns the candidates (`status: "ambiguous"`) — pass `form_id` to disambiguate; detail also verifies the form belongs to the requested entity.
+- Dry-run is supported for `update`/`rename`/`undo` (`[DryRun]` without mutating or writing the backup).
 
 ## Example
 
 ```json
 {
-  "action": "string",
-  "entity_name": "string"
+  "action": "update",
+  "entity_name": "account",
+  "form_id": "3d8ad272-7c81-435c-b30f-682beb5f45eb",
+  "operations": "[{\"action\":\"manage_tab\",\"manage_action\":\"add\",\"title\":\"DevKit Notes\"}]"
 }
 ```
 
 ## Output
 
-Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageFormTool.manage_form`.
+Success returns structured JSON (`UpsertFormResult`) with `action`, `entity`, `formId`/`formName`, `formType`/`formTypeName`, `isDefault`/`isActive`/`isManaged`, `version`, `operationsCount`/`operationSummaries` for updates, `backupPath`, `published`, and `validationWarnings`; the first summary line is `[Success]`. Errors return `[Error]` with a `[Hint]` for missing or invalid `form_id`, entity mismatches, passing both `operations` and `formxml`, validation failures (`blocked_validation`), and non-admin callers.
 
 ## Prompt Examples
 
-- "List Account main forms and identify which one should be updated."
-- "Add this JavaScript library and onload handler to the Contact main form."
-- "Add these fields to a new section on the Opportunity form with validation enabled."
+- "Show me how to use `manage_form` to add a new tab to the account main form."
+- "Use `manage_form` to rename the custom case form and keep a backup."
+- "Check which forms exist on the lead entity with `manage_form` and summarize what I should do next."

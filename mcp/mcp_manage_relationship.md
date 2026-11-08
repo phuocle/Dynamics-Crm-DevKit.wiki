@@ -3,36 +3,30 @@
 | Field | Value |
 |---|---|
 | Tool name | `manage_relationship` |
-| MCP title | `Create, update, or delete Dataverse relationships` |
-| Category | `advanced` |
+| MCP title | `Manage Dataverse relationships` |
+| Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageRelationshipTool.cs` |
-| Estimated token count | `~848 tokens (tools/list tool JSON, o200k_base, measured 2026-06-18)` |
-| Last verified | `2026-06-18` |
+| Estimated token count | `~1131 tokens (tools/list tool JSON, o200k_base, measured 2026-11-08)` |
+| Last verified | `2026-11-08` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Dataverse relationships (1:N, N:N) + polymorphic lookup targets. Required:
-- create_1n: referenced_entity + referencing_entity + solution_name (auto-creates lookup column)
-- create_nn: entity1 + entity2 + solution_name (auto-creates intersect entity)
-- update: relationship_name (cascade/menu/hierarchy)
-- delete: relationship_name
-- add_target: entity_name + attribute_name + referenced_entity + solution_name
-- remove_target: entity_name + attribute_name + referenced_entity (deletes data permanently)
-
-is_hierarchical: only for self-referential 1:N (referenced=referencing), max 1/entity.
-Cascade presets: Parental (all Cascade) | Referential (NoCascade + RemoveLink on delete) | ReferentialRestrictDelete (NoCascade + Restrict on delete).
-Cascade types: Cascade | NoCascade | RemoveLink | Restrict | Active | UserOwned.
-See docs://schema_tools_guide.
+Manage Dataverse 1:N, N:N relationships and polymorphic lookup targets.
+create_1n auto-creates the lookup column; create_nn auto-creates the intersect entity; update adjusts cascade/menu/hierarchy; add_target/remove_target manage polymorphic lookup targets (remove_target deletes the target's data).
+is_hierarchical: self-referential 1:N only (referenced=referencing), max 1/entity. Cascade presets: Parental (all Cascade) | Referential (NoCascade + RemoveLink) | ReferentialRestrictDelete (NoCascade + Restrict). Cascade types: Cascade | NoCascade | RemoveLink | Restrict | Active | UserOwned.
 
 WHEN TO USE:
-- Create 1:N (with auto lookup column) or N:N (with intersect entity)
-- Update cascade behavior, associated menu, or hierarchy flag
-- Add / remove a target on a polymorphic lookup (e.g. customer → account, contact, custom)
-- Inspect relationship_name first via get_tables before update/delete
+- Create a 1:N relationship (with auto lookup) or an N:N relationship (with auto intersect).
+- Adjust cascade behaviors, relationship menu display, or hierarchy.
+- Add or remove a polymorphic lookup target.
 
-FUZZY/AMBIGUITY:
-- entity and field inputs resolve Display Name contains first, then logical/schema name contains. solution_name uses the shared Display Name first solution resolver. Ambiguity returns IsError=true.
+Read docs://schema_tools_guide before relationship changes for cascade, hierarchy and polymorphic lookup rules.
+
+RELATED TOOLS:
+- get_tables → discover relationships
+- manage_column → lookup columns
+- publish_customizations → batch publish after multiple relationship changes
 ```
 
 ## Parameters
@@ -57,7 +51,7 @@ FUZZY/AMBIGUITY:
 | `cascade_unshare` | `string` | No | `""` | Override cascade Unshare behavior. |
 | `menu_behavior` | `string` | No | `""` | UseCollectionName / UseLabel / DoNotDisplay. |
 | `menu_group` | `string` | No | `""` | Details / Sales / Service / Marketing. |
-| `menu_order` | `integer` | No | `10000` | - |
+| `menu_order` | `integer` | No | `10000` | Associated relationship menu order for create_1n/create_nn/add_target; default 10000. For update, 10000 means leave the existing order unchanged. |
 | `lookup_display_name` | `string` | No | `""` | 1:N create only. |
 | `solution_name` | `string` | No | `""` | Required: create_1n, create_nn, add_target. |
 | `is_hierarchical` | `boolean` | No | `false` | Self-referential 1:N (create_1n/update). 1 per entity, referenced=referencing. |
@@ -69,117 +63,116 @@ FUZZY/AMBIGUITY:
   "type": "object",
   "properties": {
     "action": {
-      "type": "string",
       "description": "create_1n / create_nn / update / delete / add_target / remove_target.",
+      "type": "string",
       "default": ""
     },
     "relationship_name": {
-      "type": "string",
       "description": "Schema name. Required: update/delete. Auto-generated on create.",
+      "type": "string",
       "default": ""
     },
     "referenced_entity": {
-      "type": "string",
       "description": "Parent (1:N create, add/remove target).",
+      "type": "string",
       "default": ""
     },
     "referencing_entity": {
-      "type": "string",
       "description": "Child (1:N create).",
+      "type": "string",
       "default": ""
     },
     "entity1": {
-      "type": "string",
       "description": "First entity for N:N.",
+      "type": "string",
       "default": ""
     },
     "entity2": {
-      "type": "string",
       "description": "Second entity for N:N.",
+      "type": "string",
       "default": ""
     },
     "intersect_entity_name": {
-      "type": "string",
       "description": "N:N intersect entity. Auto if empty.",
+      "type": "string",
       "default": ""
     },
     "entity_name": {
-      "type": "string",
       "description": "Entity with polymorphic lookup (add/remove target).",
+      "type": "string",
       "default": ""
     },
     "attribute_name": {
-      "type": "string",
       "description": "Polymorphic lookup logical name.",
+      "type": "string",
       "default": ""
     },
     "cascade_preset": {
-      "type": "string",
       "description": "Parental / Referential / ReferentialRestrictDelete.",
+      "type": "string",
       "default": ""
     },
     "cascade_assign": {
-      "type": "string",
       "description": "Override cascade Assign behavior.",
+      "type": "string",
       "default": ""
     },
     "cascade_delete": {
-      "type": "string",
       "description": "Override cascade Delete behavior.",
+      "type": "string",
       "default": ""
     },
     "cascade_merge": {
-      "type": "string",
       "description": "Override cascade Merge behavior.",
+      "type": "string",
       "default": ""
     },
     "cascade_reparent": {
-      "type": "string",
       "description": "Override cascade Reparent behavior.",
+      "type": "string",
       "default": ""
     },
     "cascade_share": {
-      "type": "string",
       "description": "Override cascade Share behavior.",
+      "type": "string",
       "default": ""
     },
     "cascade_unshare": {
-      "type": "string",
       "description": "Override cascade Unshare behavior.",
+      "type": "string",
       "default": ""
     },
     "menu_behavior": {
-      "type": "string",
       "description": "UseCollectionName / UseLabel / DoNotDisplay.",
+      "type": "string",
       "default": ""
     },
     "menu_group": {
-      "type": "string",
       "description": "Details / Sales / Service / Marketing.",
+      "type": "string",
       "default": ""
     },
     "menu_order": {
+      "description": "Associated relationship menu order for create_1n/create_nn/add_target; default 10000. For update, 10000 means leave the existing order unchanged.",
       "type": "integer",
-      "description": "",
       "default": 10000
     },
     "lookup_display_name": {
-      "type": "string",
       "description": "1:N create only.",
+      "type": "string",
       "default": ""
     },
     "solution_name": {
-      "type": "string",
       "description": "Required: create_1n, create_nn, add_target.",
+      "type": "string",
       "default": ""
     },
     "is_hierarchical": {
-      "type": "boolean",
       "description": "Self-referential 1:N (create_1n/update). 1 per entity, referenced=referencing.",
+      "type": "boolean",
       "default": false
     }
-  },
-  "required": []
+  }
 }
 ```
 
@@ -187,33 +180,45 @@ FUZZY/AMBIGUITY:
 
 | Resource | URI / URI template | MIME type | Reason |
 |---|---|---|---|
-| `schema_tools_guide` | `docs://schema_tools_guide` | `text/markdown` | Mentioned in MCP metadata: Rules, type matrices, and immutable property lists for schema tools. Read this when manage_table, manage_column, or manage_relationship returns an error. |
+| `schema_tools_guide` | `docs://schema_tools_guide` | `text/markdown` | The tool description says to read docs://schema_tools_guide before relationship changes — it documents cascade presets/types, hierarchy rules, polymorphic lookup rules, and creation examples. |
 
 ## When To Use
 
-- Create 1:N (with auto lookup column) or N:N (with intersect entity)
-- Update cascade behavior, associated menu, or hierarchy flag
-- Add / remove a target on a polymorphic lookup (e.g. customer → account, contact, custom)
-- Inspect relationship_name first via get_tables before update/delete
+- Model a parent/child link: `create_1n` creates the relationship and the lookup column on the child in one step, with a cascade preset and the related menu entry configured.
+- Give two tables a many-to-many link: `create_nn` auto-creates the intersect entity with the naming derived from the solution prefix.
+- Re-tune an existing relationship — switch cascade behaviors (or a preset), move the associated menu between groups, hide it, reorder it, or flag a self-referential relationship as hierarchical.
+- Extend a customer/owner-style polymorphic lookup with another target table (`add_target`) or withdraw one (`remove_target`).
+- Remove a relationship that is no longer needed after checking it with `get_tables` first.
 
 ## Notes
 
-- FUZZY/AMBIGUITY: entity and field inputs resolve Display Name contains first, then logical/schema name contains. solution_name uses the shared Display Name first solution resolver. Ambiguity returns IsError=true.
+- `remove_target` is destructive: deleting the relationship discards all data stored under that lookup target — the dry-run result carries the same warning.
+- `solution_name` is required for `create_1n`, `create_nn`, and `add_target` so the publisher prefix can be resolved; relationship, lookup, and intersect names are auto-derived from the prefix when omitted (truncated to 100 chars).
+- Create/update results auto-publish the affected entity (`published` field) and report `metadataId`, `isAddToSolution`, and `addToSolutionMethod` ("SolutionUniqueName") for solution tracking.
+- Creation retries on metadata lock contention; if it still fails, the error suggests a phased approach (tables → wait → columns → wait → relationships).
+- `update` diffs against live metadata and returns old/new `changes`; it errors when nothing would change, and warns that N:N relationships do not support cascade changes.
+- After `add_target`, existing form controls still show the old target list — remove and re-add the field on the form via `manage_form` to refresh it.
+- Dry-run mode: every mutating action returns a `[DryRun]` summary (`status: "not_executed"`) without touching metadata.
+- `is_hierarchical` is valid only for self-referential 1:N (referenced = referencing) and is limited to one per entity.
 
 ## Example
 
 ```json
 {
-  "action": "string"
+  "action": "create_1n",
+  "referenced_entity": "account",
+  "referencing_entity": "all_project",
+  "cascade_preset": "ReferentialRestrictDelete",
+  "solution_name": "all_in_one"
 }
 ```
 
 ## Output
 
-Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageRelationshipTool.manage_relationship`.
+Success returns structured JSON (`ManageRelationshipResult`) with a `[Success]`-prefixed `summary` line plus `relationshipName`, `relationshipType` ("OneToMany"/"ManyToMany"), referenced/referencing entities, `lookupAttributeName`, `metadataId`, cascade values, `solutionName`, `published`, and `status` ("Created"/"Updated"/"Deleted"/"TargetAdded"/"TargetRemoved"); `update` also returns a `changes` map of old/new values and `warnings[]` where applicable, and `remove_target` returns a data-loss warning. Errors return `[Error]` text with a `[Hint]` (e.g. "Read docs://schema_tools_guide for relationship creation examples") and `IsError: true`; dry-run uses a `[DryRun]` prefix with `status: "not_executed"`.
 
 ## Prompt Examples
 
-- "Create a one-to-many relationship from Account to this custom child table."
-- "Update this relationship to use referential restrict delete behavior."
-- "Add this table as a new target for the polymorphic lookup field."
+- "Show me how to use `manage_relationship` to link projects to accounts with delete restricted on the parent."
+- "Use `manage_relationship` to create a many-to-many relationship between contacts and marketing lists in my custom solution."
+- "Check the cascade behavior of the all_account_project relationship with `manage_relationship` and summarize what I should do next."

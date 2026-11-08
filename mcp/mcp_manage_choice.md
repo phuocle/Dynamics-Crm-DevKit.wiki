@@ -4,44 +4,41 @@
 |---|---|
 | Tool name | `manage_choice` |
 | MCP title | `Manage global option sets (choices)` |
-| Category | `basic` |
+| Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageChoiceTool.cs` |
-| Estimated token count | `~914 tokens (tools/list tool JSON, o200k_base, measured 2026-06-18)` |
-| Last verified | `2026-06-18` |
+| Estimated token count | `~973 tokens (tools/list tool JSON, o200k_base, measured 2026-11-08)` |
+| Last verified | `2026-11-08` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Global option sets (choices/picklists) — list/detail/create/update. Required: list=(none); detail=optionset_name (logical name OR display name — display name resolved automatically); create=display_name+options+solution_name (optionset_name optional — auto-derived from publisher prefix + compact lowercase display_name if omitted; if provided it MUST start with the solution publisher prefix or an error is returned); update=optionset_name+at least one of (display_name, description, add_options, update_options, remove_options). For local picklists use get_tables. list/detail never publish. create and delete-only update do not issue a publish request because Dataverse auto-publishes newly created/deleted customizations. Other updates always publish only the affected option set. list supports optional filter= to search by name or display name (contains, case-insensitive).
-
-OPTION VALUES: solution_name is REQUIRED for create and for label-only add_options — if not provided by the user, ask; never search or guess. Pass options/add_options as label-only ('Draft;Confirmed'). For update_options use 'OldLabel:NewLabel;...' pairs. For remove_options use label names ('Draft,Cancelled') — labels are resolved to values automatically.
-
-OPTION COLORS: Use option_colors='Label:#RRGGBB;...' or 'value:#RRGGBB;...' to assign hex colors to option items. Applies to create and update. Labels are resolved case-insensitively. Example: 'Draft:#808080;Paid:#008000'. Color keys must resolve to existing options; duplicates are rejected.
+Manage GLOBAL option sets (choices). Actions: 'list', 'detail' (read-only) | 'create', 'update' (mutations). For local picklists → manage_column. solution_name is REQUIRED for create and label-only add_options — ask the user if missing, never guess. If needsWait=true, wait pollAfterSeconds before detail.
 
 WHEN TO USE:
-- Resolve label for picklist fields in FetchXML / query results
-- Create a global choice for manage_column to reference
-- Add, rename, or remove option values on an existing global choice
+- Create a global choice with options, or update options (add/rename/remove/recolor), display name, description
+- Inspect a global choice before binding it to a column
 
-SAFETY:
-- remove_options is destructive and cannot be undone
+RELATED TOOLS:
+- manage_column → local picklists; bind a global choice to a column
+- get_tables → see which columns use a choice
+- publish_customizations → batch publish after multiple metadata changes
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `action` | `string` | Yes | `-` | 'list', 'detail', 'create', 'update'. |
-| `optionset_name` | `string` | No | `""` | Logical name OR display name. Required except list and create. For detail/update: Display Name contains is resolved first, then logical name contains; ambiguity returns an error. For create: if omitted, auto-derived as '{publisher_prefix}_{compact_lowercase_display_name}' (portal default, e.g. 'devkit_invoicestatus'); if provided, must start with the solution publisher prefix (e.g. 'devkit_invoicestatus') — error returned otherwise. |
-| `display_name` | `string` | No | `""` | Required for create. Optional for update. For list: used as a filter (contains match on name and display name, case-insensitive). |
-| `filter` | `string` | No | `""` | list only. Optional keyword filter applied to both logical name and display name (contains, case-insensitive). Shorthand alternative to display_name for filtering. |
-| `description` | `string` | No | `""` | Optional for create/update. |
-| `options` | `string` | No | `""` | Create only. Label-only 'Draft;Confirmed'. Values are auto-assigned from the solution publisher's customizationoptionvalueprefix. solution_name is required. |
-| `add_options` | `string` | No | `""` | Update only. Label-only 'NewLabel' (value auto-assigned from solution publisher prefix, next sequential) or 'value:label;...' pairs to add. |
-| `update_options` | `string` | No | `""` | Update only. 'OldLabel:NewLabel;...' pairs to rename. Labels are resolved to values automatically. |
-| `remove_options` | `string` | No | `""` | Update only. Comma-separated label names to remove (e.g. 'Draft,Cancelled'). Irreversible. |
-| `solution_name` | `string` | No | `""` | Required for create. Required for label-only add_options. Used to resolve the publisher prefix for auto-generating option values. |
-| `option_colors` | `string` | No | `""` | Optional for create/update. Semicolon-separated color mappings. Use 'Label:#RRGGBB' or 'value:#RRGGBB'. Labels are resolved case-insensitively. Example: 'Draft:#808080;Paid:#008000'. |
+| `action` | `string` | No | `""` | 'list', 'detail', 'create', 'update'. |
+| `optionset_name` | `string` | No | `""` | Logical or display name. Required: detail/update. Optional: create (auto-derived). Display Name matched first. |
+| `display_name` | `string` | No | `""` | Required: create. Optional: update (rename). For list, prefer filter=. |
+| `filter` | `string` | No | `""` | 'list' only. Contains filter on logical+display name. |
+| `description` | `string` | No | `""` | Optional: create/update. Localized description. |
+| `options` | `string` | No | `""` | 'create' only. 'Draft;Confirmed' (auto-value) or 'value:label'. solution_name required. |
+| `add_options` | `string` | No | `""` | 'update' only. 'NewLabel' (needs solution_name) or 'value:label'. Existing labels skipped. |
+| `update_options` | `string` | No | `""` | 'update' only. 'OldLabel:NewLabel;...' pairs. |
+| `remove_options` | `string` | No | `""` | 'update' only. 'Label1,Label2'. IRREVERSIBLE. |
+| `solution_name` | `string` | No | `""` | Required: create + label-only add_options. Solution unique/display name. |
+| `option_colors` | `string` | No | `""` | Optional: create/update. 'Label:#RRGGBB;...' or 'value:#RRGGBB;...'. |
 
 ## Input Schema
 
@@ -50,63 +47,61 @@ SAFETY:
   "type": "object",
   "properties": {
     "action": {
+      "description": "'list', 'detail', 'create', 'update'.",
       "type": "string",
-      "description": "'list', 'detail', 'create', 'update'."
+      "default": ""
     },
     "optionset_name": {
+      "description": "Logical or display name. Required: detail/update. Optional: create (auto-derived). Display Name matched first.",
       "type": "string",
-      "description": "Logical name OR display name. Required except list and create. For detail/update: Display Name contains is resolved first, then logical name contains; ambiguity returns an error. For create: if omitted, auto-derived as '{publisher_prefix}_{compact_lowercase_display_name}' (portal default, e.g. 'devkit_invoicestatus'); if provided, must start with the solution publisher prefix (e.g. 'devkit_invoicestatus') — error returned otherwise.",
       "default": ""
     },
     "display_name": {
+      "description": "Required: create. Optional: update (rename). For list, prefer filter=.",
       "type": "string",
-      "description": "Required for create. Optional for update. For list: used as a filter (contains match on name and display name, case-insensitive).",
       "default": ""
     },
     "filter": {
+      "description": "'list' only. Contains filter on logical+display name.",
       "type": "string",
-      "description": "list only. Optional keyword filter applied to both logical name and display name (contains, case-insensitive). Shorthand alternative to display_name for filtering.",
       "default": ""
     },
     "description": {
+      "description": "Optional: create/update. Localized description.",
       "type": "string",
-      "description": "Optional for create/update.",
       "default": ""
     },
     "options": {
+      "description": "'create' only. 'Draft;Confirmed' (auto-value) or 'value:label'. solution_name required.",
       "type": "string",
-      "description": "Create only. Label-only 'Draft;Confirmed'. Values are auto-assigned from the solution publisher's customizationoptionvalueprefix. solution_name is required.",
       "default": ""
     },
     "add_options": {
+      "description": "'update' only. 'NewLabel' (needs solution_name) or 'value:label'. Existing labels skipped.",
       "type": "string",
-      "description": "Update only. Label-only 'NewLabel' (value auto-assigned from solution publisher prefix, next sequential) or 'value:label;...' pairs to add.",
       "default": ""
     },
     "update_options": {
+      "description": "'update' only. 'OldLabel:NewLabel;...' pairs.",
       "type": "string",
-      "description": "Update only. 'OldLabel:NewLabel;...' pairs to rename. Labels are resolved to values automatically.",
       "default": ""
     },
     "remove_options": {
+      "description": "'update' only. 'Label1,Label2'. IRREVERSIBLE.",
       "type": "string",
-      "description": "Update only. Comma-separated label names to remove (e.g. 'Draft,Cancelled'). Irreversible.",
       "default": ""
     },
     "solution_name": {
+      "description": "Required: create + label-only add_options. Solution unique/display name.",
       "type": "string",
-      "description": "Required for create. Required for label-only add_options. Used to resolve the publisher prefix for auto-generating option values.",
       "default": ""
     },
     "option_colors": {
+      "description": "Optional: create/update. 'Label:#RRGGBB;...' or 'value:#RRGGBB;...'.",
       "type": "string",
-      "description": "Optional for create/update. Semicolon-separated color mappings. Use 'Label:#RRGGBB' or 'value:#RRGGBB'. Labels are resolved case-insensitively. Example: 'Draft:#808080;Paid:#008000'.",
       "default": ""
     }
-  },
-  "required": [
-    "action"
-  ]
+  }
 }
 ```
 
@@ -118,30 +113,36 @@ This tool does not require any MCP resources.
 
 ## When To Use
 
-- Resolve label for picklist fields in FetchXML / query results
-- Create a global choice for manage_column to reference
-- Add, rename, or remove option values on an existing global choice
+- Create a global choice whose integer option values come from the solution publisher's option value prefix, with optional colors.
+- Add, rename, remove, or recolor options on an existing global choice, or change its display name and description.
+- Inspect a global choice (`list`/`detail`) to review its options and colors before binding it to a column with `manage_column`.
 
 ## Notes
 
-- SAFETY: remove_options is destructive and cannot be undone
-- OPTION VALUES: solution_name is REQUIRED for create and for label-only add_options — if not provided by the user, ask; never search or guess. Pass options/add_options as label-only ('Draft;Confirmed'). For update_options use 'OldLabel:NewLabel;...' pairs. For remove_options use label names ('Draft,Cancelled') — labels are resolved to values automatically.
-- OPTION COLORS: Use option_colors='Label:#RRGGBB;...' or 'value:#RRGGBB;...' to assign hex colors to option items. Applies to create and update. Labels are resolved case-insensitively. Example: 'Draft:#808080;Paid:#008000'. Color keys must resolve to existing options; duplicates are rejected.
+- `solution_name` is mandatory for `create` and for label-only `add_options` (auto values need the publisher's `customizationoptionvalueprefix`) — ask the user, never guess; `optionset_name` must start with the publisher prefix or is auto-derived from the display name.
+- `create` fails fast when a choice with the same name or display name already exists (use `update`) and retries automatically on metadata lock contention.
+- `update` validates every label against the current options before applying anything: labels not found abort the call, existing labels in `add_options` are skipped (reported as already existed), and duplicate option values are rejected.
+- `remove_options` is IRREVERSIBLE (`DeleteOptionValue`); Dataverse publishes removals automatically, while other changes publish via PublishXml and set `needsWait=true` — wait about 15 seconds before reading back.
+- After a mutation the tool waits and re-reads the metadata to verify the change; unverifiable updates return an error asking you to re-check with `detail` and retry.
+- Dry-run previews the add/rename/remove/color plan for `create` and `update` without touching metadata.
 
 ## Example
 
 ```json
 {
-  "action": "string"
+  "action": "create",
+  "display_name": "Project Phase",
+  "options": "Draft;Confirmed;Paid",
+  "solution_name": "all_in_one"
 }
 ```
 
 ## Output
 
-Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageChoiceTool.manage_choice`.
+Success returns structured JSON (`ManageChoiceResult`) with `action`, `optionSetName`, `displayName`, `optionCount`, `options[]` (`value`/`label`/`color`), `optionsAdded`/`optionsAlreadyExisted`/`optionsRenamed`/`optionsRemoved`/`optionsColored` lists for updates, `published`, and `needsWait`; the first summary line is `[Success]`. Errors return `[Error]` with a `[Hint]` for missing `solution_name`, a publisher-prefix mismatch, invalid option formats, labels not found, and name collisions.
 
 ## Prompt Examples
 
-- "Create a global choice for invoice status with Draft, Confirmed, and Paid options."
-- "Add a Cancelled option to this global choice and publish the affected option set."
-- "Rename these choice labels and assign colors to each option."
+- "Show me how to use `manage_choice` to add two new options to my global fulfillment status choice."
+- "Use `manage_choice` to create a global Project Phase choice with Draft, Confirmed, and Paid."
+- "Check which options the priority global choice exposes with `manage_choice` and summarize what I should do next."

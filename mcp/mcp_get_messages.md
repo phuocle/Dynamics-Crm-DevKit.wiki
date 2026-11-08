@@ -4,29 +4,38 @@
 |---|---|
 | Tool name | `get_messages` |
 | MCP title | `List SDK messages and custom actions` |
-| Category | `standard` |
+| Category | `readonly` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/GetMessagesTool.cs` |
-| Estimated token count | `~228 tokens (tools/list tool JSON, o200k_base, measured 2026-06-18)` |
-| Last verified | `2026-06-18` |
+| Estimated token count | `~2253 tokens (tools/list tool JSON, o200k_base, measured 2026-11-08)` |
+| Last verified | `2026-11-08` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-SDK messages + Custom Actions for an entity (or global with entity_name='none'). message_name empty = list. Set = detail (params, supported entities, plugin steps). Covers legacy Custom Actions (workflow-based, category=3); for modern Custom APIs use get_custom_apis.
+List SDK messages and legacy workflow Custom Actions, or inspect one message/action in detail.
 
 WHEN TO USE:
-- Find SDK messages available for plugin registration
-- Discover Custom Actions on an entity
-- Inspect input/output parameters of a legacy Custom Action
+- Discover available SDK messages for an entity before writing plugin registration
+- Inspect a legacy Custom Action's input/output parameters from XAML
+- Inspect a Custom Action's decompiled steps and dependencies
+- Check plugin step count registered on a specific message
+
+MIGRATION RULE (STRICT): Inspect and convert ONE custom action at a time in detail mode. Never batch-convert actions.
+
+RELATED TOOLS:
+- get_custom_apis → modern Custom API definitions (replaces Custom Actions)
+- get_plugins → plugin assemblies/types/steps registered on these messages
+- get_workflows → classic workflow definitions (background + realtime)
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `entity_name` | `string` | No | `"none"` | Entity Display Name or logical name. 'none'/empty = global messages (WhoAmI, etc.). Ignored in detail mode (when message_name is set). |
+| `entity_name` | `string` | No | `"none"` | Entity Display/logical name. 'none'/empty = global. Ignored in detail mode. |
 | `message_name` | `string` | No | `""` | Message/Action name → detail mode. Empty = list mode. |
-| `include_custom_actions` | `boolean` | No | `true` | List: include Custom Actions. false = SDK messages only. Ignored in detail mode. |
+| `include_custom_actions` | `boolean` | No | `true` | List: include Custom Actions. false = SDK only. Ignored in detail mode. |
+| `max_records` | `integer` | No | `100` | List: maximum 1-500 names per category. Default 100. |
 
 ## Input Schema
 
@@ -35,55 +44,66 @@ WHEN TO USE:
   "type": "object",
   "properties": {
     "entity_name": {
+      "description": "Entity Display/logical name. 'none'/empty = global. Ignored in detail mode.",
       "type": "string",
-      "description": "Entity Display Name or logical name. 'none'/empty = global messages (WhoAmI, etc.). Ignored in detail mode (when message_name is set).",
       "default": "none"
     },
     "message_name": {
-      "type": "string",
       "description": "Message/Action name → detail mode. Empty = list mode.",
+      "type": "string",
       "default": ""
     },
     "include_custom_actions": {
+      "description": "List: include Custom Actions. false = SDK only. Ignored in detail mode.",
       "type": "boolean",
-      "description": "List: include Custom Actions. false = SDK messages only. Ignored in detail mode.",
       "default": true
+    },
+    "max_records": {
+      "description": "List: maximum 1-500 names per category. Default 100.",
+      "type": "integer",
+      "default": 100
     }
-  },
-  "required": []
+  }
 }
 ```
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `server_logic_guide` | `docs://server_logic_guide` | `text/markdown` | Inferred from source: Filtering patterns, list/detail modes, and entity scoping for server-logic tools. Read this when get_plugins, get_workflows, get_flows, etc. returns an error. |
+```text
+This tool does not require any MCP resources.
+```
 
 ## When To Use
 
-- Find SDK messages available for plugin registration
-- Discover Custom Actions on an entity
-- Inspect input/output parameters of a legacy Custom Action
+- Discover which SDK messages an entity supports (Create, Assign, GrantAccess, ...) before writing plugin registration steps.
+- List legacy workflow Custom Actions next to SDK messages for an entity or globally, with modern Custom APIs excluded.
+- Inspect one message or Custom Action in detail: input/output parameters parsed from XAML, decompiled steps, and dependencies.
+- Check how many plugin steps are registered on a specific message and which entities it supports.
 
 ## Notes
 
-- Use the exact MCP description and parameter schema above as the authoritative contract.
+- Setting `message_name` switches to detail mode (entity_name ignored); resolution tries SDK message first, then Custom Action by name/uniquename (publisher prefix tolerated); not-found returns `[Error]` with a hint to list mode.
+- List scope: `entity_name` or the default `'none'`/empty means global; an unresolvable entity name returns `[Error]` with a hint to use get_tables.
+- `include_custom_actions=false` returns SDK messages only; `max_records` (1-500, default 100) applies per category — SDK messages and custom actions are each capped separately.
+- XAML parameters skip internal framework arguments (InputEntities/CreatedEntities); types are simplified (x:String → String) and direction is In/Out/InOut; detail output includes `xamlParseStatus` and `parseIssues` when decompilation is partial.
+- MIGRATION RULE (STRICT): inspect and convert ONE custom action at a time in detail mode — never batch-convert actions.
 
 ## Example
 
 ```json
 {
-  "entity_name": "string"
+  "entity_name": "account",
+  "max_records": 10
 }
 ```
 
 ## Output
 
-Returns `Task<CallToolResult>` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetMessagesTool.get_messages`.
+Success returns structured `GetMessagesResult` JSON — list mode: `mode`, `scope`, `sdkMessageCount`/`customActionCount`, and `sdkMessages[]`/`customActions[]` name lists; SDK detail: `messageDetail` (messageId, name, isActive, isCustomAction, availability, supportedEntities, pluginStepCount); Custom Action detail: `actionDetail` (workflowId, name, uniqueName, scope, status, isManaged, isCustomizable, inputParameters[], outputParameters[], pluginStepCount, xamlParseStatus, parseIssues, dependencies, steps); `summary` starts with `[Success]`, e.g. `[Success] account: 11 messages (10 SDK, 1 custom actions).`
+Errors return `[Error]` plus `[Hint]` for unknown message_name or unresolvable entity_name.
 
 ## Prompt Examples
 
-- "List SDK messages available for plugins on the Account table."
-- "Show details for this legacy Custom Action, including input and output parameters."
-- "Find global custom actions and identify which plugin steps are registered."
+- "Show me how to use `get_messages` to see which SDK messages I can register plugin steps on for the quote entity."
+- "Use `get_messages` to inspect the input and output parameters of my legacy custom action before migrating it."
+- "Check plugin steps registered on the Create message with `get_messages` and summarize what I should do next."

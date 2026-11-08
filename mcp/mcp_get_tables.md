@@ -4,41 +4,27 @@
 |---|---|
 | Tool name | `get_tables` |
 | MCP title | `Inspect table metadata, columns, and relationships` |
-| Category | `basic` |
+| Category | `readonly` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/GetTablesTool.cs` |
-| Estimated token count | `~266 tokens (tools/list tool JSON, o200k_base, measured 2026-06-18)` |
-| Last verified | `2026-06-18` |
+| Estimated token count | `~1330 tokens (tools/list tool JSON, o200k_base, measured 2026-11-08)` |
+| Last verified | `2026-11-08` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Dataverse entity metadata. entity_name empty = list. Set = detail (attributes, relationships, alternate keys). Returns structured JSON in structuredContent — AI parses and displays to user.
-
-DETAIL LEVELS (detail_level, detail mode only):
-- compact (default): Display Name, Schema Name, Logical Name, Type, required, isValidForCreate/Update only (~2KB for 50 attrs)
-- standard: + requiredLevel, constraints, lookup targets, picklist options (no option colors, no audit/security/sortable flags, no formula/default details) (~8KB)
-- full: all metadata including audit, formula, security, default values, option colors, description, min/max/precision/behavior (~40KB)
-
-FILTER (detail mode):
-- Single value: prefix match on attribute logical names (e.g. 'v5_' matches v5_name, v5_code)
-- Multi-value (comma/pipe/semicolon separated): word-boundary match on logical name + exact match on display name (e.g. 'regarding,direction' matches regardingobjectid, directioncode; 'to' does NOT match attachmentopencount)
+Dataverse entity metadata. entity_name empty = list; set = detail (attributes, relationships, alternate keys).
 
 WHEN TO USE:
-- Discover entity/attribute names before building FetchXML
-- Find join columns, picklist options, required fields, primary key
-- Audit settings on a set of entities (use names= with solution entity list, detail_level='full')
-- Clone or copy a column from one entity to another (detail_level='full' required)
+- Discover entity/attribute names before building FetchXML or calling other tools
+- Find join columns, picklist options, required fields, primary key, lookup targets
+- Clone or copy a column (detail_level='full' required — compact/standard lack clone metadata)
 - AI MUST use get_tables for entity/attribute metadata — do NOT use execute_webapi with EntityDefinitions
 
-CLONE / COPY COLUMNS:
-- To clone or copy a column from entity B to entity C, AI MUST read the source column with detail_level='full' first.
-- Full mode returns all metadata required by manage_column: type, length, precision, picklist options, lookup targets, formula definition, default value, audit/security/sortable flags, etc.
-- Compact and standard modes do NOT include enough metadata for safe cloning.
-
-FORMULA CLONE (Calculated/Rollup/PowerFx):
-- Formula columns expose `formulaDefinition` as `table_logical_name:column_logical_name`; raw formula XML/text is never returned.
-- Pass this reference unchanged to manage_column's `formula_definition`. The server retrieves the source formula and kind directly from Dataverse and rewrites them for the target column. Do not parse or construct formula content.
-- `formula_source_type` is only needed when intentionally creating an empty formula column without `formula_definition`.
+RELATED TOOLS:
+- manage_column → create/update columns (pass formula_definition unchanged from full mode)
+- manage_table → create/update tables
+- manage_relationship → create/update relationships
+- execute_fetchxml → query data once you know attribute names
 ```
 
 ## Parameters
@@ -50,7 +36,8 @@ FORMULA CLONE (Calculated/Rollup/PowerFx):
 | `custom_only` | `boolean` | No | `false` | LIST: only custom entities. |
 | `include_intersect` | `boolean` | No | `false` | LIST: include N:N intersect entities. |
 | `names` | `string` | No | `""` | LIST: comma-separated logical names. Overrides filter/custom_only. |
-| `detail_level` | `string` | No | `"compact"` | DETAIL: `'compact'` (Display Name, Schema Name, Logical Name, Type, required, isValidForCreate/Update), `'standard'` (+ requiredLevel, constraints, lookup targets, picklist options), `'full'` (all metadata including audit, formula, security, default values, option colors, description, min/max/precision/behavior). |
+| `detail_level` | `string` | No | `"compact"` | DETAIL: 'compact' (default), 'standard', or 'full'. |
+| `max_records` | `integer` | No | `100` | LIST: maximum 1-500 entities. Default 100. |
 
 ## Input Schema
 
@@ -59,37 +46,41 @@ FORMULA CLONE (Calculated/Rollup/PowerFx):
   "type": "object",
   "properties": {
     "entity_name": {
-      "type": "string",
       "description": "Logical name → detail mode. Empty = list mode.",
+      "type": "string",
       "default": ""
     },
     "filter": {
-      "type": "string",
       "description": "LIST: keyword filter on entity. DETAIL: single value = prefix match on logical names; comma/pipe/semicolon-separated = word-boundary match on logical name + exact match on display name.",
+      "type": "string",
       "default": ""
     },
     "custom_only": {
-      "type": "boolean",
       "description": "LIST: only custom entities.",
+      "type": "boolean",
       "default": false
     },
     "include_intersect": {
-      "type": "boolean",
       "description": "LIST: include N:N intersect entities.",
+      "type": "boolean",
       "default": false
     },
     "names": {
-      "type": "string",
       "description": "LIST: comma-separated logical names. Overrides filter/custom_only.",
+      "type": "string",
       "default": ""
     },
     "detail_level": {
+      "description": "DETAIL: 'compact' (default), 'standard', or 'full'.",
       "type": "string",
-      "description": "DETAIL: 'compact' (default, Display Name, Schema Name, Logical Name, Type, required, isValidForCreate/Update), 'standard' (+ requiredLevel, constraints, lookup targets, picklist options), 'full' (all metadata including audit, formula, security, default values, option colors, description, min/max/precision/behavior).",
       "default": "compact"
+    },
+    "max_records": {
+      "description": "LIST: maximum 1-500 entities. Default 100.",
+      "type": "integer",
+      "default": 100
     }
-  },
-  "required": []
+  }
 }
 ```
 
@@ -101,28 +92,38 @@ This tool does not require any MCP resources.
 
 ## When To Use
 
-- Discover entity/attribute names before building FetchXML
-- Find join columns, picklist options, required fields, primary key
-- Audit settings on a set of entities (use names= with solution entity list)
+- Discover table logical names and display names before building FetchXML, SQL, or calling other DevKit tools.
+- Inspect one table in depth: attributes, required fields, picklist options, lookup targets, primary id/name, and (standard/full) relationships and alternate keys.
+- Filter attribute lists in detail mode — a publisher prefix (`devkit_`) or word-boundary fragments (`createdon,modifiedon`) — to keep large tables manageable.
+- Fetch clone-ready metadata with `detail_level='full'` before copying a column via `manage_column` (`formula_definition` requires full mode).
+- Restrict list mode to custom tables with `custom_only`, or surface N:N intersect tables that are hidden by default with `include_intersect`.
 
 ## Notes
 
-- Use the exact MCP description and parameter schema above as the authoritative contract.
+- `entity_name` empty = list mode (`max_records` clamped to 1-500, default 100; truncation is explicit — the summary says `5 of 845 entities returned` and `totalMatched` is returned). `entity_name` set = detail mode resolved display-name-first; ambiguity returns the candidates in `[Detail]` `tableMatches`.
+- `detail_level` drives payload size: `compact` strips relationships and alternate keys, `standard` strips alternate keys only, `full` adds clone metadata (description, minValue/maxValue, behavior, audit flags, sourceType) — compact/standard output cannot be used for `manage_column` formula cloning.
+- Detail filter semantics: a single value is a prefix match on logical attribute names; comma/pipe/semicolon-separated values do a word-boundary match on logical names plus an exact match on display names.
+- Dataverse auto-generated auxiliary fields (`_base` for Money, `_date`/`_state` for Rollup) and other virtual fields (`AttributeOf` set) are excluded from attribute lists, except image backing fields; user columns that merely end in `_base`/`_date`/`_state` are kept.
+- A detail filter matching zero attributes is still a success — the result includes a `hint` with up to 5 closest attribute suggestions. Read-only; errors follow the `[Error]`/`[Hint]` convention (invalid `detail_level`, not-found or ambiguous `entity_name`).
 
 ## Example
 
 ```json
 {
-  "entity_name": "string"
+  "entity_name": "devkit_city",
+  "filter": "devkit",
+  "detail_level": "standard"
 }
 ```
 
 ## Output
 
-Returns `Task<CallToolResult>` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetTablesTool.get_tables`.
+- List mode returns `mode=list` with `count`, `totalMatched` (when truncated), and `tables[]` summaries (`logicalName`, `schemaName`, `displayName`, `ownershipType`, `isCustom`, `isActivity`, `isAuditEnabled`); the summary line is prefixed `[Success]`.
+- Detail mode returns `mode=detail` with `entityName`, `detailLevel`, and a `table` object — `attributes` (`logicalName`, `schemaName`, `type`, `required`, `isValidForCreate`/`isValidForUpdate`, `displayName`; plus `requiredLevel`, `format`, `options`, `lookupTargets` at standard; description, min/max, behavior, audit flags at full), `primaryIdAttribute`/`primaryNameAttribute`, relationships, and alternate keys per level; a no-match filter adds a `hint`.
+- Errors return `IsError=true` with `[Error]`/`[Hint]`: invalid `detail_level` (valid values listed), not-found entity (hint to list tables), ambiguous entity name (candidates in `[Detail]` `tableMatches`).
 
 ## Prompt Examples
 
-- "Show metadata for the Account table, including attributes and relationships."
-- "List custom tables that have auditing enabled."
-- "Find the logical name and option values for fields containing Status."
+- "Show me how to use `get_tables` to find the logical names of the attributes on devkit_invoice."
+- "Use `get_tables` to list all custom tables in this environment."
+- "Check the devkit_city table with `get_tables` and summarize what I should do next."

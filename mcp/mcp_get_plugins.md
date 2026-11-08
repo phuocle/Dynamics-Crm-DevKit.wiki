@@ -4,38 +4,45 @@
 |---|---|
 | Tool name | `get_plugins` |
 | MCP title | `List plugin registrations and steps` |
-| Category | `standard` |
+| Category | `readonly` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/GetPluginsTool.cs` |
-| Estimated token count | `~391 tokens (tools/list tool JSON, o200k_base, measured 2026-06-18)` |
-| Last verified | `2026-06-18` |
+| Estimated token count | `~1205 tokens (tools/list tool JSON, o200k_base, measured 2026-11-08)` |
+| Last verified | `2026-11-08` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Plugin assemblies, types, processing steps. Modes: no filters = assembly list with type counts. assembly_name (1 match) = assembly detail (types+steps+images). entity_name = all steps on entity across assemblies. Stages: PreValidation/PreOperation/PostOperation/MainOperation (Custom API/DataProvider). Set include_config=true only for secure config inspection.
+Plugin assemblies, types, steps. No filters = assembly list. assembly_name (1 match) = detail (types+steps+images). entity_name = steps on entity (wins over assembly_name). Stages: PreValidation/PreOperation/PostOperation/MainOperation (Custom API/DataProvider). include_config=true only for secure config inspection.
 
 WHEN TO USE:
-- Audit plugin registrations across assemblies
-- Find which plugin handles a message/entity (filter by entity_name + message_name)
-- Inspect step images / mode (sync/async) before changes
+- Inspect a plugin assembly's types+steps before refactoring/disabling
+- Find steps registered on an entity (entity_name wins over assembly_name)
+- Check if a field triggers any plugin (trigger_field + entity_name)
+- Find synchronous plugins (mode='sync'; Pre-op can cancel/rollback)
 
-Fuzzy on assembly_name: 0/multi → tool returns disambiguation list and stops; AI must ask user. 1 → auto-detail.
+For plugin and related server-logic inspection modes, read docs://server_logic_guide.
+
+RELATED TOOLS:
+- get_plugin_trace_logs → execution traces
+- get_system_jobs → async failures
+- get_messages → SDK messages + legacy Custom Actions
+- get_custom_apis → modern Custom API definitions
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `assembly_name` | `string` | No | `""` | Assembly name contains. |
-| `entity_name` | `string` | No | `""` | Steps for entity Display Name or logical name (e.g. 'Account' or 'account'). |
-| `message_name` | `string` | No | `""` | SDK message (Create, Update, Delete, …). |
-| `type_name` | `string` | No | `""` | Plugin type name contains. |
-| `include_images` | `boolean` | No | `true` | Pre/post images. |
-| `include_config` | `boolean` | No | `false` | Config values (security-sensitive). |
-| `stage` | `string` | No | `""` | prevalidation / preoperation / postoperation / mainoperation. |
-| `mode` | `string` | No | `""` | 'sync' / 'async'. |
-| `active_only` | `boolean` | No | `true` | Only activated steps. |
-| `max_records` | `integer` | No | `100` | Steps limit, 1–500. |
+| `assembly_name` | `string` | No | `""` | Assembly name contains. 1 match → detail; 0/2+ → disambiguation. Empty = list all. |
+| `entity_name` | `string` | No | `""` | Steps for entity Display/logical name. Wins over assembly_name. |
+| `message_name` | `string` | No | `""` | SDK message name (Create, Update, …). Empty = all. |
+| `type_name` | `string` | No | `""` | Plugin type typename contains. Empty = all. |
+| `include_images` | `boolean` | No | `true` | Include pre/post images. Default true. |
+| `include_config` | `boolean` | No | `false` | Include unsecure/secure config (security-sensitive). Default false. |
+| `stage` | `string` | No | `""` | 'prevalidation'/'preoperation'/'postoperation'/'mainoperation'. Empty = all. |
+| `mode` | `string` | No | `""` | 'sync' / 'async'. Empty = both. |
+| `active_only` | `boolean` | No | `true` | Only activated steps. Default true. |
+| `max_records` | `integer` | No | `100` | 1-500. Default 100. |
 
 ## Input Schema
 
@@ -44,57 +51,56 @@ Fuzzy on assembly_name: 0/multi → tool returns disambiguation list and stops; 
   "type": "object",
   "properties": {
     "assembly_name": {
+      "description": "Assembly name contains. 1 match → detail; 0/2+ → disambiguation. Empty = list all.",
       "type": "string",
-      "description": "Assembly name contains.",
       "default": ""
     },
     "entity_name": {
+      "description": "Steps for entity Display/logical name. Wins over assembly_name.",
       "type": "string",
-      "description": "Steps for entity Display Name or logical name (e.g. 'Account' or 'account').",
       "default": ""
     },
     "message_name": {
+      "description": "SDK message name (Create, Update, …). Empty = all.",
       "type": "string",
-      "description": "SDK message (Create, Update, Delete, …).",
       "default": ""
     },
     "type_name": {
+      "description": "Plugin type typename contains. Empty = all.",
       "type": "string",
-      "description": "Plugin type name contains.",
       "default": ""
     },
     "include_images": {
+      "description": "Include pre/post images. Default true.",
       "type": "boolean",
-      "description": "Pre/post images.",
       "default": true
     },
     "include_config": {
+      "description": "Include unsecure/secure config (security-sensitive). Default false.",
       "type": "boolean",
-      "description": "Config values (security-sensitive).",
       "default": false
     },
     "stage": {
+      "description": "'prevalidation'/'preoperation'/'postoperation'/'mainoperation'. Empty = all.",
       "type": "string",
-      "description": "prevalidation / preoperation / postoperation / mainoperation.",
       "default": ""
     },
     "mode": {
+      "description": "'sync' / 'async'. Empty = both.",
       "type": "string",
-      "description": "'sync' / 'async'.",
       "default": ""
     },
     "active_only": {
+      "description": "Only activated steps. Default true.",
       "type": "boolean",
-      "description": "Only activated steps.",
       "default": true
     },
     "max_records": {
+      "description": "1-500. Default 100.",
       "type": "integer",
-      "description": "Steps limit, 1–500.",
       "default": 100
     }
-  },
-  "required": []
+  }
 }
 ```
 
@@ -102,32 +108,43 @@ Fuzzy on assembly_name: 0/multi → tool returns disambiguation list and stops; 
 
 | Resource | URI / URI template | MIME type | Reason |
 |---|---|---|---|
-| `server_logic_guide` | `docs://server_logic_guide` | `text/markdown` | Inferred from source: Filtering patterns, list/detail modes, and entity scoping for server-logic tools. Read this when get_plugins, get_workflows, get_flows, etc. returns an error. |
+| `server_logic_guide` | `docs://server_logic_guide` | `text/markdown` | The tool description says: for plugin and related server-logic inspection modes, read docs://server_logic_guide — it documents the list/detail modes and filter semantics used here. |
 
 ## When To Use
 
-- Audit plugin registrations across assemblies
-- Find which plugin handles a message/entity (filter by entity_name + message_name)
-- Inspect step images / mode (sync/async) before changes
+- Audit which plugin assemblies are registered on the environment before refactoring or disabling server-side logic.
+- Find every step registered on one entity — pass `entity_name` and narrow with `message_name`, `stage`, or `mode`.
+- Check whether a field triggers plugin logic by combining `entity_name` with a filter and inspecting each step's `filteringAttributes`.
+- Locate synchronous (realtime) steps that can cancel or roll back a transaction with `mode='sync'`.
+- Inspect a single assembly's types and steps in one call by passing a unique `assembly_name` fragment.
 
 ## Notes
 
-- Use the exact MCP description and parameter schema above as the authoritative contract.
+- Three result modes from one tool: no filters returns the assembly list (`mode=assemblies`, plus plugin packages), `entity_name` returns `mode=steps` (entity_name wins over assembly_name), and a single-match `assembly_name` returns `mode=detail` (types + steps). Zero matches errors; two or more matches return a disambiguation list with per-assembly `typeCount` — no auto-detail.
+- `stage`, `mode`, `message_name`, and `type_name` filters require `entity_name` or `assembly_name`; supplying them alone returns an error telling you to add one.
+- `message_name` is validated against `sdkmessage` up front (hint points to `get_messages`); `stage` accepts only prevalidation/preoperation/postoperation/mainoperation and `mode` only sync/async, with the accepted values echoed in the hint.
+- `max_records` is clamped to 1-500 (default 100); hidden assemblies (`ishidden=true`) are always excluded; in entity mode the steps are post-filtered so outer-join leakage from other entities or unbound steps is removed. Pre/post images (`include_images=true`, default) are fetched in batches of 50 step IDs.
+- `include_config=true` is the only way unsecure/secure configuration is returned (security-sensitive — keep false for routine inspection). Read-only tool; no dry-run. Validation errors follow the `[Error]`/`[Hint]` convention.
 
 ## Example
 
 ```json
 {
-  "assembly_name": "string"
+  "entity_name": "account",
+  "message_name": "Create",
+  "stage": "postoperation",
+  "max_records": 50
 }
 ```
 
 ## Output
 
-Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `GetPluginsTool.get_plugins`.
+- Success returns structured JSON (`GetPluginsResult`) with `totalCount`, `mode` (`assemblies`/`steps`/`detail`), and the matching `assemblies`/`steps`/`packages` arrays plus a one-line summary prefixed `[Success]` (e.g. `[Success] 1 plugin step on account.`).
+- Assembly entries carry `name`, `version`, `isolationMode`, `sourceType`, `isManaged`, `typeCount`, and optional `managedIdentity`; step entries carry `stage` (PreValidation/PreOperation/PostOperation/MainOperation), `mode`, `rank`, `filteringAttributes`, `status`, and `images[]` when `include_images=true`; `unsecureConfig`/`secureConfig` appear only with `include_config=true`.
+- Errors return `IsError=true` with `[Error]` text plus a `[Hint]` (e.g. `[Error] Invalid stage 'invalid'.` / `[Hint] Use 'prevalidation', 'preoperation', 'postoperation', or 'mainoperation'.`).
 
 ## Prompt Examples
 
-- "List active plugin steps registered on Contact update and include images."
-- "Inspect this plugin assembly and show its types, steps, and registered images."
-- "Find all synchronous pre-operation plugin steps for the Account table."
+- "Show me how to use `get_plugins` to list every plugin step registered on the account entity."
+- "Use `get_plugins` to inspect the types and steps inside the Dev.AllInOne.Server assembly before we refactor it."
+- "Check whether any synchronous plugin runs on Create of contact with `get_plugins` and summarize what I should do next."

@@ -4,27 +4,26 @@
 |---|---|
 | Tool name | `manage_app` |
 | MCP title | `Manage model-driven apps` |
-| Category | `advanced` |
+| Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageAppTool.cs` |
-| Estimated token count | `~527 tokens (tools/list tool JSON, o200k_base, measured 2026-06-18)` |
-| Last verified | `2026-06-18` |
+| Estimated token count | `~1154 tokens (tools/list tool JSON, o200k_base, measured 2026-11-08)` |
+| Last verified | `2026-11-08` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Model-driven app management. Actions: list, detail, create, update, update_navigation, validate, undo.
-Supports safe app creation/update, app-scoped sitemap navigation operations, validation, and undo from manage_app snapshots.
+List, inspect, create, update, and validate model-driven apps, edit app sitemap navigation, or restore an app from a .app.json backup.
 
-RULES:
-- Use this tool for model-driven app metadata and navigation tasks.
-- Never use execute_webapi to create or update appmodule, sitemap, or appmodulecomponent records.
-- update_navigation publishes the app so immediate readback sees the updated navigation. Other mutating actions return a next step to publish separately.
+WHEN TO USE:
+- List/inspect model-driven apps, or create/update app metadata (name, description, icon)
+- Apply app-scoped sitemap navigation operations, validate an app, or restore from a .app.json backup (undo) — the result's backupPath points to the pre-change snapshot; pass it as operations to action='undo' to restore
+- Read docs://instructions_for_manage_app before update_navigation for operation fields, positions, and examples.
+- App is resolved by Display Name first, then unique name/GUID; ambiguous Display Names return the candidates
 
-NAVIGATION IDEMPOTENCY: use action='detail' for readback/confirmation. update_navigation mutates. add_area/add_group/add_item are partially idempotent and report no-op operations; if all operations are no-op, the tool skips sitemap update and publish.
-
-NAME RESOLUTION: app, icon_webresource, solution_name, and add_item entity values resolve Display Name contains first, then unique/logical/schema contains.
-
-See docs://instructions_for_manage_app for the operation workflow and examples.
+RELATED TOOLS:
+- get_solution_components → solution names for create
+- publish_customizations → publish other components (manage_app mutations auto-publish the app)
+- execute_webapi → blocked for appmodule/sitemap/appmodulecomponent; use this tool instead
 ```
 
 ## Parameters
@@ -36,11 +35,10 @@ See docs://instructions_for_manage_app for the operation workflow and examples.
 | `app_name` | `string` | No | `""` | list only. App display/unique name contains filter. |
 | `solution_name` | `string` | No | `""` | Required for create. Used to resolve the solution publisher prefix. |
 | `display_name` | `string` | No | `""` | Required for create. Optional for update. |
-| `unique_name` | `string` | No | `""` | Optional for create. If empty, derived from display_name and solution publisher prefix. |
+| `unique_name` | `string` | No | `""` | Optional for create. The solution publisher prefix is always prepended (e.g. 'MyApp' with solution all_in_one becomes 'all_MyApp'). If empty, derived from display_name. |
 | `description` | `string` | No | `""` | Optional for create/update. |
 | `icon_webresource` | `string` | No | `""` | Optional app icon web resource name or GUID. |
-| `operations` | `string` | No | `""` | JSON array for update_navigation, or backup file path for undo. |
-| `backup` | `boolean` | No | `true` | Backup current app snapshot before update/update_navigation/undo when implemented. |
+| `operations` | `string` | No | `""` | update_navigation: JSON array serialized as a string; read docs://instructions_for_manage_app for the operation contract and examples. undo: .app.json backup file path from result.backupPath. |
 | `max_records` | `integer` | No | `100` | list only. 1-500. |
 
 ## Input Schema
@@ -50,62 +48,56 @@ See docs://instructions_for_manage_app for the operation workflow and examples.
   "type": "object",
   "properties": {
     "action": {
-      "type": "string",
       "description": "'list', 'detail', 'create', 'update', 'update_navigation', 'validate', or 'undo'.",
+      "type": "string",
       "default": "detail"
     },
     "app": {
-      "type": "string",
       "description": "App display name, unique name, or GUID. Required for detail/update/update_navigation/validate/undo.",
+      "type": "string",
       "default": ""
     },
     "app_name": {
-      "type": "string",
       "description": "list only. App display/unique name contains filter.",
+      "type": "string",
       "default": ""
     },
     "solution_name": {
-      "type": "string",
       "description": "Required for create. Used to resolve the solution publisher prefix.",
+      "type": "string",
       "default": ""
     },
     "display_name": {
-      "type": "string",
       "description": "Required for create. Optional for update.",
+      "type": "string",
       "default": ""
     },
     "unique_name": {
+      "description": "Optional for create. The solution publisher prefix is always prepended (e.g. 'MyApp' with solution all_in_one becomes 'all_MyApp'). If empty, derived from display_name.",
       "type": "string",
-      "description": "Optional for create. If empty, derived from display_name and solution publisher prefix.",
       "default": ""
     },
     "description": {
-      "type": "string",
       "description": "Optional for create/update.",
+      "type": "string",
       "default": ""
     },
     "icon_webresource": {
-      "type": "string",
       "description": "Optional app icon web resource name or GUID.",
+      "type": "string",
       "default": ""
     },
     "operations": {
+      "description": "update_navigation: JSON array serialized as a string; read docs://instructions_for_manage_app for the operation contract and examples. undo: .app.json backup file path from result.backupPath.",
       "type": "string",
-      "description": "JSON array for update_navigation, or backup file path for undo.",
       "default": ""
     },
-    "backup": {
-      "type": "boolean",
-      "description": "Backup current app snapshot before update/update_navigation/undo when implemented.",
-      "default": true
-    },
     "max_records": {
-      "type": "integer",
       "description": "list only. 1-500.",
+      "type": "integer",
       "default": 100
     }
-  },
-  "required": []
+  }
 }
 ```
 
@@ -113,31 +105,41 @@ See docs://instructions_for_manage_app for the operation workflow and examples.
 
 | Resource | URI / URI template | MIME type | Reason |
 |---|---|---|---|
-| `instructions_for_manage_app` | `docs://instructions_for_manage_app` | `text/markdown` | Mentioned in MCP metadata: Rules and examples for managing model-driven apps and app navigation through manage_app. Read this before creating or modifying model-driven apps, sitemaps, or app navigation. |
-| `sitemapxml_schema` | `schema://sitemapxml` | `text/markdown` | Inferred from source: Returns XML schemas and instructions for Dataverse sitemap (app navigation). Includes SiteMap.xsd, SiteMapType.xsd, and generation rules with examples. |
+| `instructions_for_manage_app` | `docs://instructions_for_manage_app` | `text/markdown` | The tool description says to read docs://instructions_for_manage_app before update_navigation for the operation contract, fields, positions, and examples. |
 
 ## When To Use
 
-- Model-driven app management.
+- List or inspect model-driven apps, including the sitemap navigation tree and the app's components, before making changes.
+- Create a new model-driven app inside a solution — a starter sitemap plus account components are generated, XSD-validated, and published automatically.
+- Edit app navigation with app-scoped operations (areas, groups, subareas) via `action='update_navigation'` instead of editing sitemap XML by hand.
+- Update app metadata (display name, description, icon) or run `action='validate'` to review validation errors and warnings without changing anything.
+- Roll back a navigation or metadata change by passing the returned `backupPath` (.app.json snapshot) to `action='undo'`.
 
 ## Notes
 
-- NAME RESOLUTION: app, icon_webresource, solution_name, and add_item entity values resolve Display Name contains first, then unique/logical/schema contains.
+- Apps are resolved by Display Name first, then unique name/GUID; ambiguous Display Names return the candidate list instead of guessing.
+- `create`, `update`, and `update_navigation` auto-publish the app module; `list`, `detail`, and `validate` never publish.
+- `update` and `update_navigation` snapshot the pre-change state to a `.app.json` backup and return its path as `backupPath`; `undo` validates the backup file kind and re-validates the backup sitemap against the XSD before restoring, then publishes and writes a fresh snapshot of the state being replaced.
+- `update_navigation` applies operations in memory first: entity-name resolution failures, entity component validation failures, or sitemap XSD errors block the update (`blocked_*` status, nothing mutated). When every operation is already satisfied the status is `no_changes` and the sitemap update and publish are skipped.
+- `create` requires `solution_name` + `display_name`; the unique name is prefixed with the solution publisher prefix (capped at 40 chars) and must not already exist.
+- All mutating actions support dry-run (`[DryRun]` "Would ..." with the plan); invalid actions return the full valid-values list in the `[Hint]`.
 
 ## Example
 
 ```json
 {
-  "action": "string"
+  "action": "update_navigation",
+  "app": "Order MCP App",
+  "operations": "[{\"action\":\"add_group\",\"area\":\"area_default\",\"id\":\"group_sales\",\"title\":\"Sales\"}]"
 }
 ```
 
 ## Output
 
-Returns `CallToolResult` from the MCP server. The response content and structured fields follow the tool implementation and model returned by `ManageAppTool.manage_app`.
+Success returns structured JSON (`ManageAppResult`) with `action`, `status`, `appModuleId`/`appModuleIdUnique`, `appName`, `uniqueName`, `siteMapId`, `navigationTree`/`navigationAreas` (detail), `validationErrors`/`validationWarnings`, `backupPath` for mutations, `published`, and per-navigation fields (`operationsCount`, `changedOperations`, `noOpOperations`, `operationSummaries`); the summary's first line is `[Success]`. Resolution/validation failures return `[Error]` with a `[Hint]` plus a `blocked_*` status and structured error lists.
 
 ## Prompt Examples
 
-- "Show details for this model-driven app, including navigation and components."
-- "Add this table to the app navigation under the Service area and publish the sitemap update."
-- "Validate this app after navigation changes and report any missing components."
+- "Show me how to use `manage_app` to add a Sales area group to my app's navigation."
+- "Use `manage_app` to create a new model-driven app in the all_in_one solution."
+- "Check the validation warnings of my model-driven app with `manage_app` and summarize what I should do next."
