@@ -1,4 +1,3 @@
-### Description
 JavaScript web resource project for Dataverse model-driven apps.
 
 ## Visual Studio Display Name
@@ -9,6 +8,22 @@ JavaScript web resource project for Dataverse model-driven apps.
 
 Use this template for browser-side Dataverse development with plain JavaScript. It includes DevKit helper scripts, IntelliSense typings, form/Web API code generation scripts, and deployment scripts.
 
+## New Project location
+
+```New Project``` > ```DynamicsCrm.DevKit``` > ```06. WebResource Project```
+
+![WebResource Project Template](images/projects/05.webresource.png)
+
+## Project convention name
+
+```[SolutionName].WebResource[.Name?]```
+
+```
+ABC -> ABC.WebResource
+ABC -> ABC.WebResource.Base (entered project name: Base)
+ABC.DEF -> ABC.DEF.WebResource.Module1
+```
+
 ## Generated Structure
 
 | File or folder | Purpose |
@@ -17,10 +32,12 @@ Use this template for browser-side Dataverse development with plain JavaScript. 
 | `DevKit.d.ts` | TypeScript declaration file for IntelliSense. |
 | `jsconfig.json` | JavaScript project IntelliSense configuration. |
 | `package.json` | npm metadata and dependencies. |
-| `generator.form.bat` | Runs form code generation. |
-| `generator.webapi.bat` | Runs Web API code generation. |
-| `deploy.debug.bat` | Deploys web resources to Dataverse. |
-| `entities`, `js`, `html`, `css`, `images`, `resources` | Working folders for generated code and web resource files. |
+| `generator.form.bat` + `generator.form.sh` | Run form code generation. |
+| `generator.webapi.bat` + `generator.webapi.sh` | Run Web API code generation. |
+| `deploy.debug.bat` + `deploy.debug.sh` | Deploy web resources to Dataverse. |
+| `README.md` | Project-local notes. |
+
+The code generator creates an `entities` folder with generated per-entity scripts and typings when you run `generator.form.bat` / `generator.webapi.bat` or add [JavaScript Form](JavaScript-Form-Item-Template) / [JavaScript WebApi](JavaScript-WebApi-Item-Template) items.
 
 ## When To Use
 
@@ -37,21 +54,7 @@ Use this template for browser-side Dataverse development with plain JavaScript. 
 ## Related
 
 - [WebResource TypeScript Project Template](WebResource-TypeScript-Project-Template)
+- [JavaScript Form Item Template](JavaScript-Form-Item-Template)
+- [JavaScript WebApi Item Template](JavaScript-WebApi-Item-Template)
 - [CLI webresource command](cli-webresource)
 - [CLI generator command](cli-generator)
-
-### New Project location
-```New Project``` > ```DynamicsCrm.DevKit``` > ```05. C# WebResource Project```
-
-![Shared-Project-Template](images/projects/05.webresource.png)
-
-### Project convention name
-
-```[SolutionName].WebResource.[Name?].csproj```
-
-### E.g.:
-```
-ABC.sln -> ACB.WebResource.csproj
-ABC.sln -> ABC.WebResource.Base.csproj
-ABC.DEF.sln -> ABC.DEF.WebResource.Module1.csproj
-```

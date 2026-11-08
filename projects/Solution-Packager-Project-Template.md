@@ -1,4 +1,3 @@
-### Description
 Dataverse solution source-control project for extracting and packing solution zip files.
 
 ## Visual Studio Display Name
@@ -9,21 +8,31 @@ Dataverse solution source-control project for extracting and packing solution zi
 
 Use this template for ALM workflows where Dataverse solution files need to be unpacked into source control and packed again for deployment.
 
+## New Project location
+
+```New Project``` > ```DynamicsCrm.DevKit``` > ```11. Solution Packager Project```
+
+![Solution Packager Project Template](images/projects/12.solutionpackager.png)
+
+## Project convention name
+
+```[SolutionName].SolutionPackager[.Name?]```
+
+```
+ABC.sln -> ABC.SolutionPackager
+ABC.DEF.sln -> ABC.DEF.SolutionPackager.Module1
+```
+
 ## Generated Files
 
 | File | Purpose |
 |---|---|
-| `Extract-Both.bat` | Extracts managed and unmanaged solution zip files. |
-| `Pack-Both.bat` | Packs managed and unmanaged solution folders back into zip files. |
+| `Extract-Both.bat` + `Extract-Both.sh` | Extract managed and unmanaged solution zip files via the DevKit CLI. |
+| `Pack-Both.bat` + `Pack-Both.sh` | Pack managed and unmanaged solution folders back into zip files via the DevKit CLI. |
 | `mapping.xml` | Controls how solution components map to folders and files. |
+| `README.md` | Project-local notes. |
 
-## Generated Folders
-
-| Folder | Purpose |
-|---|---|
-| `Managed` | Extracted managed solution components. |
-| `Unmanaged` | Extracted unmanaged solution components. |
-| `Original` | Original solution zip files. |
+The batch scripts call `devkit solution` with the profiles configured in `DynamicsCrm.DevKit.Cli.json`, which extracts into `Managed`, `Unmanaged`, and `Original` folders for source control.
 
 ## When To Use
 
@@ -34,18 +43,4 @@ Use this template for ALM workflows where Dataverse solution files need to be un
 ## Related
 
 - [CLI solution command](cli-solution)
-
-### New Project location
-```New Project``` > ```DynamicsCrm.DevKit``` > ```12. C# Solution Packager Project```
-
-![Shared-Project-Template](images/projects/12.solutionpackager.png)
-
-### Project convention name
-
-```[SolutionName].SolutionPackager.[Name?].csproj```
-
-### E.g.:
-```
-ABC.sln -> ABC.SolutionPackager.csproj
-ABC.DEF.sln -> ABC.DEF.SolutionPackager.Module1.csproj
-```
+- [Configuration](Configuration)

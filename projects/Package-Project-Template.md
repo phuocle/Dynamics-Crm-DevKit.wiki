@@ -8,13 +8,34 @@ Server-side Dataverse project for plugins that need NuGet package dependencies.
 
 Use this template when a plugin or server-side component needs external assemblies. The project is configured for dependent assembly packaging and DevKit deployment.
 
+## New Project location
+
+```New Project``` > ```DynamicsCrm.DevKit``` > ```05. Package Project```
+
+## Project convention name
+
+```[SolutionName].Package[.Name?]```
+
+```
+ABC -> ABC.Package
+ABC -> ABC.Package.Json (entered project name: Json)
+ABC.DEF -> ABC.DEF.Package
+```
+
 ## Generated Files
 
 | File | Purpose |
 |---|---|
-| `deploy.debug.bat` | Builds, packages dependencies, and deploys. |
-| `deploy.debug.only.bat` | Deploys without rebuilding. |
+| `deploy.debug.bat` + `deploy.debug.sh` | Build, package dependencies, and deploy. |
+| `deploy.debug.only.bat` + `deploy.debug.only.sh` | Deploy without rebuilding. |
 | `README.md` | Project-local notes generated from the template. |
+
+## Technology
+
+- .NET Framework 4.6.2.
+- `Microsoft.CrmSdk.CoreAssemblies` and `Microsoft.CrmSdk.Workflow`.
+- DynamicsCrm.DevKit analyzers.
+- Imports the solution's Shared project.
 
 ## When To Use
 
@@ -30,5 +51,6 @@ Use this template when a plugin or server-side component needs external assembli
 
 ## Related
 
+- [Shared Project Template](Shared-Project-Template)
 - [C# Plugin Item Template](CSharp-Plugin-Item-Template)
 - [CLI server command](cli-server)

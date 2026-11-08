@@ -8,10 +8,26 @@ Shared test utilities project for Dataverse unit testing.
 
 Use this template as the reusable test infrastructure layer for Dataverse test projects. It contains helpers for FakeXrmEasy setup, plugin context creation, trace capture, test data loading, and common test GUIDs.
 
+## New Project location
+
+```New Project``` > ```DynamicsCrm.DevKit``` > ```07. Shared Test Project```
+
+## Project convention name
+
+```[SolutionName].Shared.Test```
+
+The project name is fixed to the solution name — the wizard does not allow an extra name segment.
+
+```
+ABC -> ABC.Shared.Test
+ABC.DEF -> ABC.DEF.Shared.Test
+```
+
 ## Generated Files
 
 | File | Purpose |
 |---|---|
+| `Shared.shproj` + `Shared.projitems` | Shared project container and item list, imported by the Test project. |
 | `FakeXrmEasyTestBase.cs` | Base class for FakeXrmEasy tests. |
 | `PluginContextBuilder.cs` | Fluent builder for plugin execution contexts. |
 | `FakerHelper.cs` | Test data generation helpers using Bogus. |
@@ -21,6 +37,7 @@ Use this template as the reusable test infrastructure layer for Dataverse test p
 | `Extension.cs` | Test extension methods. |
 | `Guids.cs` | Centralized GUID values for tests. |
 | `CalculateRollupFieldRequestExecutor.cs` | FakeXrmEasy executor for rollup calculations. |
+| `README.md` | Project-local notes. |
 
 ## When To Use
 
