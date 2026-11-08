@@ -36,4 +36,4 @@ Closing Visual Studio clears the in-memory cache; the next session asks for conf
 
 - [Report Project Template](Report-Project-Template)
 - [DynamicsCrm.DevKit.Config.json](DynamicsCrm.DevKit.Config.json)
-- [CLI uploadreport command](cli-uploadreport) (deprecated — use `devkit report --type upload`)
+- [CLI uploadreport command](cli-uploadreport-deprecated) (deprecated — use `devkit report --type upload`)

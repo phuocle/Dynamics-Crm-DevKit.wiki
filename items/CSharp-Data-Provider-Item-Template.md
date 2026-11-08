@@ -28,4 +28,4 @@ Use this item template when implementing a virtual table custom data provider. I
 
 - [Server Project Template](Server-Project-Template)
 - [C# Data Provider T4](CSharp-Data-Provider-Item-Template-Customize)
-- [CLI dataprovider command](cli-dataprovider)
+- [CLI dataprovider command](cli-dataprovider-deprecated) (deprecated — use `devkit server`)

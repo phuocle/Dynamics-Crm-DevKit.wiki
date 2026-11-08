@@ -36,8 +36,8 @@ Report design still depends on Visual Studio 2019-era Dynamics 365 Report Author
 
 ## Related
 
-- [CLI uploadreport command](cli-uploadreport)
-- [CLI downloadreport command](cli-downloadreport)
+- [CLI uploadreport command](cli-uploadreport-deprecated) (deprecated — use `devkit report --type upload`)
+- [CLI downloadreport command](cli-downloadreport-deprecated) (deprecated — use `devkit report --type download`)
 - [DynamicsCrm.DevKit.2019 Report Upload VSIX](DynamicsCrm.DevKit.2019-Report-Upload-VSIX)
 
 ### New Project location

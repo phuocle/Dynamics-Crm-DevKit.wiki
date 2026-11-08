@@ -27,6 +27,6 @@ Keep source paths stable. The mapping is stored by local file path in `DynamicsC
 
 * [Mapping Report](Mapping-Report)
 * [Report Project Template](Report-Project-Template)
-* [CLI downloadreport command](cli-downloadreport)
-* [CLI uploadreport command](cli-uploadreport)
+* [CLI downloadreport command](cli-downloadreport-deprecated) (deprecated — use `devkit report --type download`)
+* [CLI uploadreport command](cli-uploadreport-deprecated) (deprecated — use `devkit report --type upload`)
 
