@@ -1,29 +1,27 @@
-> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-generator
+## Purpose
 
-## Overview
-The `generator` command generates C# late-bound classes, TypeScript form declarations, or WebAPI client code from Dynamics 365 / Dataverse metadata.
+The `generator` command generates client code from Dynamics 365 / Dataverse
+metadata: C# late-bound entity classes, JavaScript/TypeScript form
+declarations, and JavaScript/TypeScript Web API client code. The generator
+type comes from the `type` property of the JSON profile — there is no `--type`
+command option.
 
-## Command Line Syntax
+## Syntax
 
-```cmd
+```powershell
 devkit generator --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
+
+# modern auth instead of a connection string
+devkit generator --auth ClientSecret --url https://contoso.crm.dynamics.com --clientid APP_ID --clientsecret SECRET --json "DynamicsCrm.DevKit.Cli.json" --profile "ACCOUNT"
 ```
 
-## Parameters
+## Options
 
-### Required Parameters
-
-| Parameter | Description | Example |
-|-----------|-------------|---------|
-| `--conn` | Dynamics 365 connection string | `--conn "AuthType=ClientSecret;Url=https://yourorg.crm.dynamics.com;..."` |
-| `--json` | Path to DynamicsCrm.DevKit.Cli.json file | `--json "DynamicsCrm.DevKit.Cli.json"` |
-| `--profile` | Profile name from json file | `--profile "ACCOUNT"` |
-
-### Optional Parameters
-
-| Parameter | Description | Example |
-|-----------|-------------|---------|
-| `--sdk-login` | Use SDK login dialog | `--sdk-login` |
+Every command inherits the shared connection options (`--conn`, `--auth`,
+`--url`, `--clientid`, `--clientsecret`, `--pacprofile`, `--username`,
+`--password`, `--domain`, `--sdk-login`, `--json`, `--profile`) — see
+[CLI-Commands](CLI-Commands) for the full list and the project `.env`
+fallback (`DEVKIT_*` keys, CLI args win per field).
 
 ## JSON Configuration
 
@@ -35,142 +33,70 @@ Add a `generators` section in your `DynamicsCrm.DevKit.Cli.json`:
     {
       "profile": "ACCOUNT",
       "type": "CSharp",
-  "rootfolder": "Dev.DevKit.Shared\\Entities",
-   "rootnamespace": "Dev.DevKit.Shared.Entities",
+      "rootfolder": "Dev.DevKit.Shared\\Entities",
+      "rootnamespace": "Dev.DevKit.Shared.Entities",
       "entities": "account,contact"
-    },
-    {
-"profile": "JSFORM",
-      "type": "JsForm",
-      "rootfolder": "Dev.DevKit.WebResource\\entities",
-      "rootnamespace": "Dev.DevKit",
-      "entities": "*"
-    },
-    {
-      "profile": "JSWEBAPI",
-      "type": "JsWebApi",
-  "rootfolder": "Dev.DevKit.WebResource\\entities",
-      "rootnamespace": "Dev.DevKit",
-      "entities": "folder"
     }
   ]
 }
 ```
 
-### JSON Properties
-
 | Property | Type | Required | Description |
-|----------|------|----------|-------------|
+|---|---|---|---|
 | `profile` | string | Yes | Profile identifier |
-| `type` | string | Yes | Generator type: `"CSharp"`, `"JsForm"`, or `"JsWebApi"` |
-| `rootfolder` | string | Yes | Output folder path (relative to json file) |
-| `rootnamespace` | string | Yes | Root namespace for generated code |
-| `entities` | string | Yes | Entity filter: `"*"` (all), `"folder"` (existing files), or comma-separated list |
+| `type` | string | Yes | Generator type: `CSharp`, `JsForm`, `TsForm`, `JsWebApi`, or `TsWebApi` |
+| `rootfolder` | string | Yes | Output folder path (relative to the current directory) |
+| `rootnamespace` | string | Yes* | Root namespace for generated code (* not used by `TsForm`/`TsWebApi`) |
+| `entities` | string | Yes | Entity filter (see below) |
+| `namespace` | string | No | Explicit namespace override (CSharp late-bound) |
+| `debug` / `version` | string | No | Internal generation controls |
 
 ## Generator Types
 
-### 1. CSharp - Late-Bound Classes
-
-Generates C# late-bound entity classes with:
-- All entity attributes
-- OptionSet enumerations
-- Relationships
-- FormattedValue properties
-- Strong typing
-
-**Output**: `{EntityName}.generated.cs`
-
-**Example**:
-```csharp
-namespace Dev.DevKit.Shared.Entities
-{
-    public partial class Account : EntityBase
-    {
- public string Name { get; set; }
-        public EntityReference PrimaryContactId { get; set; }
-        // ... more properties
-    }
-}
-```
-
-### 2. JsForm - TypeScript Form Definitions
-
-Generates TypeScript definitions for Dynamics 365 forms with:
-- Form sections and tabs
-- Field controls
-- Navigation items
-- Grid controls
-- Complete IntelliSense support
-
-**Output**: `{EntityName}.form.js` and `{EntityName}.d.ts`
-
-**Example**:
-```typescript
-declare namespace DevKit {
-    namespace FormAccount {
-        interface Body {
-    Name: DevKit.Controls.String;
-  PrimaryContactId: DevKit.Controls.Lookup;
-        }
-    }
-}
-```
-
-### 3. JsWebApi - WebAPI Client
-
-Generates TypeScript WebAPI client code with:
-- CRUD operations
-- Retrieve formatted values
-- OData queries
-- Strong typing
-
-**Output**: `{EntityName}.webapi.js` and `{EntityName}.d.ts`
-
-**Example**:
-```javascript
-DevKit.AccountApi = function(e) {
-    // WebAPI implementation
-};
-```
+| Type | Output files |
+|---|---|
+| `CSharp` | `{Entity}.generated.cs` — late-bound entity classes |
+| `JsForm` | `{Entity}.js` (default shell), `{Entity}.form.js`, `{Entity}.d.ts` |
+| `TsForm` | `{Entity}.form.ts` — TypeScript form declarations |
+| `JsWebApi` | `{Entity}.webapi.js` (with `.d.ts` companion) |
+| `TsWebApi` | `{Entity}.webapi.ts` — TypeScript Web API client |
 
 ## Entity Filter Options
 
-### Option 1: All Entities (`"*"` or `"all"`)
+### All entities — `"*"` or `"all"`
+
 ```json
 "entities": "*"
 ```
-Generates code for ALL entities in the system (may take time for large systems).
 
-### Option 2: Folder-Based (`"folder"`)
+Generates for every entity in the system (reads the full metadata cache —
+slow on large organizations).
+
+### Folder-based — `"folder"`, empty, or null
+
 ```json
 "entities": "folder"
 ```
-Only updates existing files in the `rootfolder` directory.
 
-### Option 3: Specific Entities (Comma-Separated)
-```json
-"entities": "account,contact,lead,opportunity"
-```
-Generates code only for specified entities.
+Only regenerates entities that already have a matching output file in
+`rootfolder` (e.g. `*.generated.cs` for `CSharp`, `*.form.js` for `JsForm`).
 
-### Option 4: Empty or Null (Same as "folder")
+### Specific entities — comma-separated list
+
 ```json
-"entities": ""
+"entities": "account,contact,lead"
 ```
-Same behavior as `"folder"` option.
+
+Generates only for the listed schema names.
 
 ## Examples
 
-### Example 1: Generate C# Late-Bound Classes for Specific Entities
-```cmd
-DynamicsCrm.DevKit.Cli.exe ^
-  /conn:"AuthType=Office365;Url=https://contoso.crm.dynamics.com;Username=admin@contoso.com;Password=pass" ^
-/json:"DynamicsCrm.DevKit.Cli.json" ^
-  /type:generators ^
-  /profile:"CSHARP"
+### Example 1: C# late-bound classes for specific entities
+
+```powershell
+devkit generator --conn "AuthType=ClientSecret;Url=https://contoso.crm.dynamics.com;ClientId=APP_ID;ClientSecret=SECRET" --json "DynamicsCrm.DevKit.Cli.json" --profile "CSHARP"
 ```
 
-**JSON**:
 ```json
 {
   "generators": [
@@ -185,46 +111,29 @@ DynamicsCrm.DevKit.Cli.exe ^
 }
 ```
 
-### Example 2: Generate TypeScript Form Definitions for All Entities
-```cmd
-DynamicsCrm.DevKit.Cli.exe ^
-  /conn:"AuthType=Office365;Url=https://contoso.crm.dynamics.com;Username=admin@contoso.com;Password=pass" ^
-  /json:"DynamicsCrm.DevKit.Cli.json" ^
-  /type:generators ^
-  /profile:"FORMS"
-```
+### Example 2: TypeScript form declarations for all entities
 
-**JSON**:
 ```json
 {
   "generators": [
     {
-    "profile": "FORMS",
-      "type": "JsForm",
+      "profile": "FORMS",
+      "type": "TsForm",
       "rootfolder": "WebResources\\forms",
-      "rootnamespace": "MyProject",
       "entities": "*"
     }
   ]
 }
 ```
 
-### Example 3: Update Existing WebAPI Files
-```cmd
-DynamicsCrm.DevKit.Cli.exe ^
-  /conn:"AuthType=Office365;Url=https://contoso.crm.dynamics.com;Username=admin@contoso.com;Password=pass" ^
-  /json:"DynamicsCrm.DevKit.Cli.json" ^
-  /type:generators ^
-  /profile:"WEBAPI"
-```
+### Example 3: Update existing Web API files only
 
-**JSON**:
 ```json
 {
   "generators": [
     {
       "profile": "WEBAPI",
-    "type": "JsWebApi",
+      "type": "JsWebApi",
       "rootfolder": "WebResources\\webapi",
       "rootnamespace": "MyProject",
       "entities": "folder"
@@ -233,75 +142,30 @@ DynamicsCrm.DevKit.Cli.exe ^
 }
 ```
 
-### Example 4: Multiple Profiles in One JSON
-```json
-{
-  "generators": [
-    {
-      "profile": "BACKEND",
-      "type": "CSharp",
-      "rootfolder": "Backend\\Entities",
-      "rootnamespace": "MyProject.Backend.Entities",
-      "entities": "account,contact"
-    },
-    {
-  "profile": "FRONTEND_FORMS",
-      "type": "JsForm",
-      "rootfolder": "Frontend\\forms",
-      "rootnamespace": "MyProject.Frontend",
-    "entities": "account,contact"
-    },
-    {
-      "profile": "FRONTEND_API",
-      "type": "JsWebApi",
-  "rootfolder": "Frontend\\webapi",
-    "rootnamespace": "MyProject.Frontend",
-    "entities": "account,contact"
-    }
-  ]
-}
-```
-
 ## Output
 
-The task outputs:
-- ? **CREATED** - New files created
-- ? **UPDATED** - Existing files updated
-- ?? **DO_NOTHING** - No changes needed
-- ? **ERROR** - Entity not found
+Per-entity actions printed by the task:
 
-## File Control Comments
-
-For TypeScript files, you can control generation with comments:
-
-```typescript
-//{'UseForm':true,'UseWebApi':true,'Version':'3.44.44.44'}
-```
-
-- `UseForm`: Generate form definitions
-- `UseWebApi`: Generate WebAPI client
-- `Version`: Track generator version
+- **CREATED** — new files created
+- **UPDATED** — existing files updated
+- **DO_NOTHING** — no changes needed (or no forms exist for the entity)
+- **ERROR** — entity schema name not found
 
 ## Common Issues
 
-### Issue: Entity not found
-**Solution**: Verify entity logical name is correct and exists in your environment
-
-### Issue: Files not updating
-**Solution**: Check the `entities` filter and `rootfolder` path are correct
-
-### Issue: TypeScript IntelliSense not working
-**Solution**: Ensure `devkit.d.ts` file exists in the same folder
+| Issue | Solution |
+|---|---|
+| Entity not found | Verify the entity schema name exists in your environment |
+| Files not updating | Check the `entities` filter and `rootfolder` path |
+| TypeScript IntelliSense broken | Ensure the `.d.ts` companion files exist in the same folder |
 
 ## Performance Tips
 
-1. **Use specific entity lists** instead of `"*"` for faster generation
-2. **Use `"folder"`** to only update existing files
-3. **Separate profiles** for different entity groups
+1. Use specific entity lists instead of `"*"` for faster generation
+2. Use `"folder"` to only update existing files
+3. Separate profiles for different entity groups
 
-## Related Tasks
-- [cli-modelbuilder](cli-modelbuilder) - Generate early-bound classes
+## Related Pages
 
-## See Also
-- [DynamicsCrm.DevKit.Cli](../DynamicsCrm.DevKit.Cli)
-- [Connection Strings](../Connection)
+- [cli-modelbuilder](cli-modelbuilder) — early-bound classes via PAC ModelBuilder
+- [Connection](Connection) — connection strings and auth types

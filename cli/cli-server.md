@@ -1,35 +1,35 @@
-> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-server
+## Purpose
 
-## Overview
-The `server` command deploys Plugin, Custom Action, Custom API, Workflow, and Data Provider assemblies (.dll or .nupkg) to Dynamics 365 / Dataverse.
+`devkit server` deploys server-side assemblies (plugins, custom workflow
+activities, custom actions/APIs, data providers) and creates virtual table
+data source records. The task type is selected with `--type`; when omitted it
+defaults to `servers`.
 
-## Command Line Syntax
+## Syntax
 
-```cmd
+```powershell
 devkit server --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
+
+# explicit task type
+devkit server --type datasources --conn "..." --json "DynamicsCrm.DevKit.Cli.json" --profile "DEFAULT"
 ```
 
-## Parameters
+## Options
 
-### Required Parameters
+Every command inherits the shared connection options (`--conn`, `--auth`,
+`--url`, `--clientid`, `--clientsecret`, `--pacprofile`, `--username`,
+`--password`, `--domain`, `--sdk-login`, `--json`, `--profile`) — see
+[CLI-Commands](CLI-Commands) for the full list and the project `.env`
+fallback (`DEVKIT_*` keys, CLI args win per field).
 
-| Parameter | Description | Example |
-|-----------|-------------|---------|
-| `--conn` | Dynamics 365 connection string | `--conn "AuthType=ClientSecret;Url=https://yourorg.crm.dynamics.com;..."` |
-| `--json` | Path to DynamicsCrm.DevKit.Cli.json file | `--json "DynamicsCrm.DevKit.Cli.json"` |
-| `--profile` | Profile name from json file | `--profile "DEBUG"` |
-
-### Optional Parameters
-
-| Parameter | Description | Example |
-|-----------|-------------|---------|
-| `--sdk-login` | Use SDK login dialog | `--sdk-login` |
-| `--onlyupdateassembly`, `--only-assembly` | Only update assembly without registering steps | `--only-assembly` |
-| `--type` | Optional server profile type: `servers`, `plugins`, `workflows`, `dataproviders`, `datasources` (alias `datasource`). | `--type plugins` |
+| Option | Description | Example |
+|---|---|---|
+| `--type` | Task type: `servers` (default), `plugins`, `workflows`, `dataproviders`, `datasources`. `datasource` is accepted as a shorthand for `datasources`. | `--type datasources` |
+| `--onlyupdateassembly`, `--only-assembly` | Only update the assembly without registering steps. | `--only-assembly` |
 
 ## JSON Configuration
 
-Add a `servers` section in your `DynamicsCrm.DevKit.Cli.json`:
+### `servers` section (types `servers`, `plugins`, `workflows`, `dataproviders`)
 
 ```json
 {
@@ -38,116 +38,89 @@ Add a `servers` section in your `DynamicsCrm.DevKit.Cli.json`:
       "profile": "DEBUG",
       "solution": "YourSolution",
       "folder": "bin\\Debug",
-      "includefiles": [
-  "*.dll",
- "*.nupkg"
-      ],
-      "excludefiles": [
-        "*.pdb",
-        "Microsoft.*.dll"
-      ]
+      "includefiles": [ "*.dll", "*.nupkg" ],
+      "excludefiles": [ "*.pdb", "Microsoft.*.dll" ]
     }
   ]
 }
 ```
 
-### JSON Properties
-
 | Property | Type | Required | Description |
-|----------|------|----------|-------------|
+|---|---|---|---|
 | `profile` | string | Yes | Profile identifier |
 | `solution` | string | Yes | Target solution unique name |
-| `folder` | string | Yes | Folder path containing assemblies (relative to json file) |
-| `includefiles` | array | Yes | File patterns to include (e.g., `["*.dll", "*.nupkg"]`) |
-| `excludefiles` | array | Yes | File patterns to exclude (e.g., `["*.pdb", "Microsoft.*.dll"]`) |
+| `folder` | string | Yes | Folder containing the assemblies (relative to the current directory) |
+| `includefiles` | array | Yes | File patterns to include (`.dll`, `.nupkg`) |
+| `excludefiles` | array | Yes | File patterns to exclude |
 
-## Assembly Registration
+### `datasources` section (`--type datasources`)
 
-The task automatically registers:
-- **Plugins** - Steps with Pre/Post images
-- **Custom Actions** - Custom workflow actions
-- **Custom APIs** - Custom APIs
-- **Workflows** - Custom workflow activities
-- **Data Providers** - Virtual entity data providers
+```json
+{
+  "datasources": [
+    {
+      "profile": "DEFAULT",
+      "displayname": "My Data Source",
+      "pluralname": "My Data Sources",
+      "solution": "YourSolution"
+    }
+  ]
+}
+```
 
-## Features
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `profile` | string | Yes | Profile identifier |
+| `displayname` | string | Yes | Data source display name |
+| `pluralname` | string | Yes | Data source plural display name |
+| `solution` | string | Yes | Target solution unique name |
 
-### Auto-Detection
-- Automatically detects plugin types from `[CrmPluginRegistration]` attributes
+## Behavior
+
+### Assembly deployment (`servers`, `plugins`, `workflows`, `dataproviders`)
+
+- Detects registration metadata from `[CrmPluginRegistration]` attributes
 - Registers/updates plugin steps, images, and secure configurations
 - Handles plugin isolation modes (Sandbox/None)
-
-### Smart Deployment
-- Only updates changed assemblies
-- Preserves existing registrations
-- Updates secure configurations
+- Only updates changed assemblies; preserves existing registrations
 - Manages plugin step states (Active/Inactive)
+- Supports `.dll` files and `.nupkg` plugin packages
 
-### Package Support
-- Supports .dll files
-- Supports .nupkg (NuGet packages) for plugin packages
-- Extracts and deploys assemblies from NuGet packages
+### Data sources (`datasources`)
 
-### Data Provider Support
-- Registers virtual entity data providers
-- Links data sources with CRUD operations
-- Validates data source existence
+- Creates the virtual table data source entity records from the profile
+- Validates the target solution exists
 
 ## Examples
 
-### Example 1: Deploy Debug Build
-```cmd
-DynamicsCrm.DevKit.Cli.exe ^
-  /conn:"AuthType=Office365;Url=https://contoso.crm.dynamics.com;Username=admin@contoso.com;Password=pass" ^
-  /json:"DynamicsCrm.DevKit.Cli.json" ^
-  /type:servers ^
-  /profile:"DEBUG"
+### Example 1: Deploy the debug build
+
+```powershell
+devkit server --conn "AuthType=ClientSecret;Url=https://contoso.crm.dynamics.com;ClientId=APP_ID;ClientSecret=SECRET" --json "DynamicsCrm.DevKit.Cli.json" --profile "DEBUG"
 ```
 
-### Example 2: Deploy with SDK Login
-```cmd
-DynamicsCrm.DevKit.Cli.exe ^
-  /sdklogin:"yes" ^
-  /json:"DynamicsCrm.DevKit.Cli.json" ^
-  /type:servers ^
-  /profile:"DEBUG"
+### Example 2: Modern auth instead of a connection string
+
+```powershell
+devkit server --auth ClientSecret --url https://contoso.crm.dynamics.com --clientid APP_ID --clientsecret SECRET --json "DynamicsCrm.DevKit.Cli.json" --profile "DEBUG"
 ```
 
-### Example 3: Only Update Assembly (Fast Deploy)
-```cmd
-DynamicsCrm.DevKit.Cli.exe ^
-  /conn:"AuthType=Office365;Url=https://contoso.crm.dynamics.com;Username=admin@contoso.com;Password=pass" ^
-  /json:"DynamicsCrm.DevKit.Cli.json" ^
-  /type:servers ^
-  /profile:"DEBUG" ^
-  /onlyupdateassembly:"yes"
+### Example 3: Only update the assembly (fast deploy)
+
+```powershell
+devkit server --conn "..." --json "DynamicsCrm.DevKit.Cli.json" --profile "DEBUG" --only-assembly
 ```
 
-## Output
+### Example 4: Create data source records
 
-The task outputs:
-- ? **REGISTER** - New items registered
-- ? **UPDATED** - Existing items updated
-- ? **ACTIVATED** - Items activated
-- ?? **DEACTIVATED** - Items deactivated
-- ?? **DO_NOTHING** - No changes needed
+```powershell
+devkit server --type datasources --conn "..." --json "DynamicsCrm.DevKit.Cli.json" --profile "DEFAULT"
+```
 
-## Common Issues
+## Related Pages
 
-### Issue: Assembly not found
-**Solution**: Check the `folder` path is correct and contains the assembly files
-
-### Issue: Solution not found
-**Solution**: Ensure the `solution` unique name exists in target environment
-
-### Issue: Plugin step registration failed
-**Solution**: Check `[CrmPluginRegistration]` attributes are correct and entity logical names exist
-
-## Related Tasks
-- [cli-plugin](cli-plugin) - Deprecated plugin alias
-- [cli-workflow](cli-workflow) - Deprecated workflow alias
-- [cli-dataprovider](cli-dataprovider) - Deprecated data provider alias
-
-## See Also
-- [DynamicsCrm.DevKit.Cli](../DynamicsCrm.DevKit.Cli)
-- [Connection Strings](../Connection)
+- [cli-plugin-deprecated](cli-plugin-deprecated) — deprecated `devkit plugin` alias
+- [cli-workflow-deprecated](cli-workflow-deprecated) — deprecated `devkit workflow` alias
+- [cli-dataprovider-deprecated](cli-dataprovider-deprecated) — deprecated `devkit dataprovider` alias
+- [cli-datasource-deprecated](cli-datasource-deprecated) — deprecated `devkit datasource` alias
+- [Connection](Connection) — connection strings and auth types

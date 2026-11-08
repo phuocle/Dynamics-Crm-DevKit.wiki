@@ -1,40 +1,55 @@
-> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-webresource
+## Purpose
 
-## Overview
-The `webresource` command uploads web resources (HTML, CSS, JavaScript, images, etc.) to Dynamics 365 / Dataverse, or downloads them from a solution with `--type download` (moved from the deprecated `devkit downloadwebresource`).
+`devkit webresource` uploads web resources (HTML, CSS, JavaScript, images,
+etc.) to Dynamics 365 / Dataverse (`--type upload`, the default), or downloads
+them from a solution (`--type download`, moved from the deprecated
+`devkit downloadwebresource`).
 
-## Command Line Syntax
+## Syntax
 
-```cmd
-devkit webresource --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
+```powershell
+# deploy from a profile
+devkit webresource --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "DEBUG"
 
-:: download web resources from a solution
-devkit webresource --type download --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
+# fast deploy a single file
+devkit webresource --file ".\webresources\account.js" --webresource "new_/account.js"
+
+# deploy straight to a web resource id (no name lookup at all)
+devkit webresource --file ".\webresources\account.js" --webresourceid "11111111-1111-1111-1111-111111111111"
+
+# download web resources from a solution
+devkit webresource --type download --conn "..." --json "DynamicsCrm.DevKit.Cli.json" --profile "DOWNLOAD"
 ```
 
-## Parameters
+## Options
 
-### Required Parameters
+Every command inherits the shared connection options (`--conn`, `--auth`,
+`--url`, `--clientid`, `--clientsecret`, `--pacprofile`, `--username`,
+`--password`, `--domain`, `--sdk-login`, `--json`, `--profile`) — see
+[CLI-Commands](CLI-Commands) for the full list and the project `.env`
+fallback (`DEVKIT_*` keys, CLI args win per field).
 
-| Parameter | Description | Example |
-|-----------|-------------|---------|
-| `--conn` | Dynamics 365 connection string | `--conn "AuthType=ClientSecret;Url=https://yourorg.crm.dynamics.com;..."` |
-| `--json` | Path to DynamicsCrm.DevKit.Cli.json file | `--json "DynamicsCrm.DevKit.Cli.json"` |
-| `--profile` | Profile name from json file | `--profile "DEBUG"` |
-
-### Optional Parameters
-
-| Parameter | Description | Example |
-|-----------|-------------|---------|
+| Option | Description | Example |
+|---|---|---|
 | `--type`, `-t` | `upload` (default) or `download` (uses the `downloadwebresources` section). | `--type download` |
-| `--sdk-login` | Use SDK login dialog | `--sdk-login` |
 | `--file`, `-f` | Deploy a single file without requiring a profile (upload only). | `--file ".\webresources\account.js"` |
-| `--webresource`, `-w` | Unique web resource name in Dataverse when using `--file` (upload only). | `--webresource "devkit_/account.js"` |
+| `--webresource`, `-w` | Unique web resource name in Dataverse when using `--file` (upload only). | `--webresource "new_/account.js"` |
 | `--webresourceid` (shorthand `-wid`) | Deploy `--file` straight to this web resource GUID — no Config.json mapping and no name lookup; the id must already exist (upload only, exclusive with `--webresource`). | `--webresourceid "11111111-1111-1111-1111-111111111111"` |
+
+Validation notes (fail fast, before connecting):
+
+- `--file`, `--webresource`, `--webresourceid` are not accepted with
+  `--type download`.
+- `--webresourceid` requires `--file`, and only one of `--webresource` /
+  `--webresourceid` may be given.
+
+When `--file` is deployed without a profile and without `--webresource`, the
+unique name is resolved from the web resource mapping in
+`DynamicsCrm.DevKit.Config.json` next to the file.
 
 ## JSON Configuration
 
-Add a `webresources` section in your `DynamicsCrm.DevKit.Cli.json`:
+### `webresources` section (upload)
 
 ```json
 {
@@ -42,40 +57,58 @@ Add a `webresources` section in your `DynamicsCrm.DevKit.Cli.json`:
     {
       "profile": "DEBUG",
       "solution": "YourSolution",
-      "prefix": "new",
-      "folder": "WebResources",
-      "includefiles": [
-"*.js",
-        "*.html",
-        "*.css",
-        "*.png",
-        "*.jpg",
-        "*.gif",
-     "*.ico",
-   "*.xml",
-        "*.xsl",
-        "*.xslt",
-     "*.svg"
-    ],
-      "excludefiles": [
-        "*.map",
-        "*.ts"
-      ]
+      "rootfolder": "WebResources",
+      "includefiles": [ "*.js", "*.html", "*.css", "*.png", "*.svg" ],
+      "excludefiles": [ "*.map", "*.ts" ],
+      "dependencies": []
     }
   ]
 }
 ```
 
-### JSON Properties
-
 | Property | Type | Required | Description |
-|----------|------|----------|-------------|
+|---|---|---|---|
 | `profile` | string | Yes | Profile identifier |
 | `solution` | string | Yes | Target solution unique name |
-| `prefix` | string | Yes | Publisher prefix for web resource names |
-| `folder` | string | Yes | Source folder path containing web resources |
+| `rootfolder` | string | Yes | Source folder containing web resources (relative to the current directory) |
 | `includefiles` | array | Yes | File patterns to include |
 | `excludefiles` | array | Yes | File patterns to exclude |
+| `dependencies` | array | No | Web resource dependency pairs used by dependency-enabled web resources |
+
+### `downloadwebresources` section (download)
+
+```json
+{
+  "downloadwebresources": [
+    {
+      "profile": "DOWNLOAD",
+      "solution": "YourSolution"
+    }
+  ]
+}
+```
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `profile` | string | Yes | Profile identifier |
+| `solution` | string | Yes | Solution whose web resources are downloaded |
+
+## Web Resource Naming
+
+The unique name is built from the solution publisher prefix plus the path
+under `rootfolder` (`\` becomes `/`):
+
+```
+{SolutionPrefix}/{relativepath}
+```
+
+**Examples** (publisher prefix `new`, `rootfolder: "WebResources"`):
+
+- `WebResources/scripts/account.form.js` → `new_/scripts/account.form.js`
+- `WebResources/css/styles.css` → `new_/css/styles.css`
+
+A name coming from a `DynamicsCrm.DevKit.Config.json` mapping or an explicit
+`--webresource` overrides this default.
 
 ## Supported Web Resource Types
 
@@ -94,181 +127,36 @@ Add a `webresources` section in your `DynamicsCrm.DevKit.Cli.json`:
 | `.svg` | SVG | 11 |
 | `.resx` | RESX | 12 |
 
-## Web Resource Naming Convention
+## Behavior
 
-Web resources are automatically named following Dynamics 365 conventions:
-
-```
-{prefix}_{relativepath}_{filename}
-```
-
-**Examples**:
-- `WebResources/scripts/account.form.js` ? `new_/scripts/account.form.js`
-- `WebResources/css/styles.css` ? `new_/css/styles.css`
-- `WebResources/images/logo.png` ? `new_/images/logo.png`
-
-## Features
-
-### Smart Upload
-- Only uploads changed files (compares file content)
-- Creates new web resources automatically
-- Updates existing web resources
-- Preserves web resource metadata
-
-### Folder Structure Preservation
+- Only uploads changed files (compares content) — creates new or updates
+  existing web resources
 - Maintains folder hierarchy in web resource names
-- Uses `/` as path separator in web resource names
-
-### Multi-Format Support
-- Scripts (JS)
-- Styles (CSS)
-- Pages (HTML)
-- Data (XML, RESX)
-- Images (PNG, JPG, GIF, SVG, ICO)
+- Web resources are uploaded but NOT automatically published — publish in
+  Dynamics 365 (or via `PublishXml`) to make changes visible
 
 ## Examples
 
-### Example 1: Upload All Web Resources
-```cmd
-DynamicsCrm.DevKit.Cli.exe ^
-  /conn:"AuthType=Office365;Url=https://contoso.crm.dynamics.com;Username=admin@contoso.com;Password=pass" ^
-  /json:"DynamicsCrm.DevKit.Cli.json" ^
-  /type:webresources ^
-  /profile:"DEBUG"
+### Example 1: Upload all web resources from a profile
+
+```powershell
+devkit webresource --conn "AuthType=ClientSecret;Url=https://contoso.crm.dynamics.com;ClientId=APP_ID;ClientSecret=SECRET" --json "DynamicsCrm.DevKit.Cli.json" --profile "DEBUG"
 ```
 
-### Example 2: Upload Only JavaScript Files
-```json
-{
-  "webresources": [
-    {
-      "profile": "SCRIPTS",
-      "solution": "MyProject",
-      "prefix": "myproj",
-      "folder": "WebResources",
-      "includefiles": ["*.js"],
-      "excludefiles": ["*.map", "*.min.js"]
-    }
-  ]
-}
+### Example 2: Fast deploy a single file with a Config.json mapping
+
+```powershell
+devkit webresource --conn "..." --file ".\webresources\account.js"
 ```
 
-### Example 3: Upload With SDK Login
-```cmd
-DynamicsCrm.DevKit.Cli.exe ^
-  /sdklogin:"yes" ^
-  /json:"DynamicsCrm.DevKit.Cli.json" ^
-  /type:webresources ^
-  /profile:"DEBUG"
+### Example 3: Download web resources from a solution
+
+```powershell
+devkit webresource --type download --conn "..." --json "DynamicsCrm.DevKit.Cli.json" --profile "DOWNLOAD"
 ```
 
-### Example 4: Multiple Resource Types
-```json
-{
-  "webresources": [
-    {
-    "profile": "ALL",
-   "solution": "MyProject",
-  "prefix": "myproj",
-      "folder": "WebResources",
-      "includefiles": [
-        "*.js",
-  "*.html",
-    "*.css",
-        "*.png",
-        "*.svg"
-      ],
-"excludefiles": [
-        "*.map",
-        "*.ts",
-        "*.scss"
-      ]
-    }
-  ]
-}
-```
+## Related Pages
 
-## Output
-
-The task outputs:
-- ? **CREATED** - New web resources created
-- ? **UPDATED** - Existing web resources updated
-- ?? **DO_NOTHING** - No changes needed
-
-Sample output:
-```
-| ? CREATED new_/scripts/account.form.js
-| ? UPDATED new_/css/styles.css
-| ?? DO_NOTHING new_/images/logo.png
-```
-
-## Folder Structure Example
-
-```
-WebResources/
-??? scripts/
-?   ??? entities/
-?   ?   ??? account.form.js
-?   ?   ??? contact.form.js
-?   ??? common/
-?       ??? utilities.js
-??? css/
-?   ??? styles.css
-??? images/
-    ??? logo.png
-??? icons/
-        ??? custom.svg
-```
-
-Results in:
-- `new_/scripts/entities/account.form.js`
-- `new_/scripts/entities/contact.form.js`
-- `new_/scripts/common/utilities.js`
-- `new_/css/styles.css`
-- `new_/images/logo.png`
-- `new_/images/icons/custom.svg`
-
-## Publishing
-
-**Note**: Web resources are uploaded but NOT automatically published. To publish:
-
-1. **Manual Publishing**: Use Dynamics 365 UI to publish web resources
-2. **PowerShell**: Use Publish-AllXml command
-3. **SDK**: Call PublishAllXml or PublishXml messages
-
-## Common Issues
-
-### Issue: Web resource not found after upload
-**Solution**: Publish the web resources in Dynamics 365
-
-### Issue: File not uploading
-**Solution**: Check file extension is in `includefiles` list and not in `excludefiles`
-
-### Issue: Wrong web resource name
-**Solution**: Verify `prefix` matches your publisher prefix
-
-### Issue: Permission denied
-**Solution**: Ensure user has privileges to create/update web resources
-
-## Best Practices
-
-1. **Use descriptive prefixes** that match your publisher prefix
-2. **Organize files** in logical folder structures
-3. **Exclude source files** like `.ts`, `.scss`, `.map`
-4. **Version control** your web resources
-5. **Test locally** before deploying
-6. **Publish after upload** to make changes visible
-
-## Performance Tips
-
-1. **Use specific file patterns** instead of uploading everything
-2. **Separate profiles** for different resource types
-3. **Exclude build artifacts** and source maps
-
-## Related Tasks
-- [cli-downloadwebresource](cli-downloadwebresource) - Download web resources from Dynamics 365
-
-## See Also
-- [DynamicsCrm.DevKit.Cli](../DynamicsCrm.DevKit.Cli)
-- [Connection Strings](../Connection)
-- [Web Resource Project Template](../WebResource-Project-Template)
+- [cli-downloadwebresource-deprecated](cli-downloadwebresource-deprecated) — deprecated `devkit downloadwebresource` alias
+- [Connection](Connection) — connection strings and auth types
+- [WebResource Project Template](WebResource-Project-Template)

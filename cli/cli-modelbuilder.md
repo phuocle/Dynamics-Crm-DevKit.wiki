@@ -1,35 +1,24 @@
-> **URL**: https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/cli-modelbuilder
+## Purpose
 
-## Overview
-The `modelbuilder` command generates early-bound classes using PAC ModelBuilder.
+`devkit modelbuilder` generates early-bound entity classes by invoking PAC
+CLI's `pac modelbuilder build` under the hood.
 
-## Command Line Syntax
+## Syntax
 
-```cmd
+```powershell
 devkit modelbuilder --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
+
+# modern auth instead of a connection string
+devkit modelbuilder --auth ClientSecret --url https://contoso.crm.dynamics.com --clientid APP_ID --clientsecret SECRET --json "DynamicsCrm.DevKit.Cli.json" --profile "DEFAULT"
 ```
 
-**OR without connection string** (using saved connection from SDK Login):
+## Options
 
-```cmd
-devkit modelbuilder --sdk-login --json "DynamicsCrm.DevKit.Cli.json" --profile "ProfileName"
-```
-
-## Parameters
-
-### Required Parameters
-
-| Parameter | Description | Example |
-|-----------|-------------|---------|
-| `--json` | Path to DynamicsCrm.DevKit.Cli.json file | `--json "DynamicsCrm.DevKit.Cli.json"` |
-| `--profile` | Profile name from json file | `--profile "DEFAULT"` |
-
-### Optional Parameters
-
-| Parameter | Description | Example |
-|-----------|-------------|---------|
-| `--conn` | Dynamics 365 connection string | `--conn "AuthType=ClientSecret;Url=https://yourorg.crm.dynamics.com;..."` |
-| `--sdk-login` | Use SDK login dialog. | `--sdk-login` |
+Every command inherits the shared connection options (`--conn`, `--auth`,
+`--url`, `--clientid`, `--clientsecret`, `--pacprofile`, `--username`,
+`--password`, `--domain`, `--sdk-login`, `--json`, `--profile`) — see
+[CLI-Commands](CLI-Commands) for the full list and the project `.env`
+fallback (`DEVKIT_*` keys, CLI args win per field).
 
 ## JSON Configuration
 
@@ -37,288 +26,81 @@ Add a `modelbuilders` section in your `DynamicsCrm.DevKit.Cli.json`:
 
 ```json
 {
-  "proxytypes": [
+  "modelbuilders": [
     {
       "profile": "DEFAULT",
       "namespace": "Dev.DevKit.ProxyTypes",
       "output": "Dev.DevKit.ProxyTypes\\ProxyTypes.cs",
-      "language": "CS",
-   "generateGlobalOptionSets": "true",
-      "generateActions": "true"
+      "entities": "*"
     }
   ]
 }
 ```
 
-### JSON Properties
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `profile` | string | Yes | Profile identifier |
+| `namespace` | string | Yes | Namespace for generated classes |
+| `output` | string | Yes | Output file path (relative to the current directory) |
+| `entities` | string | No | Entity filter: `*` or `all` (everything) or a comma-separated list |
 
-| Property | Type | Required | Description | Default |
-|----------|------|----------|-------------|---------|
-| `profile` | string | Yes | Profile identifier | - |
-| `namespace` | string | Yes | Namespace for generated classes | - |
-| `output` | string | Yes | Output file path (relative to json) | - |
-| `language` | string | No | Programming language: `"CS"` or `"VB"` | `"CS"` |
-| `generateGlobalOptionSets` | string | No | Generate global option sets: `"true"` or `"false"` | `"true"` |
-| `generateActions` | string | No | Generate custom actions: `"true"` or `"false"` | `"true"` |
+## What the Task Runs
 
-## Features
+The task builds and executes one `pac modelbuilder build` call with:
 
-### Enhanced Code Generation
-Uses DynamicsCrm.DevKit.CrmSvcUtilExtensions for:
-- Clean code formatting
-- Improved naming conventions
-- Additional metadata
-- Better organization
+| Argument | Source |
+|---|---|
+| `/nologo`, `/suppressGeneratedCodeAttribute`, `/emitFieldsClasses` | always |
+| `/generateGlobalOptionSets` | always |
+| `/out:{output}` | `output` |
+| `/namespace:{namespace}` | `namespace` |
+| `/entitynamesfilter:{entities}` | `entities` (comma list becomes `;`-separated) — omitted for `*`/`all` |
 
-### Supports
-- **Entities**: All standard and custom entities
-- **Option Sets**: Local and global option sets
-- **Actions**: Custom actions and workflow messages
-- **Relationships**: 1:N, N:1, N:N relationships
+## Behavior
 
-### Output Format
-Generates a single `.cs` or `.vb` file containing:
-- Entity classes with properties
-- Option set enumerations
-- Relationship properties
-- Action request/response classes
+- Generates a single `.cs` file containing entity classes, option set
+  enumerations, relationship properties, and action request/response classes
+- Version-controls well: the generated file is deterministic per metadata
+- Don't edit generated code — extend with `partial` classes in separate files
 
 ## Examples
 
-### Example 1: Generate C# Proxy Types
-```cmd
-DynamicsCrm.DevKit.Cli.exe ^
-  /conn:"AuthType=Office365;Url=https://contoso.crm.dynamics.com;Username=admin@contoso.com;Password=pass" ^
-  /json:"DynamicsCrm.DevKit.Cli.json" ^
-  /type:proxytypes ^
-  /profile:"DEFAULT"
-```
+### Example 1: All entities
 
-**JSON**:
 ```json
 {
-  "proxytypes": [
+  "modelbuilders": [
     {
       "profile": "DEFAULT",
       "namespace": "MyProject.ProxyTypes",
- "output": "Shared\\ProxyTypes.cs",
-      "language": "CS",
-      "generateGlobalOptionSets": "true",
-"generateActions": "true"
+      "output": "Shared\\ProxyTypes.cs",
+      "entities": "*"
     }
   ]
 }
 ```
 
-### Example 2: Generate Using SDK Login (No Connection String)
-```cmd
-DynamicsCrm.DevKit.Cli.exe ^
-  /sdklogin:"yes" ^
-  /json:"DynamicsCrm.DevKit.Cli.json" ^
-  /type:proxytypes ^
-  /profile:"DEFAULT"
+```powershell
+devkit modelbuilder --conn "..." --json "DynamicsCrm.DevKit.Cli.json" --profile "DEFAULT"
 ```
 
-**Workflow**:
-1. Opens login dialog
-2. Saves connection for current session
-3. Generates proxy types
-4. Connection is cached for subsequent uses
+### Example 2: Selected entities
 
-### Example 3: Generate VB.NET Proxy Types
 ```json
 {
-  "proxytypes": [
+  "modelbuilders": [
     {
-  "profile": "VBNET",
-      "namespace": "MyProject.ProxyTypes",
-      "output": "Shared\\ProxyTypes.vb",
-      "language": "VB",
-      "generateGlobalOptionSets": "true",
-      "generateActions": "true"
-    }
-  ]
-}
-```
-
-### Example 4: Generate Without Global Option Sets
-```json
-{
-  "proxytypes": [
-    {
-    "profile": "MINIMAL",
+      "profile": "MINIMAL",
       "namespace": "MyProject.Entities",
-   "output": "Entities\\EarlyBound.cs",
-      "language": "CS",
-      "generateGlobalOptionSets": "false",
-      "generateActions": "false"
+      "output": "Entities\\EarlyBound.cs",
+      "entities": "account,contact,lead"
     }
   ]
 }
 ```
 
-## Generated Code Structure
+## Related Pages
 
-### Entity Class Example
-```csharp
-namespace Dev.DevKit.ProxyTypes
-{
-    [EntityLogicalName("account")]
-    public partial class Account : Entity
-    {
-        public static class Fields
-        {
-     public const string AccountId = "accountid";
-          public const string Name = "name";
-            public const string PrimaryContactId = "primarycontactid";
-        }
-
-        public Guid AccountId
-        {
- get { return GetAttributeValue<Guid>("accountid"); }
-            set { SetAttributeValue("accountid", value); }
-        }
-
-      public string Name
-      {
-    get { return GetAttributeValue<string>("name"); }
-       set { SetAttributeValue("name", value); }
-        }
-
-        public EntityReference PrimaryContactId
-     {
-            get { return GetAttributeValue<EntityReference>("primarycontactid"); }
-        set { SetAttributeValue("primarycontactid", value); }
-        }
-    }
-}
-```
-
-### Option Set Example
-```csharp
-public enum Account_StatusCode
-{
-    Active = 1,
-    Inactive = 2
-}
-```
-
-### Custom Action Example
-```csharp
-[RequestProxy(typeof(new_CustomActionRequest))]
-[ResponseProxy(typeof(new_CustomActionResponse))]
-public class new_CustomAction
-{
-    // Request and Response properties
-}
-```
-
-## Output
-
-Sample output:
-```
-|
-| ? Generating proxy types...
-| ? Connected to: https://contoso.crm.dynamics.com
-| ? Output: Dev.DevKit.ProxyTypes\ProxyTypes.cs
-| ?? Entities: 150
-| ?? Global Option Sets: 50
-| ?? Actions: 10
-| ? Generation completed successfully
-|
-```
-
-## CrmSvcUtil Extensions
-
-The task uses `DynamicsCrm.DevKit.CrmSvcUtilExtensions.dll` which provides:
-
-### Code Generation Services
-- **INamingService**: Improved naming conventions
-- **ICodeWriterFilterService**: Enhanced entity/attribute filtering
-- **ICodeGenerationService**: Better code organization
-- **ICustomizeCodeDomService**: Custom code DOM modifications
-
-### Benefits
-- Cleaner generated code
-- Better IntelliSense
-- Consistent naming
-- Additional metadata attributes
-
-## Common Issues
-
-### Issue: CrmSvcUtil.exe not found
-**Solution**: Ensure Microsoft.CrmSdk.XrmTooling.CrmConnector.PowerShell is installed via NuGet
-
-### Issue: Connection timeout during generation
-**Solution**: Large metadata may take time. Be patient or filter entities if possible
-
-### Issue: Permission denied
-**Solution**: Ensure user has privileges to read entity metadata
-
-### Issue: File in use error
-**Solution**: Close Visual Studio or any process using the output file
-
-## Performance Tips
-
-1. **Use specific entity lists** if possible (requires custom filtering)
-2. **Generate during off-peak hours** for large organizations
-3. **Disable unused options** (global option sets, actions) if not needed
-4. **Use `/sdklogin`** to avoid typing connection strings repeatedly
-
-## Best Practices
-
-1. **Version control** the generated file
-2. **Don't manually edit** the generated code (use partial classes)
-3. **Regenerate periodically** to stay in sync with metadata changes
-4. **Use partial classes** for custom logic
-
-### Using Partial Classes
-```csharp
-// In a separate file: Account.Custom.cs
-namespace Dev.DevKit.ProxyTypes
-{
-    public partial class Account
-    {
-        // Your custom properties and methods
-        public string FullAddress
- {
- get { return $"{Address1_Line1}, {Address1_City}"; }
-        }
- }
-}
-```
-
-## CI/CD Integration
-
-### Azure DevOps Pipeline Example
-```yaml
-- task: PowerShell@2
-  displayName: 'Generate Proxy Types'
-  inputs:
-    targetType: 'inline'
-    script: |
-  .\DynamicsCrm.DevKit.Cli.exe `
-        /conn:"$(ConnectionString)" `
-        /json:"DynamicsCrm.DevKit.Cli.json" `
-        /type:proxytypes `
-  /profile:"DEFAULT"
-```
-
-### GitHub Actions Example
-```yaml
-- name: Generate Proxy Types
-  run: |
-    .\DynamicsCrm.DevKit.Cli.exe `
-      /conn:"${{ secrets.D365_CONNECTION }}" `
-      /json:"DynamicsCrm.DevKit.Cli.json" `
-      /type:proxytypes `
-      /profile:"DEFAULT"
-```
-
-## Related Tasks
-- [cli-generator](cli-generator) - Generate late-bound classes
-
-## See Also
-- [DynamicsCrm.DevKit.Cli](../DynamicsCrm.DevKit.Cli)
-- [Connection Strings](../Connection)
-- [ProxyTypes Project Template](../ProxyTypes-Project-Template)
+- [cli-generator](cli-generator) — late-bound classes and form/webapi code
+- [cli-proxytype-deprecated](cli-proxytype-deprecated) — deprecated `devkit proxytype` alias
+- [Connection](Connection) — connection strings and auth types
