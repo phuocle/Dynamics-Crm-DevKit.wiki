@@ -8,11 +8,18 @@ Creates a `.resx` resource file for shared strings.
 
 Use this item template to centralize strings used by plugins, custom APIs, workflows, tests, or client scripts.
 
+## Wizard Dialog
+
+| Field | Meaning |
+|---|---|
+| Resource | The base name of the resource file and class. |
+| Language | One of the languages provisioned in the connected environment. The language code becomes part of the file name. |
+
 ## Generated Files
 
 | File | Purpose |
 |---|---|
-| `ResourceString.resx` | .NET resource file for localized or shared text. |
+| `{Resource}.{LanguageCode}.resx` | .NET resource file for the selected language, for example `MyResource.1033.resx`. An order suffix is appended when needed. |
 
 ## When To Use
 

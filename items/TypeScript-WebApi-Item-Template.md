@@ -8,12 +8,18 @@ Generates TypeScript files for Dataverse Web API client code.
 
 Use this item template to add typed Web API client scaffolding to a TypeScript web resource project.
 
+## Wizard Dialog
+
+| Field | Meaning |
+|---|---|
+| Entity | Entities loaded from the connected environment, ordered by logical name. The selected entity schema name becomes the file name. |
+
 ## Generated Files
 
 | File | Purpose |
 |---|---|
-| `TypeScript.webapi.ts` | Typed Web API helper scaffold. |
-| `TypeScript.ts` | Main TypeScript implementation file. |
+| `{Entity}.webapi.ts` | Typed Web API helper scaffold. |
+| `{Entity}.ts` | Main TypeScript implementation file. |
 
 ## When To Use
 
@@ -24,4 +30,5 @@ Use this item template to add typed Web API client scaffolding to a TypeScript w
 ## Related
 
 - [WebResource TypeScript Project Template](WebResource-TypeScript-Project-Template)
+- [JavaScript WebApi Item Template](JavaScript-WebApi-Item-Template)
 - [CLI generator command](cli-generator)

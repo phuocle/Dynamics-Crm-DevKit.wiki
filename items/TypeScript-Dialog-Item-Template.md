@@ -8,12 +8,18 @@ Generates TypeScript files for a Dataverse dialog web resource.
 
 Use this item template to build dialog web resources with TypeScript and typed dialog helper interfaces.
 
+## Wizard Dialog
+
+| Field | Meaning |
+|---|---|
+| Dialog | Dialog forms defined in the connected environment. The selected dialog form name becomes the file name. |
+
 ## Generated Files
 
 | File | Purpose |
 |---|---|
-| `TypeScript.dialog.ts` | Dialog-specific TypeScript scaffold. |
-| `TypeScript.ts` | Main TypeScript implementation file. |
+| `{Dialog}.dialog.ts` | Dialog-specific TypeScript scaffold. |
+| `{Dialog}.ts` | Main TypeScript implementation file. |
 
 ## When To Use
 

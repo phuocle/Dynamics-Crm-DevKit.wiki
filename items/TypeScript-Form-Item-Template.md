@@ -8,12 +8,18 @@ Generates TypeScript files for a Dataverse model-driven app form.
 
 Use this item template when form scripting should be written in TypeScript. It creates a typed form scaffold that works with the TypeScript WebResource project and generated Dataverse form definitions.
 
+## Wizard Dialog
+
+| Field | Meaning |
+|---|---|
+| Entity | Entities loaded from the connected environment, ordered by logical name. The selected entity schema name becomes the file name. |
+
 ## Generated Files
 
 | File | Purpose |
 |---|---|
-| `TypeScript.form.ts` | Typed form helper scaffold. |
-| `TypeScript.ts` | Main TypeScript implementation file. |
+| `{Entity}.form.ts` | Typed form helper scaffold. |
+| `{Entity}.ts` | Main TypeScript implementation file. |
 
 ## When To Use
 
