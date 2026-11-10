@@ -46,7 +46,7 @@ Connection options: `--auth` (`Interactive`, `DeviceCode`, `ClientSecret`,
 
 ## MCP Client Configuration Examples
 
-Use a client-specific instance name so Task Manager and MCP diagnostics can
+Use a client-specific instance name so logs and MCP clients can
 identify which AI client started the process:
 
 ```text
@@ -54,12 +54,16 @@ Claude      : devkit mcp devkit-claude        (.mcp.json)
 Codex       : devkit mcp devkit-codex         (.codex/config.toml)
 Copilot     : devkit mcp devkit-copilot       (.vscode/mcp.json)
 Antigravity : devkit mcp devkit-antigravity   (.agents/mcp_config.json)
+ZCode       : devkit mcp devkit-zcode         (.zcode/config.json)
 ```
 
-Tracked examples in the repo: `.mcp.json.example`, `.codex/config.toml.example`,
-`.vscode/mcp.json.example`, `.agents/mcp_config.json.example` — copy one to
-the real local config file. Run `devkit mcp --setup-guide` for the complete
-guide with JSON snippets.
+Antigravity also supports plugin-provided MCP configuration at
+`.agents/plugins/<plugin>/mcp_config.json` when the plugin is enabled.
+The user-level MCP configuration is `~/.gemini/config/mcp_config.json`. Choose one
+location for the server and set its `cwd` to the workspace if needed for `.env`
+discovery. The setup guide includes a recommended 10-minute client timeout for
+Claude Code, Codex, Antigravity and ZCode; VS Code support depends on the agent.
+Run `devkit mcp --setup-guide` for configuration snippets.
 
 ## Related Pages
 
