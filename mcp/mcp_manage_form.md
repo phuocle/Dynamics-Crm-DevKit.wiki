@@ -12,10 +12,12 @@
 ## MCP Tool Description (Exact)
 
 ```text
-Manage form definitions (systemform) for a Dataverse entity. Actions: 'list', 'detail' (read-only) | 'update', 'rename', 'undo' (mutations — require System Administrator).
+Manage Dataverse entity forms and system dashboards (systemform). Actions: 'list', 'detail' (read-only) | 'create', 'update', 'rename', 'undo' (mutations — require System Administrator).
 
 WHEN TO USE:
 - List or inspect forms of an entity (list, detail) before editing
+- Create a Quick Create form with action='create', form_type=7, form_name, and FormXML from the source form's detail result or a file
+- Create a system dashboard with form_type=0, form_name, and formxml. For dashboard detail, update, or undo, pass form_id. Omit entity_name for dashboards.
 - Apply form operations via action=update (recommended: operations JSON) or raw formxml (advanced/undo)
 - Rename a form, or restore a form from a .formxml backup (undo) — the result's backupPath points to the pre-change backup; pass it as formxml to action='undo' to restore
 
@@ -28,14 +30,15 @@ RELATED TOOLS:
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `action` | `string` | No | `""` | 'list', 'detail', 'update', 'rename', 'undo'. |
-| `entity_name` | `string` | No | `""` | Entity Display Name or logical name (Display Name is resolved first; e.g. 'Account' or 'account'). |
+| `action` | `string` | No | `""` | 'list', 'detail', 'create', 'update', 'rename', 'undo'. |
+| `entity_name` | `string` | No | `""` | Entity display or logical name, e.g. 'Account' or 'account'. Omit for system dashboard create/detail/update/undo. |
 | `form_id` | `string` | No | `""` | Form GUID. Required for update/rename/undo. For detail, provide form_id or a form_name filter; use the GUID when name matches are ambiguous. |
-| `form_name` | `string` | No | `""` | list/detail: name contains filter; one match returns detail. In detail, ignored if form_id is set. rename: new form name; form_id identifies the form. |
-| `form_type` | `integer` | No | `0` | 2=Main, 4=Preview, 5=Mobile, 6=QuickView, 7=QuickCreate, 8=Dialog, 11=MainInteractive, 12=Card. 0 or omit = all types. |
+| `form_name` | `string` | No | `""` | New name for create/rename. Name filter for entity list/detail. |
+| `form_type` | `integer` | No | `0` | Create uses 0 for a system dashboard or 7 for Quick Create. For entity list/detail, 0 includes all entity form types. |
 | `include_formxml` | `boolean` | No | `false` | List mode only — include formxml in each entry. Detail always includes formxml. |
-| `formxml` | `string` | No | `""` | update (advanced) / undo: raw FormXML string or backup file path (.formxml). Auto-detects. Use 'operations' for the recommended flow. |
-| `operations` | `string` | No | `""` | update (recommended): string containing a JSON array of operations. Each object uses action for the operation family (e.g. manage_tab) and manage_action for its verb (e.g. add). Read docs://instructions_for_formxml for fields and examples; serialize the array once. |
+| `formxml` | `string` | No | `""` | Raw FormXML or a file path for create/update. Required for dashboards. For undo, use the backupPath from update. |
+| `operations` | `string` | No | `""` | Entity-form update only. Pass a serialized JSON array of operations. |
+| `solution_name` | `string` | No | `""` | Optional solution unique or display name for system dashboard create/update. |
 
 ## Input Schema
 
@@ -44,12 +47,12 @@ RELATED TOOLS:
   "type": "object",
   "properties": {
     "action": {
-      "description": "'list', 'detail', 'update', 'rename', 'undo'.",
+      "description": "'list', 'detail', 'create', 'update', 'rename', 'undo'.",
       "type": "string",
       "default": ""
     },
     "entity_name": {
-      "description": "Entity Display Name or logical name (Display Name is resolved first; e.g. 'Account' or 'account').",
+      "description": "Entity display or logical name, e.g. 'Account' or 'account'. Omit for system dashboard create/detail/update/undo.",
       "type": "string",
       "default": ""
     },
@@ -59,12 +62,12 @@ RELATED TOOLS:
       "default": ""
     },
     "form_name": {
-      "description": "list/detail: name contains filter; one match returns detail. In detail, ignored if form_id is set. rename: new form name; form_id identifies the form.",
+      "description": "create/rename: new form name. list/detail: name contains filter; one match returns detail. In detail, ignored if form_id is set.",
       "type": "string",
       "default": ""
     },
     "form_type": {
-      "description": "2=Main, 4=Preview, 5=Mobile, 6=QuickView, 7=QuickCreate, 8=Dialog, 11=MainInteractive, 12=Card. 0 or omit = all types.",
+      "description": "create: 0=Dashboard (omit entity_name), 7=QuickCreate (requires entity_name). Entity list/detail: 0 or omit for all types, 2=Main, 4=Preview, 5=Mobile, 6=QuickView, 7=QuickCreate, 8=Dialog, 11=MainInteractive, 12=Card.",
       "type": "integer",
       "default": 0
     },
@@ -74,12 +77,17 @@ RELATED TOOLS:
       "default": false
     },
     "formxml": {
-      "description": "update (advanced) / undo: raw FormXML string or backup file path (.formxml). Auto-detects. Use 'operations' for the recommended flow.",
+      "description": "Raw FormXML or a file path for create/update. Required for dashboards. For undo, use the backupPath from update.",
       "type": "string",
       "default": ""
     },
     "operations": {
-      "description": "update (recommended): string containing a JSON array of operations. Each object uses action for the operation family (e.g. manage_tab) and manage_action for its verb (e.g. add). Read docs://instructions_for_formxml for fields and examples; serialize the array once.",
+      "description": "Entity-form update only: serialized JSON operation array. Each object uses action for the family and manage_action for its verb. See docs://instructions_for_formxml.",
+      "type": "string",
+      "default": ""
+    },
+    "solution_name": {
+      "description": "Optional solution unique or display name for system dashboard create/update.",
       "type": "string",
       "default": ""
     }
@@ -100,15 +108,17 @@ RELATED TOOLS:
 - Apply structured form operations — add, remove, or reorder tabs, sections, and fields — via `action='update'` with an `operations` JSON array (the recommended flow).
 - Replace raw FormXML directly (`formxml` parameter, advanced) or restore a form from the `.formxml` backup returned by a previous mutation (`action='undo'`).
 - Rename a form safely with a pre-change backup and automatic publish.
+- Use `form_type=0` and omit `entity_name` to create a system dashboard with `form_name` and `formxml`. Use the returned `formId` for `detail`, `update`, or `undo`. See `docs://instructions_for_formxml` for an example.
 
 ## Notes
 
-- Mutations (`update`/`rename`/`undo`) require the System Administrator role — other users are rejected early with their current roles listed; `list`/`detail` are open to everyone.
+- Mutations (`create`/`update`/`rename`/`undo`) require the System Administrator role. Read-only `list` and `detail` are open to everyone.
 - `update` accepts either `operations` or `formxml`, never both; the modified FormXML is always XSD-validated (no bypass) and validation errors block the change with `status: "blocked_validation"`.
-- Every mutation snapshots the pre-change FormXML to a `.formxml` backup and returns its path as `backupPath`; `undo` reads that file (raw XML or the JSON backup envelope), re-validates, restores, and publishes.
+- Update and rename save a JSON backup envelope and return its path as `backupPath`. Undo revalidates, restores, and publishes the FormXML.
+- Dashboard create and update validate FormXML and publish by dashboard GUID. Supply `solution_name` to add the system dashboard to a solution and check `isAddToSolution` in the result.
 - `update` and `rename` publish the entity automatically; when Dataverse rejects the publish the result reports `updated_publish_failed`/`renamed_publish_failed` with `published: false`.
 - Name-based `detail` with multiple matches returns the candidates (`status: "ambiguous"`) — pass `form_id` to disambiguate; detail also verifies the form belongs to the requested entity.
-- Dry-run is supported for `update`/`rename`/`undo` (`[DryRun]` without mutating or writing the backup).
+- Dry-run is supported for `create`/`update`/`rename`/`undo` (`[DryRun]` without mutating or writing the backup).
 
 ## Example
 

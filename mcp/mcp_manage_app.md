@@ -38,7 +38,7 @@ RELATED TOOLS:
 | `unique_name` | `string` | No | `""` | Optional for create. The solution publisher prefix is always prepended (e.g. 'MyApp' with solution all_in_one becomes 'all_MyApp'). If empty, derived from display_name. |
 | `description` | `string` | No | `""` | Optional for create/update. |
 | `icon_webresource` | `string` | No | `""` | Optional app icon web resource name or GUID. |
-| `operations` | `string` | No | `""` | update_navigation: JSON array serialized as a string; read docs://instructions_for_manage_app for the operation contract and examples. undo: .app.json backup file path from result.backupPath. |
+| `operations` | `string` | No | `""` | update_navigation accepts a JSON array serialized as a string. Item targets are `entity`, `url`, `dashboard_id` (`default_dashboard`), or `webresource`. Undo accepts the .app.json backup path. |
 | `max_records` | `integer` | No | `100` | list only. 1-500. |
 
 ## Input Schema
@@ -88,7 +88,7 @@ RELATED TOOLS:
       "default": ""
     },
     "operations": {
-      "description": "update_navigation: JSON array serialized as a string; read docs://instructions_for_manage_app for the operation contract and examples. undo: .app.json backup file path from result.backupPath.",
+      "description": "update_navigation: JSON array serialized as a string. add_item/update_item targets: entity, url, dashboard_id (alias default_dashboard), or webresource. See docs://instructions_for_manage_app for examples. undo: .app.json backup file path from result.backupPath.",
       "type": "string",
       "default": ""
     },
@@ -112,6 +112,7 @@ RELATED TOOLS:
 - List or inspect model-driven apps, including the sitemap navigation tree and the app's components, before making changes.
 - Create a new model-driven app inside a solution — a starter sitemap plus account components are generated, XSD-validated, and published automatically.
 - Edit app navigation with app-scoped operations (areas, groups, subareas) via `action='update_navigation'` instead of editing sitemap XML by hand.
+- Add or update a table, URL, system dashboard, or web resource item. See `docs://instructions_for_manage_app` for request examples.
 - Update app metadata (display name, description, icon) or run `action='validate'` to review validation errors and warnings without changing anything.
 - Roll back a navigation or metadata change by passing the returned `backupPath` (.app.json snapshot) to `action='undo'`.
 
@@ -120,7 +121,7 @@ RELATED TOOLS:
 - Apps are resolved by Display Name first, then unique name/GUID; ambiguous Display Names return the candidate list instead of guessing.
 - `create`, `update`, and `update_navigation` auto-publish the app module; `list`, `detail`, and `validate` never publish.
 - `update` and `update_navigation` snapshot the pre-change state to a `.app.json` backup and return its path as `backupPath`; `undo` validates the backup file kind and re-validates the backup sitemap against the XSD before restoring, then publishes and writes a fresh snapshot of the state being replaced.
-- `update_navigation` applies operations in memory first: entity-name resolution failures, entity component validation failures, or sitemap XSD errors block the update (`blocked_*` status, nothing mutated). When every operation is already satisfied the status is `no_changes` and the sitemap update and publish are skipped.
+- `update_navigation` validates targets and SiteMap XML before writing. Dashboards are associated with the app as needed. Web resources use the SiteMap dependency and are also added as app components where type `61` is available. When navigation and the requested components are already present, the status is `no_changes` and publish is skipped.
 - `create` requires `solution_name` + `display_name`; the unique name is prefixed with the solution publisher prefix (capped at 40 chars) and must not already exist.
 - All mutating actions support dry-run (`[DryRun]` "Would ..." with the plan); invalid actions return the full valid-values list in the `[Hint]`.
 
