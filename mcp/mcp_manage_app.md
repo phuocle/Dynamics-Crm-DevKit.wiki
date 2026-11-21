@@ -88,7 +88,7 @@ RELATED TOOLS:
       "default": ""
     },
     "operations": {
-      "description": "update_navigation: JSON array serialized as a string. add_item/update_item targets: entity, url, dashboard_id (alias default_dashboard), or webresource. Dashboard and WebResource items accept icon (SVG web resource name or $webresource: reference). See docs://instructions_for_manage_app for examples. undo: .app.json backup file path from result.backupPath.",
+      "description": "update_navigation: JSON array serialized as a string. add_item/update_item targets: entity, url, dashboard_id (alias default_dashboard), or webresource. Dashboard and WebResource items accept icon (SVG web resource name, $webresource: reference, or /WebResources/ path). See docs://instructions_for_manage_app for examples. undo: .app.json backup file path from result.backupPath.",
       "type": "string",
       "default": ""
     },
@@ -114,16 +114,18 @@ RELATED TOOLS:
 - Edit app navigation with app-scoped operations (areas, groups, subareas) via `action='update_navigation'` instead of editing sitemap XML by hand.
 - Add or update a table, URL, system dashboard, or web resource item. See `docs://instructions_for_manage_app` for request examples.
 - Dashboard items use `Url="/workplace/home_dashboards.aspx"` and an unbraced GUID in `DefaultDashboard`. To repair a previous Dashboard entry, run `update_item` with its existing `dashboard_id`.
-- Set a Dashboard or WebResource item's navigation icon with `add_item` or `update_item` by passing `icon: "ab_/icons/dashboard.svg"` or its `$webresource:` reference. The SVG web resource must already exist.
+- Set a Dashboard or WebResource item's navigation icon with `add_item` or `update_item` by passing the name of an existing SVG web resource, its `$webresource:` reference, or its `/WebResources/` path. Both `VectorIcon` and `Icon` store the `/WebResources/` path. App detail prefers `VectorIcon` and falls back to `Icon`.
 - Update app metadata (display name, description, icon) or run `action='validate'` to review validation errors and warnings without changing anything.
 - Roll back a navigation or metadata change by passing the returned `backupPath` (.app.json snapshot) to `action='undo'`.
 
 ## Notes
 
 - Apps are resolved by Display Name first, then unique name/GUID; ambiguous Display Names return the candidate list instead of guessing.
-- `create`, `update`, and `update_navigation` auto-publish the app module; `list`, `detail`, and `validate` never publish.
+- `create`, `update`, `update_navigation`, and `undo` attempt to publish after saving. `published: true` confirms that publish succeeded. If publish fails after saving, the response includes `published: false`, a status ending in `_publish_failed`, and a `nextStep` for retrying publish.
+- `list`, `detail`, and `validate` omit `published` because these actions do not check the app's publication state.
 - `update` and `update_navigation` snapshot the pre-change state to a `.app.json` backup and return its path as `backupPath`; `undo` validates the backup file kind and re-validates the backup sitemap against the XSD before restoring, then publishes and writes a fresh snapshot of the state being replaced.
 - `update_navigation` validates targets and SiteMap XML before writing. Dashboards are associated with the app as needed. Web resources use the SiteMap dependency and are also added as app components where type `61` is available. When navigation and the requested components are already present, the status is `no_changes` and publish is skipped.
+- `update_navigation` sends the app and SiteMap IDs in one `PublishXml` request. An SVG referenced as a navigation icon requires no additional app component.
 - `create` requires `solution_name` + `display_name`; the unique name is prefixed with the solution publisher prefix (capped at 40 chars) and must not already exist.
 - All mutating actions support dry-run (`[DryRun]` "Would ..." with the plan); invalid actions return the full valid-values list in the `[Hint]`.
 
