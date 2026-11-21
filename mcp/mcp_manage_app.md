@@ -38,7 +38,7 @@ RELATED TOOLS:
 | `unique_name` | `string` | No | `""` | Optional for create. The solution publisher prefix is always prepended (e.g. 'MyApp' with solution all_in_one becomes 'all_MyApp'). If empty, derived from display_name. |
 | `description` | `string` | No | `""` | Optional for create/update. |
 | `icon_webresource` | `string` | No | `""` | Optional app icon web resource name or GUID. |
-| `operations` | `string` | No | `""` | update_navigation accepts a JSON array serialized as a string. Item targets are `entity`, `url`, `dashboard_id` (`default_dashboard`), or `webresource`. Undo accepts the .app.json backup path. |
+| `operations` | `string` | No | `""` | update_navigation accepts a JSON array serialized as a string. Item targets are `entity`, `url`, `dashboard_id` (`default_dashboard`), or `webresource`. Dashboard items accept an SVG web resource as `icon`. Undo accepts the .app.json backup path. |
 | `max_records` | `integer` | No | `100` | list only. 1-500. |
 
 ## Input Schema
@@ -88,7 +88,7 @@ RELATED TOOLS:
       "default": ""
     },
     "operations": {
-      "description": "update_navigation: JSON array serialized as a string. add_item/update_item targets: entity, url, dashboard_id (alias default_dashboard), or webresource. See docs://instructions_for_manage_app for examples. undo: .app.json backup file path from result.backupPath.",
+      "description": "update_navigation: JSON array serialized as a string. add_item/update_item targets: entity, url, dashboard_id (alias default_dashboard), or webresource. Dashboard items accept icon (SVG web resource name or $webresource: reference). See docs://instructions_for_manage_app for examples. undo: .app.json backup file path from result.backupPath.",
       "type": "string",
       "default": ""
     },
@@ -113,6 +113,8 @@ RELATED TOOLS:
 - Create a new model-driven app inside a solution — a starter sitemap plus account components are generated, XSD-validated, and published automatically.
 - Edit app navigation with app-scoped operations (areas, groups, subareas) via `action='update_navigation'` instead of editing sitemap XML by hand.
 - Add or update a table, URL, system dashboard, or web resource item. See `docs://instructions_for_manage_app` for request examples.
+- Dashboard items use `Url="/workplace/home_dashboards.aspx"` and an unbraced GUID in `DefaultDashboard`. To repair a previous Dashboard entry, run `update_item` with its existing `dashboard_id`.
+- Set a Dashboard item's navigation icon with `add_item` or `update_item` by passing `icon: "ab_/icons/dashboard.svg"` or its `$webresource:` reference. The SVG web resource must already exist.
 - Update app metadata (display name, description, icon) or run `action='validate'` to review validation errors and warnings without changing anything.
 - Roll back a navigation or metadata change by passing the returned `backupPath` (.app.json snapshot) to `action='undo'`.
 
