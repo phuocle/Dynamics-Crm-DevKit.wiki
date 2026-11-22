@@ -12,15 +12,15 @@
 ## MCP Tool Description (Exact)
 
 ```text
-Bogus-generated demo data for an entity → JSON file at {workspace}/.devkit/generate_demo_data/{entity}/ (workspace auto-resolved from MCP roots or server cwd) → pipe to create_records. from_date/to_date REQUIRED (ISO 8601, ask user, never infer). Auto-selects creatable fields with smart mapping (email→Email, telephone→Phone…) and overriddencreatedon. Lookups: real GUIDs auto-fetched; polymorphic uses 'field@entity'.
+Bogus-generated demo data for an entity → JSON file at {workspace}/.devkit/generate_demo_data/{entity}/ (workspace auto-resolved from MCP roots or server cwd) → pipe to upsert_records. from_date/to_date REQUIRED (ISO 8601, ask user, never infer). Auto-selects creatable fields with smart mapping (email→Email, telephone→Phone…) and overriddencreatedon. Lookups: real GUIDs auto-fetched; polymorphic uses 'field@entity'.
 
 WHEN TO USE:
-- Generate demo/test data for an entity → pipe to create_records
+- Generate demo/test data for an entity → pipe to upsert_records
 - Reproducible runs (fix seed); rotate lookups/enums via field_overrides 'in'
 - Pin specific FK values across all rows via field_overrides 'eq'
 
 RELATED TOOLS:
-- create_records → import generated JSON into Dataverse
+- upsert_records → import generated JSON into Dataverse
 - get_tables → discover entity fields before generating
 ```
 
@@ -89,7 +89,7 @@ This tool does not require any MCP resources.
 
 ## When To Use
 
-- Produce realistic Bogus-based demo/test rows for an entity and pipe the generated `.demo.json` into `create_records`.
+- Produce realistic Bogus-based demo/test rows for an entity and pipe the generated `.demo.json` into `upsert_records`.
 - Build a reproducible dataset by fixing `seed`, or vary generated values per row with `field_overrides` (`in`, `eq`, `startswith`, `endswith`, `contains`, `regex`).
 - Generate records inside a date window — `overriddencreatedon` is filled from `from_date`/`to_date` — for timeline or chart testing.
 - Pin specific FK values across all rows (`operator: "eq"`) or rotate lookups/enums per row (`operator: "in"`).
@@ -97,7 +97,7 @@ This tool does not require any MCP resources.
 ## Notes
 
 - `from_date` and `to_date` are mandatory and must never be inferred — ask the user; `to_date` must be >= `from_date` (ISO 8601).
-- Nothing is written to Dataverse: the payload is saved to `{workspace}/.devkit/generate_demo_data/{entity}/{timestamp}.demo.json` (a `-2` suffix avoids overwrites); import happens via `create_records`.
+- Nothing is written to Dataverse: the payload is saved to `{workspace}/.devkit/generate_demo_data/{entity}/{timestamp}.demo.json` (a `-2` suffix avoids overwrites); import happens via `upsert_records`.
 - `count` is clamped to 1-500; for larger volumes call repeatedly (each run writes a new file) and import in batches.
 - Auto-selection picks creatable fields only, skipping system/unsupported fields, with smart mapping (email → Email, telephone → Phone, money, names...); `ownerid` is included for user-owned entities when creatable.
 - Lookups are filled with real GUIDs sampled from active target records (pool of up to 100 per target); polymorphic fields use `field@entity` keys; targets with no active records are skipped with a warning.
@@ -117,10 +117,10 @@ This tool does not require any MCP resources.
 
 ## Output
 
-Success returns structured JSON (`GenerateDemoDataResult`) with `entity`, `count`, `recordsGenerated`, `fieldsGenerated`, `fieldList`, `filePath` (the `.demo.json` to pipe into `create_records`), `seed`, `overridesApplied`, `lookupsSampled`, and `warnings[]`; the summary is `[Success] Generated N '<entity>' records — payload written (see filePath).` Generation warnings yield a `[Partial]` result. Errors return `[Error]` with a `[Hint]` for missing dates, `to_date` before `from_date`, `count` over 500, invalid `field_overrides` operators, or unresolvable entity names.
+Success returns structured JSON (`GenerateDemoDataResult`) with `entity`, `count`, `recordsGenerated`, `fieldsGenerated`, `fieldList`, `filePath` (the `.demo.json` to pipe into `upsert_records`), `seed`, `overridesApplied`, `lookupsSampled`, and `warnings[]`; the summary is `[Success] Generated N '<entity>' records — payload written (see filePath).` Generation warnings yield a `[Partial]` result. Errors return `[Error]` with a `[Hint]` for missing dates, `to_date` before `from_date`, `count` over 500, invalid `field_overrides` operators, or unresolvable entity names.
 
 ## Prompt Examples
 
 - "Show me how to use `generate_demo_data` to create 50 opportunity records for testing a pipeline dashboard."
-- "Use `generate_demo_data` to build a reproducible contact dataset, then import it with create_records."
+- "Use `generate_demo_data` to build a reproducible contact dataset, then import it with upsert_records."
 - "Check the warnings returned by `generate_demo_data` for the case entity and summarize what I should do next."

@@ -25,7 +25,7 @@ For field value formats, lookup targets and delete considerations, read docs://d
 RELATED TOOLS:
 - get_tables → entity/attribute names before building fields_json
 - execute_fetchxml → find lookup GUIDs and record_id
-- create_records → bulk create multiple records
+- upsert_records → bulk create or update multiple records
 - execute_webapi → raw OData JSON/annotations
 ```
 
@@ -113,7 +113,7 @@ RELATED TOOLS:
 - Dry-run mode: create/update/delete/associate/disassociate all return a `[DryRun]` summary (`status: "not_executed"`) without touching Dataverse.
 - Entity and related-entity names resolve Display Name first, then logical name; ambiguous `fields_json` keys (e.g. two fields with the same display name) return candidate matches — re-call with the logical name.
 - Record changes are live immediately — no publish is needed for data operations.
-- For bulk creation of many records, use `create_records` instead; this tool is one record per call.
+- For bulk creation or updates of many records, use `upsert_records` instead; this tool is one record per call.
 
 ## Example
 

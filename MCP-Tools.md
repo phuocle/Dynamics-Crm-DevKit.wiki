@@ -18,7 +18,6 @@ Tool | Category | Estimated Tokens | Notes
 `read_instruction` | readonly | ~485 tokens | [Read instruction and schema resource content](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_read_instruction)
 `search_records` | readonly | ~976 tokens | [Search records by keyword or check Relevance Search status](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_search_records)
 `whoami` | readonly | ~481 tokens | [Get current user and environment info](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_whoami)
-`create_records` | mutation | ~789 tokens | [Create multiple records in parallel](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_create_records)
 `execute_webapi` | mutation | ~538 tokens | [Execute a raw Web API request](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_execute_webapi)
 `generate_demo_data` | mutation | ~754 tokens | [Generate demo data for an entity](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_generate_demo_data)
 `manage_app` | mutation | ~1154 tokens | [Manage model-driven apps](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_app)
@@ -40,3 +39,4 @@ Tool | Category | Estimated Tokens | Notes
 `manage_view` | mutation | ~1250 tokens | [Manage entity views](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_view)
 `manage_webresource` | mutation | ~878 tokens | [Manage web resources](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_webresource)
 `publish_customizations` | mutation | ~541 tokens | [Publish customizations to make changes visible](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_publish_customizations)
+`upsert_records` | mutation | ~789 tokens | [Create or update multiple records in parallel](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_upsert_records)
