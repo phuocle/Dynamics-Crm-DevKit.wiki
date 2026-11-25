@@ -17,6 +17,7 @@ The current JSON model supports these root sections:
 | `downloadreports` | `devkit report --type download` | Active |
 | `uploadreports` | `devkit report --type upload` | Active |
 | `datasources` | `devkit server --type datasources` | Active |
+| `customTemplates` | Named T4 templates for supported item types, including DataverseTest | Active |
 | `plugins` | `devkit plugin` or `devkit server --type plugins` | Compatibility |
 | `workflows` | `devkit workflow` or `devkit server --type workflows` | Compatibility |
 | `dataproviders` | `devkit dataprovider` or `devkit server --type dataproviders` | Compatibility |
@@ -371,6 +372,10 @@ Fields:
   ]
 }
 ```
+
+## DataverseTest custom templates
+
+An entry in `customTemplates` uses `type: "DataverseTest"`, a `title`, and a DevKit-compressed T4 `body`. Use the title with `devkit new-item --type DataverseTest --template` or select it from the template dropdown in Visual Studio. [DataverseTest T4](CSharp-Dataverse-Test-Item-Template#custom-t4)
 
 ## Related Pages
 

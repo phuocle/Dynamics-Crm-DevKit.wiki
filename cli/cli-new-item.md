@@ -17,6 +17,9 @@ devkit new-item --type LateBound --entity Account --project "Contoso.Shared"
 
 # plugin step
 devkit new-item --type Plugin --entity Account --message Update --stage PreOperation --name "PreAccountUpdate" --project "Contoso.Server"
+
+# test an existing DevKit Server class
+devkit new-item --type DataverseTest --project Contoso.Tests --test-target Contoso.Server.OnUpdate
 ```
 
 ## Options
@@ -32,19 +35,17 @@ devkit new-item --type Plugin --entity Account --message Update --stage PreOpera
 | `--execution` | Execution mode: `Synchronous` or `Asynchronous`. | `--execution Synchronous` |
 | `--order` | Execution order (default 1). | `--order 1` |
 | `--template` | T4 template title from `DynamicsCrm.DevKit.Cli.json` (default: `Default`). | `--template Default` |
-| `--t4` | Path to a custom plugin `.tt` T4 file (default: built-in). | `--t4 "Custom.tt"` |
+| `--t4` | Path to a custom `.tt` file for supported item types. | `--t4 "Custom.tt"` |
 | `--datasource` | Data source logical name (DataProvider item). | `--datasource "MyDataSource"` |
-| `--test-target` | Full class name of the plugin/workflow to test (Test item). | `--test-target "Contoso.Server.PreAccountUpdate"` |
+| `--test-target` | Full class name of the server component to test for `Test` or `DataverseTest`. | `--test-target Contoso.Server.OnUpdate` |
 | `--language` | Language code (LCID) for ResourceString items (e.g. `1033`). | `--language 1033` |
 | `--namespace` | Explicit namespace override for item templates. | `--namespace "Contoso.Shared.Entities"` |
 | `--project` | The project the item scaffolds into. Required. | `--project "Contoso.Shared"` |
 | `--out` | Output directory (default: the project directory). | `--out "Entities"` |
-| `--force` | Overwrite existing user files. | `--force` |
 
 ## Connection
 
-Unlike `devkit new-project`, adding an item always connects to Dataverse
-first. Connection priority follows the shared command base: explicit
+Item creation connects to Dataverse first. The `list` command displays the catalog without a connection. Connection priority follows the shared command base: explicit
 arguments (`--auth`/`--url`/... or `--conn`) first, then the project `.env`
 (`DEVKIT_*` keys — see [CLI-Commands](CLI-Commands)). A `.env`-only connection
 behaves like the wizard's `UseProjectEnvironment` connections: the generated
@@ -70,12 +71,15 @@ redirected or `--plain` runs fail with clear errors instead.
 | 9 | `Test` | yes | Unit test class for a plugin/workflow (T4-generated) |
 | 10 | `UiTest` | no | UI test class (Selenium, T4-generated) |
 | 11 | `ResourceString` | yes | Entity resource strings (`{Entity}.{LanguageCode}.resx`) |
-| 13 | `BatFile` | no | Utility files (deploy bats, devkit.js/.d.ts, plugin managed identity) |
-| 14 | `TsForm` | yes | Form TypeScript for an entity (`{Entity}.ts` + `{Entity}.form.ts`) |
-| 15 | `TsWebApi` | yes | WebApi TypeScript for an entity (`{Entity}.webapi.ts`) |
-| 16 | `TsDialog` | yes | Dialog TypeScript for a dialog (`{Dialog}.ts` + `{Dialog}.dialog.ts`) |
-| 17 | `JsDialog` | yes | Dialog JavaScript for a dialog (`{Dialog}.js` + `{Dialog}.dialog.js` + `{Dialog}.dialog.d.ts`) |
-| 18 | `Report` | yes | SSRS report file from ReportTemplate.rdl with a FetchXml dataset |
+| 12 | `BatFile` | no | Utility files (deploy bats, devkit.js/.d.ts, plugin managed identity) |
+| 13 | `TsForm` | yes | Form TypeScript for an entity (`{Entity}.ts` + `{Entity}.form.ts`) |
+| 14 | `TsWebApi` | yes | WebApi TypeScript for an entity (`{Entity}.webapi.ts`) |
+| 15 | `TsDialog` | yes | Dialog TypeScript for a dialog (`{Dialog}.ts` + `{Dialog}.dialog.ts`) |
+| 16 | `JsDialog` | yes | Dialog JavaScript for a dialog (`{Dialog}.js` + `{Dialog}.dialog.js` + `{Dialog}.dialog.d.ts`) |
+| 17 | `Report` | yes | SSRS report file from ReportTemplate.rdl with a FetchXml dataset |
+| 18 | `DataverseTest` | no | Test class generated from a Server component referenced by a DataverseTest project |
+
+The Connection column indicates whether the template needs Dataverse metadata. The CLI connects before every item creation. `DataverseTest` discovers target types from project references on disk. Use a `DataverseTest` project as the destination. [C# Dataverse Test Item Template](CSharp-Dataverse-Test-Item-Template)
 
 ## Related Pages
 

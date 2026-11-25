@@ -10,8 +10,8 @@
 | `modelbuilder` | Current | Generate early-bound classes through PAC ModelBuilder. | [cli-modelbuilder](cli-modelbuilder) |
 | `solution` | Current | Extract or pack Dataverse solutions through PAC CLI. | [cli-solution](cli-solution) |
 | `report` | Current | Report operations selected by `--type`: `dataset` (manage FetchXML datasets in a .rdl), `upload`, `download`. | [cli-report](cli-report) |
-| `new-project` | Current | Scaffold a DevKit project template (Shared, Console, Server, ...) into the required solution. | [cli-new-project](cli-new-project) |
-| `new-item` | Current | Scaffold a DevKit item template (LateBound, Plugin, ...) into the required project; always connects to Dataverse first. | [cli-new-item](cli-new-item) |
+| `new-project` | Current | Scaffold a DevKit project (Shared, Server, DataverseTest, …) in a solution. | [cli-new-project](cli-new-project) |
+| `new-item` | Current | Scaffold a DevKit item (LateBound, Plugin, DataverseTest, …) in a project. | [cli-new-item](cli-new-item) |
 | `downloadreport` | Deprecated | Compatibility alias that redirects to `report --type download`. | [cli-downloadreport-deprecated](cli-downloadreport-deprecated) |
 | `uploadreport` | Deprecated | Compatibility alias that redirects to `report --type upload`. | [cli-uploadreport-deprecated](cli-uploadreport-deprecated) |
 | `downloadwebresource` | Deprecated | Compatibility alias that redirects to `webresource --type download`. | [cli-downloadwebresource-deprecated](cli-downloadwebresource-deprecated) |

@@ -16,4 +16,5 @@
 | 14 | [TypeScript WebApi](TypeScript-WebApi-Item-Template) | TypeScript Web API script with typed interfaces. | - |
 | 15 | [TypeScript Dialog](TypeScript-Dialog-Item-Template) | TypeScript dialog script with typed dialog interfaces. | - |
 | 16 | [JavaScript Dialog](JavaScript-Dialog-Item-Template) | JavaScript dialog script with typed dialog interfaces. | - |
-| 18 | [DevKit Report](DevKit-Report-Item-Template) | Dynamics 365/Dataverse report generated for a selected entity in a Reporting Services project. | - |
+| 17 | [C# Dataverse Test Class](CSharp-Dataverse-Test-Item-Template) | Test scaffold for a Server component in a DataverseTest project. | [DataverseTest T4](CSharp-Dataverse-Test-Item-Template#custom-t4) |
+| - | [DevKit Report](DevKit-Report-Item-Template) | Dynamics 365/Dataverse report generated for a selected entity in a Reporting Services project. | - |

@@ -1,6 +1,6 @@
 DynamicsCrm.DevKit uses T4 templates to generate C# item template code inside Visual Studio. Use this area when the default generated code works but your team wants a different class layout, tracing pattern, guard clause style, base class, helper calls, or test scaffold.
 
-Custom T4 templates are managed from the item template wizard. Open a supported item template, select a template from the Template dropdown, then use Customize to edit, save, review, and reuse your own template.
+For wizards with a **Customize** button, use it to edit, save, and review a template. The DataverseTest wizard reads named templates from `DynamicsCrm.DevKit.Cli.json` and lists them in the **Template** dropdown. [DataverseTest T4](CSharp-Dataverse-Test-Item-Template#custom-t4)
 
 ## Supported Templates
 
@@ -12,6 +12,7 @@ Custom T4 templates are managed from the item template wizard. Open a supported 
 | C# Custom API Class | `CustomApi.tt` | [C# Custom API T4 Customize](CSharp-Custom-Api-Item-Template-Customize) |
 | C# Data Provider Class | `DataProviderCreate.tt`, `DataProviderUpdate.tt`, `DataProviderDelete.tt`, `DataProviderRetrieve.tt`, `DataProviderRetrieveMultiple.tt` | [C# Data Provider T4 Customize](CSharp-Data-Provider-Item-Template-Customize) |
 | C# Test Class | `Test.tt` | [C# Test T4 Customize](CSharp-Test-Item-Template-Customize) |
+| C# Dataverse Test Class | `DataverseTest.tt` | [DataverseTest T4](CSharp-Dataverse-Test-Item-Template#custom-t4) |
 | C# UI Test Class | `UiTest.tt` | [C# UI Test T4 Customize](CSharp-Ui-Test-Item-Template-Customize) |
 | Review generated code | Processed output preview | [Review T4 Output](Review-Item-Template-Customize) |
 
@@ -51,6 +52,10 @@ This list is based on the current `DynamicsCrm.DevKit.Shared.Models.T4Context` m
 | `Context.DataSource` | Data source name for data provider templates. |
 | `Context.ProxyTypes` | Proxy types namespace value when available. |
 | `Context.TestTargetFullClassName` | Selected target class for generated tests. |
+| `Context.DataverseTestFacadeNamespace` | Namespace of the `Framework/` helpers in the destination project. |
+| `Context.DataverseTestComponentKind` | Category of the selected Server component. |
+| `Context.HasDataverseTestGuards` | Whether the DataverseTest item can generate the four standard DevKit plugin guard checks. |
+| `Context.HasConstructibleDataverseTestTarget` | Whether the selected component can be used as a typed, constructible target in the generated test. |
 
 ### Entity Properties
 
