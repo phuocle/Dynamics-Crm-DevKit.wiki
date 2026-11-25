@@ -1,16 +1,13 @@
 ## Purpose
 
-`devkit new-item` scaffolds one DevKit ITEM template (LateBound, Plugin, ...)
-into the required `--project`. Split from the old combined `devkit new`
-(removed) so the command owns exactly the arguments its templates take.
-Every add connects to Dataverse first — like the VSIX wizard, the connection
-happens before any item dialog opens.
+`devkit new-item` scaffolds a DevKit item such as LateBound, Plugin, or DataverseTest in an existing project. The `list` and `--help` modes work offline. Every CLI item creation connects to Dataverse first, including templates that read their inputs from local files.
 
 ## Syntax
 
 ```powershell
-# show the item template catalog
-devkit new-item list
+# inspect the command and list the template IDs
+devkit new-item --help
+devkit new-item list --plain
 
 # late-bound entity class
 devkit new-item --type LateBound --entity Account --project "Contoso.Shared"
@@ -19,15 +16,16 @@ devkit new-item --type LateBound --entity Account --project "Contoso.Shared"
 devkit new-item --type Plugin --entity Account --message Update --stage PreOperation --name "PreAccountUpdate" --project "Contoso.Server"
 
 # test an existing DevKit Server class
-devkit new-item --type DataverseTest --project Contoso.Tests --test-target Contoso.Server.OnUpdate
+devkit new-item --type DataverseTest --project Contoso.DataverseTests --test-target Contoso.Server.OnUpdate --plain
 ```
 
 ## Options
 
 | Option | Description | Example |
 |---|---|---|
-| `[list]` | First positional argument — show the available item templates. | `list` |
-| `--type` | Template type id — run `devkit new-item list` to see all types. | `--type LateBound` |
+| `[list]` | List item templates without connecting to Dataverse. | `list` |
+| `-h`, `--help` | Show command syntax, options, and examples. | `--help` |
+| `--type` | Template ID from `devkit new-item list`. | `--type LateBound` |
 | `--entity` | Entity schema name (e.g. `Account`) for entity-driven items. | `--entity Account` |
 | `--name` | Class name, dialog name or report name. | `--name "PreAccountUpdate"` |
 | `--message` | Dataverse message (e.g. `Update`, or a custom action/api name). | `--message Update` |
@@ -40,25 +38,17 @@ devkit new-item --type DataverseTest --project Contoso.Tests --test-target Conto
 | `--test-target` | Full class name of the server component to test for `Test` or `DataverseTest`. | `--test-target Contoso.Server.OnUpdate` |
 | `--language` | Language code (LCID) for ResourceString items (e.g. `1033`). | `--language 1033` |
 | `--namespace` | Explicit namespace override for item templates. | `--namespace "Contoso.Shared.Entities"` |
-| `--project` | The project the item scaffolds into. Required. | `--project "Contoso.Shared"` |
-| `--out` | Output directory (default: the project directory). | `--out "Entities"` |
+| `--project` | Destination project name without its file extension. | `--project Contoso.Shared` |
+| `--out` | Output directory. Defaults to the project directory. Relative paths start at the working directory. | `--out "Contoso.Shared/Entities"` |
+| `--plain` | Print plain text and disable scaffold prompts. | `--plain` |
 
 ## Connection
 
-Item creation connects to Dataverse first. The `list` command displays the catalog without a connection. Connection priority follows the shared command base: explicit
-arguments (`--auth`/`--url`/... or `--conn`) first, then the project `.env`
-(`DEVKIT_*` keys — see [CLI-Commands](CLI-Commands)). A `.env`-only connection
-behaves like the wizard's `UseProjectEnvironment` connections: the generated
-`bat` utility files embed no connection arguments and pick the project `.env`
-up at runtime.
-
-No `--json`/`--profile` are required. When the terminal is interactive and a
-required value is missing, the command prompts (like the VSIX dialog);
-redirected or `--plain` runs fail with clear errors instead.
+Use explicit connection options or the project `.env`. Generated `BatFile` utility scripts use the project `.env` at runtime when the scaffold command was configured entirely through that file. Scaffolding works without `--json` or `--profile`. With redirected input or `--plain`, supply `--type`, `--project`, and any options required by the selected item. [Common CLI options](CLI-Commands#common-options)
 
 ## Item Template Catalog
 
-| # | Type (`--type`) | Connection | Description |
+| CLI row | Type (`--type`) | Uses Dataverse metadata | Description |
 |---|---|---|---|
 | 1 | `LateBound` | yes | Late-bound entity class (`{Entity}.cs` + `{Entity}.generated.cs`) |
 | 2 | `JsForm` | yes | Form JavaScript for an entity (`{Entity}.js` + `{Entity}.form.js` + `{Entity}.d.ts`) |
@@ -79,7 +69,9 @@ redirected or `--plain` runs fail with clear errors instead.
 | 17 | `Report` | yes | SSRS report file from ReportTemplate.rdl with a FetchXml dataset |
 | 18 | `DataverseTest` | no | Test class generated from a Server component referenced by a DataverseTest project |
 
-The Connection column indicates whether the template needs Dataverse metadata. The CLI connects before every item creation. `DataverseTest` discovers target types from project references on disk. Use a `DataverseTest` project as the destination. [C# Dataverse Test Item Template](CSharp-Dataverse-Test-Item-Template)
+The CLI catalog has 18 rows. Visual Studio's **17. C# Dataverse Test Class** corresponds to CLI row 18. Visual Studio exposes Report separately.
+
+`DataverseTest` discovers targets from the destination DataverseTest project's references. Use `--test-target` with the full class name or, if the destination has no discoverable targets, supply `--name` for a starter test. Add `--name` to customize the class name for a selected target. For custom T4, use a named `--template` or a local `--t4` file. [C# Dataverse Test Item Template](CSharp-Dataverse-Test-Item-Template)
 
 ## Related Pages
 

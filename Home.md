@@ -39,7 +39,8 @@ Start with Install, Connection, and Configuration if this is your first time usi
 
 | Page | Use it for |
 |---|---|
-| [CLI Commands](CLI-Commands) | Learn the `devkit` commands for generation, deployment, model building, web resources, reports, solutions, and legacy aliases. |
+| [CLI Commands](CLI-Commands) | Learn the `devkit` commands for scaffolding, generation, deployment, model building, web resources, reports, and solutions. |
+| [Dataverse server tests](Dataverse-Test-Project-Template#cli) | Scaffold a DataverseFakes.Community project and add a test class in the same solution. |
 | [MCP Tools](MCP-Tools) | Browse the MCP tools hosted by the CLI for Dataverse-aware AI agent workflows. |
 
 ## Reference

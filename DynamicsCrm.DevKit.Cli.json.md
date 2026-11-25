@@ -375,7 +375,13 @@ Fields:
 
 ## DataverseTest custom templates
 
-An entry in `customTemplates` uses `type: "DataverseTest"`, a `title`, and a DevKit-compressed T4 `body`. Use the title with `devkit new-item --type DataverseTest --template` or select it from the template dropdown in Visual Studio. [DataverseTest T4](CSharp-Dataverse-Test-Item-Template#custom-t4)
+An entry in `customTemplates` uses `type: "DataverseTest"`, a `title`, and a DevKit-compressed T4 `body`. Save it in the nearest `DynamicsCrm.DevKit.Cli.json` at or above the output folder. Select the title in Visual Studio or pass it to the CLI as shown here.
+
+```powershell
+devkit new-item --type DataverseTest --project Contoso.DataverseTests --test-target Contoso.Server.OnUpdate --template "Team Test"
+```
+
+For a local T4 file, use `--t4 "TeamTest.tt"` in place of the named selection. [DataverseTest T4](CSharp-Dataverse-Test-Item-Template#custom-t4)
 
 ## Related Pages
 

@@ -1,4 +1,4 @@
-`devkit` is the command-line tool for DynamicsCrm.DevKit automation. It supports code generation, Dataverse server component deployment, web resource deployment, solution packaging, report operations, data source creation, and MCP server hosting for AI agents.
+`devkit` is the command-line tool for DynamicsCrm.DevKit automation. It scaffolds projects and items and supports code generation, Dataverse deployment, solution packaging, report operations, and MCP server hosting.
 
 ## Commands
 
@@ -40,8 +40,22 @@ Most commands inherit these options from the shared DevKit command base:
 | `--username` | Username for OAuth authentication. |
 | `--password` | Password for OAuth authentication. |
 | `--domain` | Domain for AD/on-premises authentication. |
-| `--sdk-login` | Use the legacy SDK login dialog. |
+| `--sdk-login` | Legacy compatibility flag. |
+| `--plain` | Use plain text output. For scaffolding, this also disables prompts. |
+
+Normal commands use explicit connection options and fill missing fields from the project `.env`. See the connection reference and the MCP-specific configuration modes. [Connection](Connection) · [MCP](cli-mcp)
+
+## Scaffolding
+
+```powershell
+devkit new-project list
+devkit new-item list
+```
+
+These catalogs work offline and show the IDs to pass to `--type`. Both commands include `DataverseTest`. For a project-and-item example in the same solution, see the CLI walkthrough. [Dataverse Test Project](Dataverse-Test-Project-Template#cli)
 
 ## Legacy Argument Conversion
 
 The CLI still accepts older `/type:<task>` style invocations and converts them to the current command names where possible. New scripts should use the command names above directly.
+
+Use `new-project` and `new-item` in scripts that previously used the combined `devkit new` command.

@@ -9,10 +9,11 @@ dotnet tool update --global DynamicsCrm.DevKit.Cli
 
 ## Command Syntax
 
-Current syntax uses Spectre.Console style options:
+Use the command's help to see which options it accepts.
 
 ```powershell
-devkit <command> --auth <type> --json DynamicsCrm.DevKit.Cli.json --profile <profile>
+devkit --help
+devkit <command> --help
 ```
 
 The CLI also converts legacy `/arg:value` arguments to the modern form so existing generated scripts can continue to run.
@@ -26,11 +27,9 @@ The CLI also converts legacy `/arg:value` arguments to the modern form so existi
 | `webresource` | Deploy (default `--type upload`) or download (`--type download`) web resources. | `webresources`, `downloadwebresources` |
 | `modelbuilder` | Generate early-bound classes using PAC ModelBuilder. | `modelbuilders` |
 | `solution` | Extract or pack Dataverse solutions using Power Platform CLI. | `solutionpackagers` |
-| `downloadwebresource` | Deprecated alias redirecting to `webresource --type download`. | `downloadwebresources` |
 | `report` | Report operations selected by `--type`: `dataset` (manage FetchXML datasets in a .rdl), `upload`, `download`. | `downloadreports`, `uploadreports` |
-| `downloadreport` | Deprecated alias redirecting to `report --type download`. | `downloadreports` |
-| `uploadreport` | Deprecated alias redirecting to `report --type upload`. | `uploadreports` |
-| `datasource` | Deprecated alias redirecting to `server --type datasources`. | `datasources` |
+| [`new-project`](cli-new-project) | Add a template project to an existing solution. | CLI options |
+| [`new-item`](cli-new-item) | Add a template item to a project. | CLI options and optional named `customTemplates` |
 | `mcp` | Start the MCP server for AI-assisted Dataverse work. | command options only |
 
 ## Compatibility Commands
@@ -44,6 +43,10 @@ These commands still exist for old scripts, but new docs and new generated scrip
 | `dataprovider` | `server` |
 | `proxytype` | `modelbuilder` |
 | `legacy-solution` | `solution` |
+| `downloadwebresource` | `webresource --type download` |
+| `downloadreport` | `report --type download` |
+| `uploadreport` | `report --type upload` |
+| `datasource` | `server --type datasources` |
 
 ## Common Options
 
@@ -70,7 +73,9 @@ Connection values are resolved in this order:
 2. Project `.env` file found from the `DynamicsCrm.DevKit.Cli.json` folder or current directory upward.
 3. Empty values.
 
-The `mcp` command resolves values from command-line options, then OS `DEVKIT_*` environment variables, then empty values. Project `.env` and MCP environment variables use the same `DEVKIT_*` keys:
+MCP uses one connection source per invocation. Start with an instance name and optional `--env` to load project `.env` groups, or pass complete connection arguments for one organization. [MCP options](cli-mcp)
+
+The project `.env` uses these keys.
 
 | Variable | Matches |
 |---|---|
@@ -87,6 +92,15 @@ The `mcp` command resolves values from command-line options, then OS `DEVKIT_*` 
 `Interactive` and `DeviceCode` use the Microsoft-provided public client ID by default unless you explicitly pass `--clientid`.
 
 ## Examples
+
+List the scaffolding catalogs without a Dataverse connection.
+
+```powershell
+devkit new-project list
+devkit new-item list
+```
+
+The two catalogs include `DataverseTest`. Follow the walkthrough to create a test project and add a Server test class on the same solution. [Dataverse Test Project](Dataverse-Test-Project-Template#cli)
 
 Deploy server-side code with a PAC profile:
 
@@ -127,7 +141,7 @@ devkit solution --auth FromPac --pacprofile DEV --json DynamicsCrm.DevKit.Cli.js
 Start MCP:
 
 ```powershell
-devkit mcp DynamicsCrm.DevKit --auth FromPac --pacprofile DEV --category readonly
+devkit mcp DynamicsCrm.DevKit --auth FromPac --pacprofile DEV
 ```
 
 ## Related Pages

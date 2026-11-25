@@ -18,3 +18,5 @@
 | 16 | [JavaScript Dialog](JavaScript-Dialog-Item-Template) | JavaScript dialog script with typed dialog interfaces. | - |
 | 17 | [C# Dataverse Test Class](CSharp-Dataverse-Test-Item-Template) | Test scaffold for a Server component in a DataverseTest project. | [DataverseTest T4](CSharp-Dataverse-Test-Item-Template#custom-t4) |
 | - | [DevKit Report](DevKit-Report-Item-Template) | Dynamics 365/Dataverse report generated for a selected entity in a Reporting Services project. | - |
+
+These numbers match the Visual Studio picker. In `devkit new-item list`, Report is row 17 and `DataverseTest` is row 18. CLI commands select the template by ID. [CLI item scaffolding](cli-new-item)

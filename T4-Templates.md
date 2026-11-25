@@ -1,6 +1,6 @@
-DynamicsCrm.DevKit uses T4 templates to generate C# item template code inside Visual Studio. Use this area when the default generated code works but your team wants a different class layout, tracing pattern, guard clause style, base class, helper calls, or test scaffold.
+DynamicsCrm.DevKit uses T4 templates to generate C# item template code in Visual Studio and for supported `devkit new-item` types. Use custom T4 to change generated class layouts, tracing, guard clauses, helper calls, or test scaffolds.
 
-For wizards with a **Customize** button, use it to edit, save, and review a template. The DataverseTest wizard reads named templates from `DynamicsCrm.DevKit.Cli.json` and lists them in the **Template** dropdown. [DataverseTest T4](CSharp-Dataverse-Test-Item-Template#custom-t4)
+For wizards with a **Customize** button, use it to edit, save, and review a template. DataverseTest uses `DataverseTest.tt` by default in both entry points. Visual Studio lists named templates from `DynamicsCrm.DevKit.Cli.json` in the **Template** dropdown. The CLI can select one by title or load a local `.tt` file. [DataverseTest T4](CSharp-Dataverse-Test-Item-Template#custom-t4)
 
 ## Supported Templates
 

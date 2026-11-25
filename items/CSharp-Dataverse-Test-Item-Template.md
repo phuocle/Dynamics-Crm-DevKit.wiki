@@ -2,18 +2,19 @@
 
 ## Visual Studio
 
-Select the DataverseTest project or one of its source folders. Choose **Add → New Item → 17. C# Dataverse Test Class**. In the DevKit dialog, select a **Server class**, edit the suggested **Class** name if needed, and review the preview. Choose a **Template** and select **OK** to generate the test. The dialog reads project references locally. [Dataverse Test Project Template](Dataverse-Test-Project-Template)
+Select the DataverseTest project or one of its source folders. Choose **Add → New Item → 17. C# Dataverse Test Class**. In the DevKit dialog, select a **Server class**, edit the suggested **Class** name if needed, and choose a **Template**. Select **OK** to generate the test. This dialog reads project references locally. [Dataverse Test Project Template](Dataverse-Test-Project-Template)
 
 ## CLI
 
-The example assumes `Contoso.Server.OnUpdate` is a class in a Server project referenced by `Contoso.Tests`.
+The CLI lists this item at row 18. Select it by ID with `--type DataverseTest`. Run from the solution or test project directory with a configured Dataverse connection. The example assumes `Contoso.Server.OnUpdate` is a discoverable class in a Server project referenced by `Contoso.DataverseTests`.
 
 ```powershell
-devkit new-item --type DataverseTest --project Contoso.Tests --test-target Contoso.Server.OnUpdate
-dotnet test .\Contoso.Tests\Contoso.Tests.csproj
+devkit new-item --type DataverseTest --project Contoso.DataverseTests --test-target Contoso.Server.OnUpdate --plain
 ```
 
-Use the full class name with `--test-target`. The CLI suggests the test class name from the target. Supply `--name` to customize it or to create a scaffold when there are no discoverable targets. `--out` selects a source folder within the project. Running the command again for an existing item reports it as skipped. [new-item reference](cli-new-item)
+Use the full class name with `--test-target`. The CLI derives the default test class and file name from the target and appends `Test`. Set `--name` to customize the name or to create a starter test when there are no discoverable targets.
+
+`--out` selects a source folder inside the test project and defaults to its root. Exclude `bin`, `obj`, and linked directories. The namespace follows that folder unless you supply `--namespace`. Repeating the command for the same target and path leaves the file in place. If that path already belongs to a different target, choose another name or output folder. [new-item reference](cli-new-item)
 
 ## Generated tests
 
@@ -23,7 +24,7 @@ The scaffold covers plugins, workflow activities, custom actions, custom APIs, a
 
 ## Custom T4
 
-Use `Default` to render the built-in `DataverseTest.tt`. For a named template, add an entry to `customTemplates` in `DynamicsCrm.DevKit.Cli.json` with `type` set to `DataverseTest`, a `title`, and a DevKit-compressed T4 `body`. Visual Studio lists these titles in its **Template** dropdown. The CLI accepts a title with `--template` or a local `.tt` file with `--t4`. Choose one custom source per command. [T4 context reference](T4-Templates)
+Use `Default` to render the built-in `DataverseTest.tt`. For a named template, add an entry to `customTemplates` in `DynamicsCrm.DevKit.Cli.json` with `type` set to `DataverseTest`, a `title`, and a DevKit-compressed T4 `body`. DevKit searches for this file from the output folder upward. Visual Studio lists the titles in its **Template** dropdown. Choose one custom source per CLI command, either a named `--template` or a local `.tt` file via `--t4`. [CLI JSON configuration](DynamicsCrm.DevKit.Cli.json#dataversetest-custom-templates) · [T4 context reference](T4-Templates)
 
 ## Related pages
 

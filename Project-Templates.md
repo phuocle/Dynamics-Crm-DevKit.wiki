@@ -14,3 +14,5 @@
 | 12 | [Report Project](Report-Project-Template) | Dataverse SSRS report project. |
 | 13 | [WebResource TypeScript Project](WebResource-TypeScript-Project-Template) | TypeScript web resource project with generated typings and build output. |
 | 14 | [Dataverse Test Project](Dataverse-Test-Project-Template) | MSTest project for DevKit Server components using DataverseFakes.Community. |
+
+Run `devkit new-project list` for the CLI template IDs and use `--type DataverseTest` for the Dataverse Test Project. [CLI project scaffolding](cli-new-project)
