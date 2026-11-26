@@ -12,13 +12,15 @@
 ## MCP Tool Description (Exact)
 
 ```text
-Manage a single Dataverse record. Read-only actions are read and list_solutions. Mutations are create, update, delete (irreversible), associate, disassociate, add_to_solution, and remove_from_solution. Record changes are live immediately.
+Manage a single Dataverse record. Read-only actions are read and list_solutions. Mutations are create, update, delete (irreversible), associate, disassociate, add_to_solution, remove_from_solution, and add_solution_component. Record changes are live immediately.
 
 For create, use solution_name to include a supported solution component, such as a connection reference, workflow (cloud flow), or security role, in an unmanaged solution.
 
 Use add_to_solution or remove_from_solution with entity_name, record_id, and solution_name to change unmanaged solution membership for an existing connectionreference, workflow, or role. Both preserve the record.
 
 Use list_solutions with entity_name and record_id to list managed and unmanaged solutions containing a connectionreference, workflow, or role.
+
+Use add_solution_component with record_id (the component GUID or metadata ID), component_type (a name or integer ID), and solution_name to attach an existing unmanaged component to a custom unmanaged solution. Automatic inclusion of required components and subcomponents is disabled.
 
 WHEN TO USE:
 - Create / read / update / delete a single record by GUID
@@ -39,8 +41,8 @@ RELATED TOOLS:
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `action` | `string` | Yes | `""` | 'create', 'read', 'update', 'delete', 'associate', 'disassociate', 'add_to_solution', 'remove_from_solution', 'list_solutions'. |
-| `entity_name` | `string` | Yes | `""` | Entity logical name (e.g., 'account'). |
+| `action` | `string` | Yes | `""` | 'create', 'read', 'update', 'delete', 'associate', 'disassociate', 'add_to_solution', 'remove_from_solution', 'list_solutions', 'add_solution_component'. |
+| `entity_name` | `string` | Except add_solution_component | `""` | Entity logical name (e.g., 'account'). Omit for add_solution_component. |
 | `record_id` | `string` | Except create | `""` | GUID of the primary record. Required for all actions except create, where it must be empty. |
 | `fields_json` | `string` | Create/update | `""` | JSON object of field values. Required: create/update. Polymorphic lookup: 'fieldname@targetentity' key. Activity party fields (to/from/cc/bcc/requiredattendees/optionalattendees): JSON array of {"id":"<guid>","type":"<entity>"}. Single party auto-wrapped: {"id":"<guid>","type":"<entity>"}. Optional: "addressused":"email". Regular lookup: {"fieldname": "guid"}. |
 | `columns` | `string` | No | `""` | Read only. Comma-separated columns. Empty = all. |
@@ -48,7 +50,8 @@ RELATED TOOLS:
 | `related_record_id` | `string` | Associate/disassociate | `""` | Related Record GUID for associate/disassociate. |
 | `relationship_name` | `string` | Associate/disassociate | `""` | N:N Relationship Name for associate/disassociate. |
 | `env` | `string` | No | `null` | Optional .env connection group: numeric id such as "1", alias such as "prod", or "default" for the unnumbered group. Omit to use the startup connection. Use connection_list to list groups. |
-| `solution_name` | `string` | Add/remove membership | `null` | Unmanaged solution display or unique name. Required for add_to_solution and remove_from_solution. Optional when creating a supported component record. |
+| `solution_name` | `string` | Add/remove membership | `null` | Unmanaged solution display or unique name. Required for add_to_solution, remove_from_solution, and add_solution_component. Optional when creating a supported component record. |
+| `component_type` | `string` or `integer` | Add component | `null` | Required for add_solution_component only. Component type name (e.g., 'workflow', 'connectionreference', or 'role') or integer ID as returned by get_solution_components. |
 
 ## Input Schema
 
@@ -57,12 +60,12 @@ RELATED TOOLS:
   "type": "object",
   "properties": {
     "action": {
-      "description": "'create', 'read', 'update', 'delete', 'associate', 'disassociate', 'add_to_solution', 'remove_from_solution', 'list_solutions'.",
+      "description": "'create', 'read', 'update', 'delete', 'associate', 'disassociate', 'add_to_solution', 'remove_from_solution', 'list_solutions', 'add_solution_component'.",
       "type": "string",
       "default": ""
     },
     "entity_name": {
-      "description": "Entity logical name (e.g., 'account').",
+      "description": "Entity logical name (e.g., 'account'). Omit for add_solution_component.",
       "type": "string",
       "default": ""
     },
@@ -105,9 +108,18 @@ RELATED TOOLS:
       "default": null
     },
     "solution_name": {
-      "description": "Unmanaged solution display or unique name. Required for add_to_solution and remove_from_solution. Optional when creating a supported component record.",
+      "description": "Unmanaged solution display or unique name. Required for add_to_solution, remove_from_solution, and add_solution_component. Optional when creating a supported component record.",
       "type": [
         "string",
+        "null"
+      ],
+      "default": null
+    },
+    "component_type": {
+      "description": "Required for add_solution_component only. Component type name (e.g., 'workflow', 'connectionreference', or 'role') or integer ID as returned by get_solution_components.",
+      "type": [
+        "string",
+        "integer",
         "null"
       ],
       "default": null
@@ -147,8 +159,9 @@ RELATED TOOLS:
 | `add_to_solution` | Supply `entity_name`, `record_id`, and `solution_name` to add an existing record to an unmanaged solution without automatically including dependencies. |
 | `remove_from_solution` | Supply the same arguments to remove the membership. The underlying record remains in Dataverse. |
 | `list_solutions` | Supply `entity_name` and `record_id` to list the record's managed and unmanaged solution memberships. |
+| `add_solution_component` | Supply `record_id` (the component's record GUID or metadata ID), `component_type`, and `solution_name` to attach an existing unmanaged component. |
 
-The membership actions support `connectionreference`, `workflow`, and `role`. Use the unmanaged solution's unique name or display name for `solution_name`.
+`add_to_solution`, `remove_from_solution`, and `list_solutions` support `connectionreference`, `workflow`, and `role`. Use the unmanaged solution's unique name or display name for `solution_name`.
 
 List the solutions containing a connection reference.
 
@@ -161,6 +174,21 @@ List the solutions containing a connection reference.
 ```
 
 To add the record to an unmanaged solution, use `action: "add_to_solution"` and add `solution_name` to those arguments. To remove that membership, use `action: "remove_from_solution"` with the same arguments.
+
+### Add a component by type
+
+Use `add_solution_component` for a component identified by a name such as `workflow`, `Connection Reference`, `role`, or `Global Option Set`, or by a numeric `typeId` from `get_solution_components`. Use `29` for a workflow and `20` for a role. Dynamic IDs such as the connection reference type can vary by environment. Omit `entity_name`.
+
+```json
+{
+  "action": "add_solution_component",
+  "record_id": "00000000-0000-0000-0000-000000000001",
+  "component_type": "Connection Reference",
+  "solution_name": "contoso_customizations"
+}
+```
+
+The action accepts custom unmanaged target solutions. `Default`, `Active`, and managed targets are rejected. The tool verifies that the component exists and is unmanaged. For workflows, roles, and connection references it checks the source record. For other component types it requires an existing solution membership and rejects any managed membership. `AddSolutionComponentRequest` attaches only the requested component. Dry-run returns the resolved `componentType` and `solutionName` with `status: "not_executed"`.
 
 ## Example
 
@@ -177,7 +205,7 @@ To add the record to an unmanaged solution, use `action: "add_to_solution"` and 
 
 Success returns structured JSON (`CrudResult`) with `action`, `entity`, `id`, and `status`. `create` and `update` return `fieldsUpdated`. `read` returns formatted values in `fields`.
 
-`add_to_solution` returns `status: "added_to_solution"` and `remove_from_solution` returns `status: "removed_from_solution"`. `list_solutions` returns `status: "listed"` and a `solutions` array with the identifier, unique name, display name, version, managed flag, and publisher for each membership. An empty array means the record has no memberships in the result.
+`add_to_solution` and `add_solution_component` return `status: "added_to_solution"`. The latter also returns the resolved `componentType` and the solution's unique name in `solutionName`. `remove_from_solution` returns `status: "removed_from_solution"`. `list_solutions` returns `status: "listed"` and a `solutions` array with the identifier, unique name, display name, version, managed flag, and publisher for each membership. An empty array means the record has no memberships in the result.
 
 ## Prompt Examples
 
