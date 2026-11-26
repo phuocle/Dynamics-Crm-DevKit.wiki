@@ -19,7 +19,7 @@ WHEN TO USE:
 - Invoke a resolved function with typed arguments and read the real outputs
 
 RELATED TOOLS:
-- get_custom_apis → every Custom API, with or without an expression
+- manage_custom_api (action='list' or 'detail') → every Custom API, with or without an expression
 - get_solution_components → verify a function's solution membership
 ```
 

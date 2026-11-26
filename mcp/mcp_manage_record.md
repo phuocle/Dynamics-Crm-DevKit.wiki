@@ -7,12 +7,18 @@
 | Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageRecordTool.cs` |
 | Estimated token count | `~614 tokens (tools/list tool JSON, o200k_base, measured 2026-11-08)` |
-| Last verified | `2026-11-08` |
+| Last live verification | `2026-11-08` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-CRUD a single Dataverse record. Actions: 'read' (read-only) | 'create', 'update', 'delete' (IRREVERSIBLE), 'associate', 'disassociate' (mutations). Record changes are live immediately — no publish needed.
+Manage a single Dataverse record. Read-only actions are read and list_solutions. Mutations are create, update, delete (irreversible), associate, disassociate, add_to_solution, and remove_from_solution. Record changes are live immediately.
+
+For create, use solution_name to include a supported solution component, such as a connection reference, workflow (cloud flow), or security role, in an unmanaged solution.
+
+Use add_to_solution or remove_from_solution with entity_name, record_id, and solution_name to change unmanaged solution membership for an existing connectionreference, workflow, or role. Both preserve the record.
+
+Use list_solutions with entity_name and record_id to list managed and unmanaged solutions containing a connectionreference, workflow, or role.
 
 WHEN TO USE:
 - Create / read / update / delete a single record by GUID
@@ -33,14 +39,16 @@ RELATED TOOLS:
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `action` | `string` | No | `""` | 'create', 'read', 'update', 'delete', 'associate', 'disassociate'. |
-| `entity_name` | `string` | No | `""` | Entity logical name (e.g., 'account'). |
-| `record_id` | `string` | No | `""` | GUID of the primary record. Required for read/update/delete/associate/disassociate; must be empty for create. |
-| `fields_json` | `string` | No | `""` | JSON object of field values. Required: create/update. Polymorphic lookup: 'fieldname@targetentity' key. Activity party fields (to/from/cc/bcc/requiredattendees/optionalattendees): JSON array of {"id":"<guid>","type":"<entity>"}. Single party auto-wrapped: {"id":"<guid>","type":"<entity>"}. Optional: "addressused":"email". Regular lookup: {"fieldname": "guid"}. |
+| `action` | `string` | Yes | `""` | 'create', 'read', 'update', 'delete', 'associate', 'disassociate', 'add_to_solution', 'remove_from_solution', 'list_solutions'. |
+| `entity_name` | `string` | Yes | `""` | Entity logical name (e.g., 'account'). |
+| `record_id` | `string` | Except create | `""` | GUID of the primary record. Required for all actions except create, where it must be empty. |
+| `fields_json` | `string` | Create/update | `""` | JSON object of field values. Required: create/update. Polymorphic lookup: 'fieldname@targetentity' key. Activity party fields (to/from/cc/bcc/requiredattendees/optionalattendees): JSON array of {"id":"<guid>","type":"<entity>"}. Single party auto-wrapped: {"id":"<guid>","type":"<entity>"}. Optional: "addressused":"email". Regular lookup: {"fieldname": "guid"}. |
 | `columns` | `string` | No | `""` | Read only. Comma-separated columns. Empty = all. |
-| `related_entity_name` | `string` | No | `""` | Related Entity Name for associate/disassociate. |
-| `related_record_id` | `string` | No | `""` | Related Record GUID for associate/disassociate. |
-| `relationship_name` | `string` | No | `""` | N:N Relationship Name for associate/disassociate. |
+| `related_entity_name` | `string` | Associate/disassociate | `""` | Related Entity Name for associate/disassociate. |
+| `related_record_id` | `string` | Associate/disassociate | `""` | Related Record GUID for associate/disassociate. |
+| `relationship_name` | `string` | Associate/disassociate | `""` | N:N Relationship Name for associate/disassociate. |
+| `env` | `string` | No | `null` | Optional .env connection group: numeric id such as "1", alias such as "prod", or "default" for the unnumbered group. Omit to use the startup connection. Use connection_list to list groups. |
+| `solution_name` | `string` | Add/remove membership | `null` | Unmanaged solution display or unique name. Required for add_to_solution and remove_from_solution. Optional when creating a supported component record. |
 
 ## Input Schema
 
@@ -49,7 +57,7 @@ RELATED TOOLS:
   "type": "object",
   "properties": {
     "action": {
-      "description": "'create', 'read', 'update', 'delete', 'associate', 'disassociate'.",
+      "description": "'create', 'read', 'update', 'delete', 'associate', 'disassociate', 'add_to_solution', 'remove_from_solution', 'list_solutions'.",
       "type": "string",
       "default": ""
     },
@@ -59,7 +67,7 @@ RELATED TOOLS:
       "default": ""
     },
     "record_id": {
-      "description": "GUID of the primary record. Required for read/update/delete/associate/disassociate; must be empty for create.",
+      "description": "GUID of the primary record. Required for all actions except create, where it must be empty.",
       "type": "string",
       "default": ""
     },
@@ -87,6 +95,22 @@ RELATED TOOLS:
       "description": "N:N Relationship Name for associate/disassociate.",
       "type": "string",
       "default": ""
+    },
+    "env": {
+      "description": "Optional .env connection group: numeric id such as \"1\", alias such as \"prod\", or \"default\" for the unnumbered group. Omit to use the startup connection. Use connection_list to list groups.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "solution_name": {
+      "description": "Unmanaged solution display or unique name. Required for add_to_solution and remove_from_solution. Optional when creating a supported component record.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
     }
   }
 }
@@ -108,12 +132,35 @@ RELATED TOOLS:
 
 ## Notes
 
-- Validation is strict: `record_id` must be a GUID for read/update/delete/associate/disassociate, must be empty for create, and `fields_json` is required for create/update; associate/disassociate need `related_entity_name`, `related_record_id`, and `relationship_name` together.
+- Every action except `create` requires a `record_id` GUID. Omit it on `create`. Supply `fields_json` for `create` and `update`. For `associate` and `disassociate`, pass `related_entity_name`, `related_record_id`, and `relationship_name` together.
 - `delete` is irreversible — no confirmation gate is built in, so verify the record with `action='read'` first and consider dry-run mode.
-- Dry-run mode: create/update/delete/associate/disassociate all return a `[DryRun]` summary (`status: "not_executed"`) without touching Dataverse.
+- In dry-run mode, mutations return a `[DryRun]` summary with `status: "not_executed"` and perform no writes. Both `read` and `list_solutions` continue to return their usual results.
 - Entity and related-entity names resolve Display Name first, then logical name; ambiguous `fields_json` keys (e.g. two fields with the same display name) return candidate matches — re-call with the logical name.
 - Record changes are live immediately — no publish is needed for data operations.
 - For bulk creation or updates of many records, use `upsert_records` instead; this tool is one record per call.
+
+## Solution membership
+
+| Action | Arguments and behavior |
+|---|---|
+| `create` | Supply `fields_json` and optionally `solution_name` to create a supported component in an unmanaged solution. Examples include connection references, cloud flows (`workflow`), and security roles. |
+| `add_to_solution` | Supply `entity_name`, `record_id`, and `solution_name` to add an existing record to an unmanaged solution without automatically including dependencies. |
+| `remove_from_solution` | Supply the same arguments to remove the membership. The underlying record remains in Dataverse. |
+| `list_solutions` | Supply `entity_name` and `record_id` to list the record's managed and unmanaged solution memberships. |
+
+The membership actions support `connectionreference`, `workflow`, and `role`. Use the unmanaged solution's unique name or display name for `solution_name`.
+
+List the solutions containing a connection reference.
+
+```json
+{
+  "action": "list_solutions",
+  "entity_name": "connectionreference",
+  "record_id": "00000000-0000-0000-0000-000000000001"
+}
+```
+
+To add the record to an unmanaged solution, use `action: "add_to_solution"` and add `solution_name` to those arguments. To remove that membership, use `action: "remove_from_solution"` with the same arguments.
 
 ## Example
 
@@ -128,7 +175,9 @@ RELATED TOOLS:
 
 ## Output
 
-Success returns structured JSON (`CrudResult`) with a `[Success]`-prefixed `summary` line plus `action`, `entity`, `id`, `status` ("created"/"read"/"updated"/"deleted"/"associated"/"disassociated"), and `fieldsUpdated` for create/update; `read` also returns a `fields` dictionary of formatted values (the `summary` itself is the full record text). Errors return `[Error]` text with a `[Hint]` (e.g. "Use get_tables to discover entity logical names") and `IsError: true`; dry-run results use a `[DryRun]` prefix with `status: "not_executed"`.
+Success returns structured JSON (`CrudResult`) with `action`, `entity`, `id`, and `status`. `create` and `update` return `fieldsUpdated`. `read` returns formatted values in `fields`.
+
+`add_to_solution` returns `status: "added_to_solution"` and `remove_from_solution` returns `status: "removed_from_solution"`. `list_solutions` returns `status: "listed"` and a `solutions` array with the identifier, unique name, display name, version, managed flag, and publisher for each membership. An empty array means the record has no memberships in the result.
 
 ## Prompt Examples
 

@@ -34,4 +34,4 @@ Custom API generation has no stage or execution fields because Custom API steps 
 
 - [Server Project Template](Server-Project-Template)
 - [C# Custom Api T4](CSharp-Custom-Api-Item-Template-Customize)
-- [Custom API MCP docs](mcp_get_custom_apis)
+- [Custom API MCP docs](mcp_manage_custom_api)

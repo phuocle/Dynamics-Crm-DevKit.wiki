@@ -26,7 +26,7 @@ RELATED TOOLS:
 - get_plugin_trace_logs → execution traces
 - get_system_jobs → async failures
 - get_messages → SDK messages + legacy Custom Actions
-- get_custom_apis → modern Custom API definitions
+- manage_custom_api (action='list' or 'detail') → modern Custom API definitions
 ```
 
 ## Parameters
