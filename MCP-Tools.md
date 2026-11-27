@@ -1,10 +1,12 @@
 Tool | Category | Estimated Tokens | Notes
 -----|----------|------------------|------
+`connection_list` | readonly | ~320 tokens | [List connection groups, aliases and effective policy](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_connection_list)
 `execute_fetchxml` | readonly | ~308 tokens | [Run a FetchXML query](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_execute_fetchxml)
 `execute_sql` | readonly | ~392 tokens | [Run a SQL SELECT query](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_execute_sql)
 `get_audit_history` | readonly | ~595 tokens | [Get record audit history](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_audit_history)
 `get_business_process_flows` | readonly | ~771 tokens | [List business process flows and stages](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_business_process_flows)
 `get_business_rules` | readonly | ~1987 tokens | [List business rules for an entity](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_business_rules)
+`get_custom_controls` | readonly | ~578 tokens | [Discover installed PCF controls](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_custom_controls)
 `get_flows` | readonly | ~745 tokens | [List Power Automate cloud flows and run history](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_flows)
 `get_messages` | readonly | ~2253 tokens | [List SDK messages and custom actions](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_messages)
 `get_plugin_trace_logs` | readonly | ~532 tokens | [List and inspect plugin trace logs](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_plugin_trace_logs)
@@ -27,7 +29,7 @@ Tool | Category | Estimated Tokens | Notes
 `manage_custom_api` | mutation | - | [Inspect and manage Custom API definitions](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_custom_api)
 `manage_deleted_records` | mutation | ~1078 tokens | [List/detail/restore/check-status of soft-deleted Dataverse records](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_deleted_records)
 `manage_environment_variable` | mutation | ~804 tokens | [Manage environment variables](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_environment_variable)
-`manage_form` | mutation | ~936 tokens | [Manage entity forms](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_form)
+`manage_form` | mutation | ~1328 tokens | [Manage entity forms](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_form)
 `manage_function` | mutation | ~1048 tokens | [Manage Dataverse Power Fx functions](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_function)
 `manage_record` | mutation | ~614 tokens | [Manage a single record (CRUD)](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_record)
 `manage_record_file` | mutation | ~803 tokens | [Manage file and image columns](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_record_file)

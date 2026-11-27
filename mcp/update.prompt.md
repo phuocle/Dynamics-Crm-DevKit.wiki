@@ -60,7 +60,7 @@ That means a compact Markdown table linking to each tool page. There is no `MCP.
 8. Update `MCP-Tools.md` whenever tool docs are added, removed, renamed, or token counts change.
 9. Keep generated temp metadata outside the Wiki folder, or clean it up before finishing.
 10. Do not run full solution builds for documentation-only work.
-11. The live tool count is authoritative. Never hardcode a count from this prompt, from `mcp_template_doc.md` (which still mentions older counts such as 33/36), or from an old page. The count comes from `devkit mcp --tools` and the `tools/list` probe in the same run. Reference counts written anywhere else are informational only.
+11. The installed tool catalog is authoritative. Verify the count with `devkit mcp --tools` and compare the tool names with the metadata export for the same build.
 12. Touch only Wiki `.md` files in this task. The Wiki is a git submodule of the main repo: commit inside `DynamicsCrm.DevKit.Wiki` first, then the main repo picks up the pointer bump — and only when the user asks for a commit. Preserve unrelated working-tree changes everywhere.
 
 ## Source Of Truth
@@ -86,7 +86,7 @@ Source code is only for cross-checking category, implementation path, related re
 <repo-root>\DynamicsCrm.DevKit.Docs\TestAllMcpCall\
 ```
 
-(one file per tool, numbered readonly `1`–`18` then mutation `19`–`40`; golden reference `3.get_audit_history.md`, format spec `format-template.md`).
+(one file per tool, numbered alphabetically in `devkit mcp --tools` order; golden reference `6.get_audit_history.md`, format spec `format-template.md`).
 
 Important source files:
 

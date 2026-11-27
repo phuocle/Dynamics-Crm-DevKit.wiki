@@ -32,13 +32,13 @@ Preferred extraction order:
 
 If the AI environment already exposes the DevKit MCP tools directly, the active tool definitions can be used as the real MCP metadata only when they are known to be loaded from the same current build. Otherwise, run the server and call `tools/list`.
 
-If `tools/list` cannot be obtained, stop and ask before generating the 33 tool docs.
+If the task reserves live MCP verification, use the MCP SDK to read tool metadata from the installed CLI assembly offline. Record the source of verification in the updated pages.
 
 If a tool references MCP resources, the resource metadata must come from `resources/list` or `resources/templates/list` from the same running server. Do not invent resource names from source code alone.
 
 ## Expected Tool Count
 
-For the current v5 MCP server, default `all` should expose 36 tools (16 `readonly` via `--category readonly`).
+Use the enabled tool catalog from the installed CLI.
 
 Before writing tool docs, verify:
 
@@ -46,14 +46,12 @@ Before writing tool docs, verify:
 devkit mcp --tools
 ```
 
-Then verify the exported `tools/list` JSON contains exactly 33 tool objects:
+Compare the names and count in the exported `tools/list` JSON with the installed catalog.
 
 ```powershell
 $json = Get-Content -Raw .\tools-list.json | ConvertFrom-Json
 $json.tools.Count
 ```
-
-Do not create the final set unless the count is exactly 33, unless the user explicitly confirms that the tool count changed.
 
 ## Description Extraction Rules
 
@@ -293,10 +291,10 @@ Describe the normal output shape in concise terms. Mention important structured 
 
 ## Generation Checklist
 
-Before finishing the 33 generated tool docs:
+Before finishing the tool docs:
 
 1. Confirm `DynamicsCrm.DevKit.Wiki/mcp` contains `mcp_template_doc.md`.
-2. Confirm exactly 33 generated docs exist besides the template:
+2. Compare the generated pages with the enabled catalog. Report any historical pages without an enabled tool:
 
 ```powershell
 Get-ChildItem .\DynamicsCrm.DevKit.Wiki\mcp\mcp_*.md |
