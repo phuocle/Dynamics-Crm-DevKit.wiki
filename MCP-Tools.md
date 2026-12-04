@@ -1,44 +1,97 @@
-Tool | Category | Estimated Tokens | Notes
------|----------|------------------|------
-`connection_list` | readonly | ~320 tokens | [List connection groups, aliases and effective policy](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_connection_list)
-`execute_fetchxml` | readonly | ~308 tokens | [Run a FetchXML query](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_execute_fetchxml)
-`execute_sql` | readonly | ~392 tokens | [Run a SQL SELECT query](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_execute_sql)
-`get_audit_history` | readonly | ~595 tokens | [Get record audit history](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_audit_history)
-`get_business_process_flows` | readonly | ~771 tokens | [List business process flows and stages](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_business_process_flows)
-`get_business_rules` | readonly | ~1987 tokens | [List business rules for an entity](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_business_rules)
-`get_custom_controls` | readonly | ~578 tokens | [Discover installed PCF controls](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_custom_controls)
-`get_flows` | readonly | ~745 tokens | [List Power Automate cloud flows and run history](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_flows)
-`get_messages` | readonly | ~2253 tokens | [List SDK messages and custom actions](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_messages)
-`get_plugin_trace_logs` | readonly | ~532 tokens | [List and inspect plugin trace logs](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_plugin_trace_logs)
-`get_plugins` | readonly | ~1205 tokens | [List plugin registrations and steps](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_plugins)
-`get_solution_components` | readonly | ~604 tokens | [List all components inside a solution](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_solution_components)
-`get_system_jobs` | readonly | ~756 tokens | [List and inspect system jobs](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_system_jobs)
-`get_tables` | readonly | ~1330 tokens | [Inspect table metadata, columns, and relationships](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_tables)
-`get_workflows` | readonly | ~2462 tokens | [List classic workflows](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_workflows)
-`parse_record_url` | readonly | ~264 tokens | [Parse a Dynamics 365 URL to entity and record ID](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_parse_record_url)
-`read_instruction` | readonly | ~485 tokens | [Read instruction and schema resource content](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_read_instruction)
-`search_records` | readonly | ~976 tokens | [Search records by keyword or check Relevance Search status](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_search_records)
-`whoami` | readonly | ~481 tokens | [Get current user and environment info](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_whoami)
-`execute_webapi` | mutation | ~538 tokens | [Execute a raw Web API request](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_execute_webapi)
-`generate_demo_data` | mutation | ~754 tokens | [Generate demo data for an entity](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_generate_demo_data)
-`manage_app` | mutation | ~1154 tokens | [Manage model-driven apps](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_app)
-`manage_chart` | mutation | ~1299 tokens | [Manage Dataverse system charts](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_chart)
-`manage_choice` | mutation | ~973 tokens | [Manage global option sets (choices)](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_choice)
-`manage_column` | mutation | ~2231 tokens | [Create or update a table column](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_column)
-`manage_command` | mutation | ~1649 tokens | [Manage modern command bar buttons (appaction) — ONLY for explicitly modern/Power Fx requests](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_command)
-`manage_custom_api` | mutation | - | [Inspect and manage Custom API definitions](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_custom_api)
-`manage_deleted_records` | mutation | ~1078 tokens | [List/detail/restore/check-status of soft-deleted Dataverse records](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_deleted_records)
-`manage_environment_variable` | mutation | ~804 tokens | [Manage environment variables](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_environment_variable)
-`manage_form` | mutation | ~1328 tokens | [Manage entity forms](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_form)
-`manage_function` | mutation | ~1048 tokens | [Manage Dataverse Power Fx functions](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_function)
-`manage_record` | mutation | ~614 tokens | [Manage a single record (CRUD)](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_record)
-`manage_record_file` | mutation | ~803 tokens | [Manage file and image columns](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_record_file)
-`manage_relationship` | mutation | ~1131 tokens | [Manage Dataverse relationships](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_relationship)
-`manage_report` | mutation | ~1094 tokens | [Manage SSRS reports](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_report)
-`manage_ribbon` | mutation | ~1119 tokens | [Manage classic Dataverse ribbon buttons and customizations](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_ribbon)
-`manage_role` | mutation | ~1306 tokens | [Manage security roles](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_role)
-`manage_table` | mutation | ~1113 tokens | [Create or update a Dataverse table](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_table)
-`manage_view` | mutation | ~1250 tokens | [Manage entity views](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_view)
-`manage_webresource` | mutation | ~878 tokens | [Manage web resources](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_webresource)
-`publish_customizations` | mutation | ~541 tokens | [Publish customizations to make changes visible](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_publish_customizations)
-`upsert_records` | mutation | ~789 tokens | [Create or update multiple records in parallel](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_upsert_records)
+# DevKit MCP tools
+
+DevKit exposes 14 tools through one MCP server. Run `devkit mcp --tools` for the installed catalog and `devkit mcp --setup-guide` for client configuration. [Connection routing, dry-run, and confirmation](cli-mcp)
+
+## Current catalog
+
+| Tool | Category | Estimated tokens | Purpose |
+|---|---|---:|---|
+| [`execute_webapi`](mcp_execute_webapi) | mutation | ~877 | Execute a raw Web API request |
+| [`get_context`](mcp_get_context) | readonly | ~354 | Inspect connection identity, .env groups, or parse Dataverse URL |
+| [`inspect_automation`](mcp_inspect_automation) | readonly | ~1254 | Inspect plugins, workflows, cloud flows, BPFs, business rules, and SDK messages |
+| [`inspect_diagnostics`](mcp_inspect_diagnostics) | readonly | ~1083 | Inspect audit history, traces, system jobs, record access, POA, and health checks |
+| [`inspect_metadata`](mcp_inspect_metadata) | readonly | ~1424 | Inspect tables, solution components, layers, dependencies, PCF controls, impact, or env diff |
+| [`manage_admin`](mcp_manage_admin) | mutation | ~2767 | Manage Dataverse security roles, environment variables, organization settings, publishers, solutions, and publishing |
+| [`manage_assets`](mcp_manage_assets) | mutation | ~880 | Manage Dataverse web resources and SSRS reports |
+| [`manage_commanding`](mcp_manage_commanding) | mutation | ~1437 | Manage Dataverse classic ribbon buttons and modern command bar actions |
+| [`manage_data`](mcp_manage_data) | mutation | ~2175 | Manage Dataverse records, bulk upserts and deletes, record files, deleted records, and demo data |
+| [`manage_logic`](mcp_manage_logic) | mutation | ~1689 | Manage Dataverse Custom APIs, Power Fx functions, and automation state |
+| [`manage_schema`](mcp_manage_schema) | mutation | ~3230 | Manage Dataverse tables, columns, relationships, alternate keys, and global choices |
+| [`manage_ui`](mcp_manage_ui) | mutation | ~3953 | Manage Dataverse forms, views, charts, and model-driven apps |
+| [`query_data`](mcp_query_data) | readonly | ~737 | Query Dataverse records (FetchXML, SQL, or Relevance Search) |
+| [`read_instruction`](mcp_read_instruction) | readonly | ~507 | Read instruction and schema resource content |
+
+Category comes from the tool’s MCP read-only annotation. A mutation-capable tool can also offer read actions. Token estimates use the minified protocol metadata length divided by four.
+
+## Resources and prompts
+
+Call [`read_instruction`](mcp_read_instruction) with no arguments to list the 12 instruction guides and four schema resources. Use `name` for a resource URI and `section` to focus a large guide. Run `devkit mcp --prompts` to list the built-in MCP playbooks.
+
+| Prompt | Purpose |
+|---|---|
+| `debug_plugin_error` | Debug Dataverse plugin error end-to-end |
+| `entity_erd` | Generate Mermaid ERD and schema summary |
+| `impact_analysis` | Column or table impact analysis (Where-Used) |
+| `pre_release_audit` | Pre-release solution audit and cross-env diff |
+| `scaffold_mda_module` | Scaffold a Model-Driven App module |
+| `security_troubleshoot` | Troubleshoot Dataverse user record access |
+
+## Migrate from older tool names
+
+Use the current tool and its selector together. Place resource-specific fields in `options` for inspection or `payload` for management when indicated by the current schema. For example, [`inspect_metadata`](mcp_inspect_metadata) reads one table with `{"resource":"tables","name":"account"}`.
+
+| Former tool | Current tool | Selector and migration notes |
+|---|---|---|
+| `connection_list` | [`get_context`](mcp_get_context) | `action="connections"` · Omit env. |
+| `parse_record_url` | [`get_context`](mcp_get_context) | `action="parse_url"` · Pass the URL or GUID in input. |
+| `whoami` | [`get_context`](mcp_get_context) | `action="whoami"` · Omit action to use the default. |
+| `get_plugins` | [`inspect_automation`](mcp_inspect_automation) | `resource="plugins"` · Put plugin filters and download preferences in options. |
+| `get_workflows` | [`inspect_automation`](mcp_inspect_automation) | `resource="workflows"` · Use id for detail. Put resource-specific filters in options. |
+| `get_flows` | [`inspect_automation`](mcp_inspect_automation) | `resource="flows"` · Use id with options.include_definition or options.action set to runs. |
+| `get_business_process_flows` | [`inspect_automation`](mcp_inspect_automation) | `resource="bpfs"` · Use options.include_stages when needed. |
+| `get_business_rules` | [`inspect_automation`](mcp_inspect_automation) | `resource="business_rules"` · Select a table with entity_name. |
+| `get_messages` | [`inspect_automation`](mcp_inspect_automation) | `resource="messages"` · Put message-specific options such as include_custom_actions in options. |
+| `get_audit_history` | [`inspect_diagnostics`](mcp_inspect_diagnostics) | `resource="audit"` · Use entity_name and record_id for record audit detail. |
+| `get_plugin_trace_logs` | [`inspect_diagnostics`](mcp_inspect_diagnostics) | `resource="plugin_traces"` · Pass the trace GUID in record_id for detail. |
+| `get_system_jobs` | [`inspect_diagnostics`](mcp_inspect_diagnostics) | `resource="system_jobs"` · Pass the job GUID in record_id for detail. |
+| `get_tables` | [`inspect_metadata`](mcp_inspect_metadata) | `resource="tables"` · Use name for a single table and detail_level for output depth. |
+| `get_solution_components` | [`inspect_metadata`](mcp_inspect_metadata) | `resource="solution_components"` · Pass the solution in name. |
+| `get_custom_controls` | [`inspect_metadata`](mcp_inspect_metadata) | `resource="custom_controls"` · Use filter and resource-specific options for PCF discovery. |
+| `manage_role` | [`manage_admin`](mcp_manage_admin) | `resource="role"` · Use target for role selection. |
+| `manage_environment_variable` | [`manage_admin`](mcp_manage_admin) | `resource="env_var"` · Use target for variable selection. |
+| `publish_customizations` | [`manage_admin`](mcp_manage_admin) | `resource="publish"` · Use target or payload selectors for targeted publishing. |
+| `manage_report` | [`manage_assets`](mcp_manage_assets) | `resource="report"` · Open the report guide for SSRS and local RDL dataset actions. |
+| `manage_webresource` | [`manage_assets`](mcp_manage_assets) | `resource="webresource"` · Pass file_path in payload when deploying a local file. |
+| `manage_command` | [`manage_commanding`](mcp_manage_commanding) | `resource="command"` · Use this resource for explicitly modern command bar and Power Fx requests. |
+| `manage_ribbon` | [`manage_commanding`](mcp_manage_commanding) | `resource="ribbon"` · Use this resource for generic or classic buttons and JavaScript actions. |
+| `generate_demo_data` | [`manage_data`](mcp_manage_data) | `resource="demo"` · Use action generate or omit action. |
+| `manage_record` | [`manage_data`](mcp_manage_data) | `resource="record"` · Use top-level entity_name and record_id with action-specific payload. |
+| `upsert_records` | [`manage_data`](mcp_manage_data) | `resource="bulk"` · Use `action="upsert"` for up to 5,000 rows per call from inline JSON or a local JSON or CSV file. |
+| `manage_record_file` | [`manage_data`](mcp_manage_data) | `resource="file"` · Use top-level entity_name and record_id with payload.column_name. |
+| `manage_deleted_records` | [`manage_data`](mcp_manage_data) | `resource="deleted"` · Use actions list, detail, restore, status or turn. |
+| `get_custom_apis` | [`manage_logic`](mcp_manage_logic) | `resource="custom_api"` · Use action list or detail. |
+| `manage_custom_api` | [`manage_logic`](mcp_manage_logic) | `resource="custom_api"` · Use action to select list, detail, create, update or delete. |
+| `manage_function` | [`manage_logic`](mcp_manage_logic) | `resource="function"` · Use actions list, detail, validate or invoke. |
+| `manage_table` | [`manage_schema`](mcp_manage_schema) | `resource="table"` · Use inspect_metadata for discovery. Use enable_capabilities for supported one-way capabilities. |
+| `manage_column` | [`manage_schema`](mcp_manage_schema) | `resource="column"` · Use entity_name to identify the table. |
+| `manage_choice` | [`manage_schema`](mcp_manage_schema) | `resource="choice"` · Supply global choice options in payload. |
+| `manage_relationship` | [`manage_schema`](mcp_manage_schema) | `resource="relationship"` · Use action create_1n, create_nn, update, delete, add_target or remove_target. |
+| `manage_app` | [`manage_ui`](mcp_manage_ui) | `resource="app"` · Use payload.operations for updating app navigation. |
+| `manage_chart` | [`manage_ui`](mcp_manage_ui) | `resource="chart"` · Use entity_name for table charts. |
+| `manage_form` | [`manage_ui`](mcp_manage_ui) | `resource="form"` · Use payload.operations for incremental FormXML changes. Use resource dashboard for dashboards. |
+| `manage_view` | [`manage_ui`](mcp_manage_ui) | `resource="view"` · See the current view actions, including copy and grid control binding. |
+| `execute_fetchxml` | [`query_data`](mcp_query_data) | `mode="fetchxml"` · Pass FetchXML in query and use max_records and get_all for paging. |
+| `execute_sql` | [`query_data`](mcp_query_data) | `mode="sql"` · Pass SQL SELECT in query and use max_records and get_all for paging. |
+| `search_records` | [`query_data`](mcp_query_data) | `mode="search"` · Use mode search_status for index status. |
+
+### Routes for previously overlapping operations
+
+| Operation | Current tool and selector |
+|---|---|
+| Change organization auditing | [`manage_admin`](mcp_manage_admin) with `resource="audit"` and `action="set_org"` |
+| Change the search index setting for a table | [`manage_admin`](mcp_manage_admin) with `resource="search_index"` and `action="set_table"` |
+| Change auditing on an existing table or column | [`manage_admin`](mcp_manage_admin) with `resource="audit"` and `action="set_table"` or `"set_column"` |
+| Create or remove an alternate key, including a single-column key | [`manage_schema`](mcp_manage_schema) with `resource="key"` and `action="create"` or `"delete"` |
+| Manage system dashboards | [`manage_ui`](mcp_manage_ui) with `resource="dashboard"` |
+
+Set dry-run at server startup. See [connection policy](cli-mcp#dry-run-and-confirmation) when migrating a request that supplied a per-call dry-run flag.

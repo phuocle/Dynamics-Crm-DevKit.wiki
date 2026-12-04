@@ -38,7 +38,7 @@ If the plugin needs NuGet dependencies, use [Package Project Template](Package-P
 
 ## How do I debug a plugin from Plugin Trace Log?
 
-Use [Debug Plugin](howto-debug-plugin). DevKit can write the plugin execution context as JSON into Plugin Trace Log, then replay it from a [Console Project Template](Console-Project-Template). If an AI agent is connected to DevKit MCP, paste the Plugin Trace Log URL and ask it to extract the JSON with [parse_record_url](mcp_parse_record_url) and [get_plugin_trace_logs](mcp_get_plugin_trace_logs).
+Use [Debug Plugin](howto-debug-plugin). DevKit can write the plugin execution context as JSON into Plugin Trace Log, then replay it from a [Console Project Template](Console-Project-Template). If an AI agent is connected to DevKit MCP, paste the Plugin Trace Log URL and ask it to extract the JSON with [`get_context`](mcp_get_context) with `action='parse_url'` and [`inspect_diagnostics`](mcp_inspect_diagnostics) with `resource='plugin_traces'`.
 
 ## Where are command docs?
 

@@ -9,32 +9,21 @@ mcp_<exact_tool_name>.md
 Examples:
 
 ```text
-mcp_whoami.md
-mcp_manage_ribbon.md
+mcp_get_context.md
+mcp_manage_commanding.md
 ```
 
 The `<exact_tool_name>` value must come from the MCP tool metadata, not from the C# class name.
 
 ## Required Source Of Truth
 
-The source of truth for tool documentation is the real MCP server metadata returned by `tools/list` from the running server.
+Use the protocol metadata from the installed CLI build as the source of truth. The MCP SDK can export this offline after applying `McpServerHost.ConfigureToolCatalog`. When live verification is requested, compare against the server’s `tools/list` response.
 
-Do not manually rewrite, summarize, or reconstruct the tool description from source code when generating docs. Source code can be used to locate the implementation file, category, behavior notes, and examples, but the final "MCP Tool Description (Exact)" section must copy `tool.description` exactly from `tools/list`.
+Copy `tool.description` exactly from the exported protocol metadata. Use source to verify implementation paths, behavior, category, and examples.
 
-Preferred extraction order:
-
-1. Run the current DevKit MCP server with all tools loaded.
-2. Call MCP `tools/list` against that running server.
-3. Call MCP `resources/list` and `resources/templates/list` against that running server.
-4. Save the full `tools/list`, `resources/list`, and `resources/templates/list` responses as local JSON artifacts for verification.
-5. Generate each documentation file from those JSON files.
-6. Use source files only to verify category, implementation path, output shape, warnings, examples, resource relationships, and edge cases.
-
-If the AI environment already exposes the DevKit MCP tools directly, the active tool definitions can be used as the real MCP metadata only when they are known to be loaded from the same current build. Otherwise, run the server and call `tools/list`.
-
-If the task reserves live MCP verification, use the MCP SDK to read tool metadata from the installed CLI assembly offline. Record the source of verification in the updated pages.
-
-If a tool references MCP resources, the resource metadata must come from `resources/list` or `resources/templates/list` from the same running server. Do not invent resource names from source code alone.
+1. Run `devkit mcp --tools` to verify the enabled names and installed build.
+2. Export tools and resource protocol metadata from the installed assembly with the MCP SDK, applying DevKit’s catalog configuration. With explicit authorization for live verification, export the listing responses from the same installed server.
+3. Save metadata outside the Wiki directory. Record the verification method and check implementation behavior against the source and relevant tests.
 
 ## Expected Tool Count
 
@@ -46,7 +35,7 @@ Before writing tool docs, verify:
 devkit mcp --tools
 ```
 
-Compare the names and count in the exported `tools/list` JSON with the installed catalog.
+Compare the names and count in the exported protocol metadata with the installed catalog.
 
 ```powershell
 $json = Get-Content -Raw .\tools-list.json | ConvertFrom-Json
@@ -78,7 +67,7 @@ Some tools rely on MCP resources such as `docs://...` instruction documents or `
 
 For each generated tool page:
 
-1. Call `resources/list` and `resources/templates/list` on the same running MCP server used for `tools/list`.
+1. Use the resource metadata from the same build and extraction method as the tools.
 2. Preserve each resource's exact `name`, `title`, `uri` or `uriTemplate`, `mimeType`, and `description` from the MCP metadata.
 3. Identify related resources by matching resource URIs or names mentioned in:
    - `tool.description`
@@ -148,7 +137,7 @@ from pathlib import Path
 import tiktoken
 
 tools = json.loads(Path("tools-list.json").read_text(encoding="utf-8"))["tools"]
-tool = next(t for t in tools if t["name"] == "whoami")
+tool = next(t for t in tools if t["name"] == "get_context")
 payload = json.dumps(tool, ensure_ascii=False, separators=(",", ":"))
 encoding = tiktoken.get_encoding("o200k_base")
 print(len(encoding.encode(payload)))
@@ -158,7 +147,7 @@ If `tiktoken` is not available, use an approximation and label it as approximate
 
 ```powershell
 $json = Get-Content -Raw .\tools-list.json | ConvertFrom-Json
-$tool = $json.tools | Where-Object name -eq 'whoami'
+$tool = $json.tools | Where-Object name -eq 'get_context'
 $payload = $tool | ConvertTo-Json -Depth 100 -Compress
 [math]::Ceiling($payload.Length / 4)
 ```
@@ -303,12 +292,12 @@ Get-ChildItem .\DynamicsCrm.DevKit.Wiki\mcp\mcp_*.md |
 ```
 
 3. Confirm every generated filename is `mcp_<tool.name>.md`.
-4. Confirm every page has an "MCP Tool Description (Exact)" section copied from `tools/list`.
+4. Confirm every page has an "MCP Tool Description (Exact)" section copied from protocol metadata.
 5. Confirm every page has an estimated token count and records the counting method.
 6. Confirm no generated page uses paraphrased descriptions in the exact description section.
 7. Confirm source paths match and categories match the tool method's `ReadOnly` attribute.
 8. Confirm every page has a "Related MCP Resources" section.
-9. Confirm listed resources exist in `resources/list` or `resources/templates/list` from the same server run.
+9. Confirm listed resources exist in the resource metadata exported for the same CLI build.
 10. Confirm every generated page has a "Prompt Examples" section with at least three practical English prompts.
 11. Confirm resource contents are not copied wholesale into tool pages unless explicitly requested.
 

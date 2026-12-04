@@ -1,7 +1,7 @@
 DynamicsCrm.DevKit supports six Dataverse connection types. The same connection model is used by the VSIX and the CLI, but each host supplies values differently:
 
 * The VSIX stores named connections in `DynamicsCrm.DevKit.json` at the Visual Studio solution root.
-* Normal CLI commands accept `--conn`, explicit `--auth` options, or project `.env` values. `devkit mcp` accepts explicit args or OS `DEVKIT_*` environment variables.
+* Normal CLI commands accept `--conn`, explicit `--auth` options, or project `.env` values. `devkit mcp` uses project `.env` groups or complete explicit connection arguments.
 * `FromPac` reuses an existing Power Platform CLI authentication profile.
 
 ## Connection Types
@@ -85,15 +85,9 @@ The CLI resolves connection values in this order:
 2. Project `.env` file found from the `DynamicsCrm.DevKit.Cli.json` folder or current directory upward.
 3. Empty values, which usually fail validation.
 
-The `devkit mcp` command resolves connection values separately:
+For normal CLI commands, `--conn` takes precedence when you supply a full connection string. For MCP, start with an instance name and optional `--env` to use project `.env` groups, or pass one of `--conn` and complete `--auth` arguments to use a single organization. MCP reads `DEVKIT_*` connection values from the project file in `.env` mode. See [MCP setup and routing](cli-mcp).
 
-1. Explicit command-line arguments.
-2. OS `DEVKIT_*` environment variables.
-3. Empty values, which usually fail validation.
-
-`--conn` has priority when you provide a full Dataverse connection string. Otherwise use `--auth` with the matching fields.
-
-| CLI option | Environment variable | Purpose |
+| CLI option | Project `.env` key | Purpose |
 |---|---|---|
 | `--conn` | `DEVKIT_CONNECTION` | Full Dataverse connection string. |
 | `--auth` | `DEVKIT_AUTH_TYPE` | `Interactive`, `DeviceCode`, `ClientSecret`, `FromPac`, `OAuth`, or `AD`. |

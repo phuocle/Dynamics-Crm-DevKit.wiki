@@ -530,7 +530,7 @@ Use the DevKit MCP server to read the Plugin Trace Log record. Given this Datave
 https://dynamics-crm-devkit-v4.crm.dynamics.com/main.aspx?appid=5fbd4da3-13a5-f011-bbd3-000d3a311238&pagetype=entityrecord&etn=plugintracelog&id=cfacdac8-1bb1-485b-bdcd-5c0b265d6ee7
 ```
 
-MCP parses:
+Call `get_context` with `action="parse_url"` and the URL in `input`. The structured result identifies the trace:
 
 ```json
 {
@@ -540,7 +540,7 @@ MCP parses:
 }
 ```
 
-Then `get_plugin_trace_logs` confirms:
+Then call `inspect_diagnostics` with `resource="plugin_traces"` and the returned GUID in `record_id`:
 
 | Field | Value |
 |---|---|

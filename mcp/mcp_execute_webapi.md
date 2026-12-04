@@ -3,11 +3,11 @@
 | Field | Value |
 |---|---|
 | Tool name | `execute_webapi` |
-| MCP title | `Execute a raw Web API request` |
-| Category | `mutation` |
+| MCP title | Execute a raw Web API request |
+| Category | mutation |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ExecuteWebApiTool.cs` |
-| Estimated token count | `~538 tokens (tools/list tool JSON, o200k_base, measured 2026-11-08)` |
-| Last verified | `2026-11-08` |
+| Estimated token count | ~877 tokens (char_count/4, 2026-12-04) |
+| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
 
 ## MCP Tool Description (Exact)
 
@@ -15,20 +15,19 @@
 Raw Dataverse Web API call. url is relative; SDK adds base URL. PUT/PATCH/DELETE destructive — confirm.
 
 WHEN TO USE:
-- Endpoints not covered by a specialized tool ($metadata, custom actions, one-off data CRUD)
+- Read endpoints not covered by a specialized tool, including $metadata. Writes are limited to verified Dataverse row CRUD endpoints. Batch requests, solution imports, and raw write actions are blocked.
 - Metadata/system endpoints (forms, views, sitemap, schema, choice, webresource, roles, publish, env vars, deleted records, command bar) are BLOCKED/REDIRECTED at runtime to the dedicated tool named in the error
 
 RELATED TOOLS:
-- whoami → current connection identity (GET WhoAmI is redirected here)
-- get_tables / manage_table / manage_column / manage_relationship → schema
-- manage_choice → option sets
-- manage_form / manage_view / manage_app → UI; sitemap via manage_app
-- manage_environment_variable / manage_webresource / manage_role → config
-- manage_command → command bar
-- manage_record_file → file/image column data
-- manage_deleted_records → restore
-- execute_sql → SQL SELECT queries; the ?sql= query option is BLOCKED/REDIRECTED to execute_sql
-- publish_customizations → publish after metadata changes
+- get_context(action='whoami') → current connection identity (GET WhoAmI is redirected here)
+- inspect_metadata(resource='tables') / manage_schema → tables, columns, relationships, choices
+- manage_ui → forms, views, charts, model-driven apps & sitemap
+- manage_commanding → classic ribbon & modern command bar
+- manage_logic → Custom APIs & Power Fx functions
+- manage_assets → web resources & SSRS reports
+- manage_data → record CRUD, bulk upsert, file/image columns, deleted records, demo data
+- manage_admin → security roles, environment variables, publish customizations
+- query_data(mode='sql') → SQL SELECT queries; the ?sql= query option is BLOCKED/REDIRECTED to query_data(mode='sql')
 ```
 
 ## Parameters
@@ -36,11 +35,12 @@ RELATED TOOLS:
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
 | `method` | `string` | No | `"GET"` | GET, POST, PUT, PATCH, or DELETE. Default GET. |
-| `url` | `string` | No | `""` | Relative path, e.g. 'accounts', 'contacts(guid)', '$metadata'. SDK adds base URL. Required. |
-| `body` | `string` | No | `""` | JSON body for POST/PUT/PATCH. Default empty (no body). |
-| `headers` | `string` | No | `""` | Extra headers as JSON object, e.g. '{"Prefer":"return=representation"}'. Default empty. |
-| `include_headers` | `boolean` | No | `false` | Include response headers in text output. Default false. |
-| `max_response_lines` | `integer` | No | `200` | Truncate response body. Use 50 for large outputs ($metadata). Default 200. |
+| `url` | `string` | Yes | - | Relative path, e.g. 'accounts', 'contacts(guid)', '$metadata'. Writes require a Dataverse entity set or a single row. SDK adds base URL. Required. |
+| `body` | `object` | No | - | Dataverse row fields as a JSON object for POST, PUT, or PATCH. Use the logical column names for the target table. |
+| `headers` | `object \| string` | No | - | Extra HTTP headers. Accepts a header map or serialized JSON. |
+| `include_headers` | `boolean \| null` | No | `null` | Include response headers in text output. Default false. |
+| `max_response_lines` | `integer \| null` | No | `null` | Truncate response body. Use 50 for large outputs ($metadata). Default 200. |
+| `env` | `string \| null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
 
 ## Input Schema
 
@@ -51,74 +51,118 @@ RELATED TOOLS:
     "method": {
       "description": "GET, POST, PUT, PATCH, or DELETE. Default GET.",
       "type": "string",
-      "default": "GET"
+      "default": "GET",
+      "enum": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE"
+      ]
     },
     "url": {
-      "description": "Relative path, e.g. 'accounts', 'contacts(guid)', '$metadata'. SDK adds base URL. Required.",
-      "type": "string",
-      "default": ""
+      "description": "Relative path, e.g. 'accounts', 'contacts(guid)', '$metadata'. Writes require a Dataverse entity set or a single row. SDK adds base URL. Required.",
+      "type": "string"
     },
     "body": {
-      "description": "JSON body for POST/PUT/PATCH. Default empty (no body).",
-      "type": "string",
-      "default": ""
+      "type": "object",
+      "description": "Dataverse row fields as a JSON object for POST, PUT, or PATCH. Use the logical column names for the target table.",
+      "properties": {
+        "name": {
+          "description": "Example field. The value type depends on table metadata."
+        },
+        "description": {
+          "description": "Example description field."
+        },
+        "@odata.type": {
+          "type": "string",
+          "description": "Optional OData type annotation."
+        }
+      },
+      "additionalProperties": true
     },
     "headers": {
-      "description": "Extra headers as JSON object, e.g. '{\"Prefer\":\"return=representation\"}'. Default empty.",
-      "type": "string",
-      "default": ""
+      "type": [
+        "object",
+        "string"
+      ],
+      "description": "Extra HTTP headers. Accepts a header map or serialized JSON.",
+      "properties": {
+        "Prefer": {
+          "type": "string",
+          "description": "OData preference, for example return=representation."
+        },
+        "If-Match": {
+          "type": "string",
+          "description": "ETag precondition for an update or delete."
+        },
+        "If-None-Match": {
+          "type": "string",
+          "description": "ETag precondition for a conditional request."
+        }
+      },
+      "additionalProperties": true
     },
     "include_headers": {
       "description": "Include response headers in text output. Default false.",
-      "type": "boolean",
-      "default": false
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null
     },
     "max_response_lines": {
       "description": "Truncate response body. Use 50 for large outputs ($metadata). Default 200.",
-      "type": "integer",
-      "default": 200
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null
+    },
+    "env": {
+      "description": "Optional .env connection group: numeric id (\"1\"), alias (\"prod\"), or \"default\". Omit for startup connection. Call get_context(action='connections') to list groups.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
     }
-  }
+  },
+  "required": [
+    "url"
+  ]
 }
 ```
 
 ## Related MCP Resources
 
-```text
 This tool does not require any MCP resources.
-```
 
 ## When To Use
 
-- Call Dataverse Web API endpoints that no dedicated tool covers, such as `$metadata`, bound/unbound custom actions and functions, or one-off record CRUD.
-- Run an arbitrary GET with OData `$select`/`$filter`/`$expand` when search_records, execute_sql, or execute_fetchxml does not fit the shape you need.
-- POST a one-off SDK-style action (for example a bound `WinOpportunity`-style request) directly against the organization endpoint.
-- Probe response headers and status codes of an endpoint with `include_headers=true` when debugging an integration.
+Read a Dataverse Web API endpoint that has no specialized tool, or perform supported row CRUD.
 
 ## Notes
 
-- `url` must be relative — the SDK adds the organization base URL; absolute URLs are rejected.
-- Destructive: POST/PUT/PATCH/DELETE change data. Confirm with the user before destructive calls; dry-run mode returns a `[DryRun]` "Would execute ..." preview for any non-GET without sending it.
-- Guard rails: metadata/system endpoints (forms, views, sitemap, appmodule, entity/attribute/option-set definitions, web resources, roles, publish, environment variables, deleted-record restore, command bar, plugin/workflow/solution endpoints) are BLOCKED or REDIRECTED at runtime — the `[Error]`/`[Hint]` names the dedicated tool to use instead. `GET whoami` redirects to `whoami`; `?sql=` redirects to `execute_sql`; file/image column endpoints (`/$value`, block-protocol actions, binary single-column uploads) redirect to `manage_record_file`.
-- The response body is truncated to `max_response_lines` (default 200) and 20,000 characters, with a truncation note; set `include_headers=true` to dump response headers.
-- A `$metadata` GET is fetched raw with `Accept: application/xml` automatically applied.
+- Use a relative URL and pass the request body as a JSON object. The gateway redirects covered endpoints and blocks batch requests, raw write actions, and protected system mutations.
+- Use explicit user approval for destructive requests. HTTP DELETE on a supported row endpoint invokes the interactive form policy. Dry-run prevents non-GET requests from being sent.
+- See [dry-run and confirmation](cli-mcp#dry-run-and-confirmation) for startup policy and approval behavior.
 
 ## Example
 
 ```json
 {
   "method": "GET",
-  "url": "accounts?$select=name,revenue&$top=3",
-  "include_headers": false
+  "url": "accounts?$select=name&$top=3"
 }
 ```
 
 ## Output
 
-Success returns a structured `WebApiResult` with `method`, `url`, `statusCode`, `statusText`, `isSuccess`, and the (possibly truncated) `responseBody`; the text summary echoes `METHOD url`, `Status: 200 OK`, an optional `[Response Headers]` block, and the `[Response Body]`, prefixed `[Success]`. Blocked or redirected endpoints return `[Error]` with a `[Hint]` naming the dedicated tool; dry-run for non-GET returns a `[DryRun]` preview with `statusText: "Not executed"`.
+Structured output includes method, URL, status code, success, response body and optional response headers.
 
 ## Prompt Examples
 
-- "Show me how to use `execute_webapi` to call a custom action with a JSON payload."
-- "Use `execute_webapi` to fetch $metadata and show me the first 50 lines."
-- "Check why my GET on savedqueries( ) was rejected by `execute_webapi` and summarize what I should do next."
+- "Read three account names with the Web API."
+- "Inspect the Web API metadata endpoint."
+- "Explain which specialized tool handles a blocked EntityDefinitions request."

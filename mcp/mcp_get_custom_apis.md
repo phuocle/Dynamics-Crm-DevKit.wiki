@@ -1,3 +1,5 @@
-# Custom API tool migration
+## Migrate from `get_custom_apis`
 
-Use [manage_custom_api](mcp_manage_custom_api) with `action='list'` to discover APIs, or with `action='detail'` and `api_name` to inspect one API.
+Use [`manage_logic`](mcp_manage_logic) with `resource="custom_api"`. Use action list or detail.
+
+See the current tool page for request parameters, examples, and related resources. [Full MCP tool catalog](MCP-Tools)

@@ -138,11 +138,15 @@ Pack a solution:
 devkit solution --auth FromPac --pacprofile DEV --json DynamicsCrm.DevKit.Cli.json --profile Pack-Unmanaged
 ```
 
-Start MCP:
+Start MCP from the project directory and list the available tools and prompts with the offline commands.
 
 ```powershell
-devkit mcp DynamicsCrm.DevKit --auth FromPac --pacprofile DEV
+devkit mcp devkit-codex
+devkit mcp --tools
+devkit mcp --prompts
 ```
+
+In the client, call `get_context` with `{"action":"whoami"}` to verify the startup environment.
 
 ## Related Pages
 
