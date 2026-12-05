@@ -6,8 +6,8 @@
 | MCP title | Query Dataverse records (FetchXML, SQL, or Relevance Search) |
 | Category | readonly |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/QueryDataTool.cs` |
-| Estimated token count | ~737 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~785 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 
@@ -20,7 +20,10 @@ MODES:
 - 'search': keyword relevance search across searchable tables (detail_level='full' saves raw payload under .devkit/{envId}/search/)
 - 'search_status': diagnose Dataverse Search provisioning and entity index readiness
 
-Read docs://data_operations_guide, docs://instructions_for_sql, or schema://fetchxml before complex queries.
+Optional read_instruction (name | sections):
+- docs://data_operations_guide | sections: fetchxml=fetchxml_query; search=search_syntax
+- docs://instructions_for_sql | sections: sql=inspect_schema, column_types, paging_limits, conversion_cheat_sheet
+XML schema via resources/read: schema://fetchxml
 ```
 
 ## Parameters
@@ -138,11 +141,7 @@ Read docs://data_operations_guide, docs://instructions_for_sql, or schema://fetc
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `data_operations_guide` | `docs://data_operations_guide` | `text/markdown` | Referenced by tool metadata. Field type formats, FetchXML relationship joins, and search syntax. Read when constructing record values, FetchXML joins, or Dataverse Search queries. |
-| `instructions_for_sql` | `docs://instructions_for_sql` | `text/markdown` | Referenced by tool metadata. Rules, supported operators, and T-SQL conversion cheat sheet for query_data(mode='sql'). Read this before writing complex SQL SELECT queries against Dataverse. |
-| `fetchxml_schema` | `schema://fetchxml` | `application/xml` | Referenced by tool metadata. Returns the XML schema defining the FetchXML query language. Structure: fetch > entity > attribute, filter, link-entity, order. Note: The query_data(mode='fetchxml') tool description and docs://data_operations_guide provide a curated guide. This schema is for advanced/edge cases. |
+This tool does not require any MCP resources.
 
 ## When To Use
 
@@ -152,6 +151,7 @@ Query Dataverse with FetchXML, SQL SELECT or relevance search.
 
 - Control FetchXML paging with max_records and get_all. Use search_status to check search availability and index readiness.
 - FetchXML and SQL can save result files in the workspace. Use export_format import_json for bulk upsert input or none to suppress an export.
+- Instruction guide sections are indexed at the end of the tool description and read with `read_instruction`; both `name` and `section` are required, and the `docs://` guides are not MCP resources.
 
 ## Example
 

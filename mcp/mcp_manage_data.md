@@ -6,8 +6,8 @@
 | MCP title | Manage Dataverse records, bulk upserts and deletes, record files, deleted records, and demo data |
 | Category | mutation |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageDataTool.cs` |
-| Estimated token count | ~2175 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~2205 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 
@@ -21,7 +21,9 @@ RESOURCES & ACTIONS:
 - 'deleted': list (default) | detail | restore | status | turn — Recycle Bin / soft-deleted records
 - 'demo': generate (default) — generate realistic demo records with date distribution
 
-Read docs://data_operations_guide for full payload keys and JSON syntax. For read-only queries, use query_data.
+Optional read_instruction (name | sections):
+- docs://data_operations_guide | sections: record share=record_share; record fields=field_formats; bulk upsert=bulk_upsert; bulk delete=bulk_delete; bulk delete job=bulk_delete_job
+For read-only queries, use query_data.
 ```
 
 ## Parameters
@@ -33,7 +35,7 @@ Read docs://data_operations_guide for full payload keys and JSON syntax. For rea
 | `entity_name` | `string \| null` | No | `null` | Table display or logical name. For bulk delete_job and async_delete, supply the exact table logical name here. |
 | `record_id` | `string \| null` | No | `null` | Record GUID for record and file actions or deleted detail. For bulk delete_job_status, supply the job GUID here. |
 | `solution_name` | `string \| null` | No | `null` | Unmanaged solution Display or unique name (for record solution actions). |
-| `payload` | `object` | No | - | Options for the selected resource and action. Pass a field object in fields_json. For bulk upsert, choose inline rows in records_json or a local JSON or CSV file in records_file_path. For record sharing, provide either user_id or team_id. See docs://data_operations_guide. |
+| `payload` | `object` | No | - | Options for the selected resource and action. Pass a field object in fields_json. For bulk upsert, choose inline rows in records_json or a local JSON or CSV file in records_file_path. For record sharing, provide either user_id or team_id. |
 | `env` | `string \| null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
 
 ## Input Schema
@@ -110,7 +112,7 @@ Read docs://data_operations_guide for full payload keys and JSON syntax. For rea
       "default": null
     },
     "payload": {
-      "description": "Options for the selected resource and action. Pass a field object in fields_json. For bulk upsert, choose inline rows in records_json or a local JSON or CSV file in records_file_path. For record sharing, provide either user_id or team_id. See docs://data_operations_guide.",
+      "description": "Options for the selected resource and action. Pass a field object in fields_json. For bulk upsert, choose inline rows in records_json or a local JSON or CSV file in records_file_path. For record sharing, provide either user_id or team_id.",
       "type": "object",
       "additionalProperties": true,
       "properties": {
@@ -366,10 +368,7 @@ Read docs://data_operations_guide for full payload keys and JSON syntax. For rea
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `data_operations_guide` | `docs://data_operations_guide` | `text/markdown` | Referenced by tool metadata. Field type formats, FetchXML relationship joins, and search syntax. Read when constructing record values, FetchXML joins, or Dataverse Search queries. |
-| `fetchxml_schema` | `schema://fetchxml` | `application/xml` | Inferred from source. Returns the XML schema defining the FetchXML query language. Structure: fetch > entity > attribute, filter, link-entity, order. Note: The query_data(mode='fetchxml') tool description and docs://data_operations_guide provide a curated guide. This schema is for advanced/edge cases. |
+This tool does not require any MCP resources.
 
 ## When To Use
 
@@ -383,6 +382,7 @@ Work with individual records, bulk operations, file and image columns, the Recyc
 - Pass entity_name at the top level for delete_job. Pass the async operation GUID in top-level record_id for delete_job_status. For a whole-table job the interactive form also requires the table logical name.
 - Single-record deletion, file deletion, and disabling the Recycle Bin also follow the Elicitation policy.
 - See [dry-run and confirmation](cli-mcp#dry-run-and-confirmation) for startup policy and approval behavior.
+- Instruction guide sections are indexed at the end of the tool description and read with `read_instruction`; both `name` and `section` are required, and the `docs://` guides are not MCP resources.
 
 ## Example
 

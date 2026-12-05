@@ -6,8 +6,8 @@
 | MCP title | Inspect audit history, traces, system jobs, record access, POA, and health checks |
 | Category | readonly |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/InspectDiagnosticsTool.cs` |
-| Estimated token count | ~1083 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~1105 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 
@@ -19,8 +19,11 @@ RESOURCES:
 - 'plugin_traces': list recent plugin trace logs or inspect one trace by record_id
 - 'system_jobs': list asynchronous system jobs (default status='failed') or inspect one job by record_id
 - 'record_access': inspect direct shares for entity_name + record_id and effective rights for one optional User or Team
-- 'poa_report': count Activity POA rows by type and access source (docs://data_operations_guide)
+- 'poa_report': count Activity POA rows by type and access source
 - 'health_check': pre-release audit for active layers, missing dependencies, unfiltered Update plugins, empty env vars, and audit/trace summary
+
+Optional read_instruction (name | sections):
+- docs://data_operations_guide | sections: record_access, poa_report
 ```
 
 ## Parameters
@@ -187,9 +190,7 @@ RESOURCES:
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `data_operations_guide` | `docs://data_operations_guide` | `text/markdown` | Referenced by tool metadata. Field type formats, FetchXML relationship joins, and search syntax. Read when constructing record values, FetchXML joins, or Dataverse Search queries. |
+This tool does not require any MCP resources.
 
 ## When To Use
 
@@ -199,6 +200,7 @@ Investigate failures, audit changes, record access, and solution health.
 
 - Supply record_id for trace or job detail, and entity_name plus record_id for a specific record’s audit history or access. Use options to supply resource-specific filters.
 - Use options.user_id or options.team_id with record_access to check one principal.
+- Instruction guide sections are indexed at the end of the tool description and read with `read_instruction`; both `name` and `section` are required, and the `docs://` guides are not MCP resources.
 
 ## Example
 

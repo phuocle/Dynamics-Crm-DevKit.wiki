@@ -6,8 +6,8 @@
 | MCP title | Manage Dataverse Custom APIs, Power Fx functions, and automation state |
 | Category | mutation |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageLogicTool.cs` |
-| Estimated token count | ~1689 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~1703 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 
@@ -20,7 +20,9 @@ RESOURCES & ACTIONS:
 
 - 'flow' | 'workflow' | 'business_rule' | 'bpf': activate | deactivate by definition GUID in id
 
-Read docs://server_logic_guide for payload contracts. For read-only inspection of plugins, workflows, flows, BPFs, business rules, or SDK messages, use inspect_automation.
+Optional read_instruction (name | sections):
+- docs://server_logic_guide | sections: custom_api, function; activate/deactivate=set_state
+For read-only inspection of plugins, workflows, flows, BPFs, business rules, or SDK messages, use inspect_automation.
 ```
 
 ## Parameters
@@ -32,7 +34,7 @@ Read docs://server_logic_guide for payload contracts. For read-only inspection o
 | `name` | `string \| null` | No | `null` | Target name: api_name or function_name (Display Name, unique name, or GUID). |
 | `entity_name` | `string \| null` | No | `null` | custom_api only: bound entity Display or logical name. |
 | `solution_name` | `string \| null` | No | `null` | Unmanaged solution Display or unique name. |
-| `payload` | `object` | No | - | Resource-specific JSON object. For custom_api, supply request_parameters and response_properties as arrays of objects. For function, supply definition_json and arguments_json as objects. See docs://server_logic_guide. |
+| `payload` | `object` | No | - | Resource-specific JSON object. For custom_api, supply request_parameters and response_properties as arrays of objects. For function, supply definition_json and arguments_json as objects. |
 | `env` | `string \| null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
 | `id` | `string \| null` | No | `null` | Automation only: workflowid (definition GUID) for flow, workflow, business_rule, or bpf. Omit name, entity_name, and solution_name. |
 
@@ -94,7 +96,7 @@ Read docs://server_logic_guide for payload contracts. For read-only inspection o
       "default": null
     },
     "payload": {
-      "description": "Resource-specific JSON object. For custom_api, supply request_parameters and response_properties as arrays of objects. For function, supply definition_json and arguments_json as objects. See docs://server_logic_guide.",
+      "description": "Resource-specific JSON object. For custom_api, supply request_parameters and response_properties as arrays of objects. For function, supply definition_json and arguments_json as objects.",
       "type": "object",
       "additionalProperties": true,
       "properties": {
@@ -346,9 +348,7 @@ Read docs://server_logic_guide for payload contracts. For read-only inspection o
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `server_logic_guide` | `docs://server_logic_guide` | `text/markdown` | Referenced by tool metadata. Custom API mutation payload examples, filtering patterns, list/detail modes, and entity scoping for server-logic tools. |
+This tool does not require any MCP resources.
 
 ## When To Use
 
@@ -359,6 +359,7 @@ Manage Custom API definitions, work with Power Fx functions, and activate or dea
 - Use inspect_automation to inspect automation definitions. For activation, pass the definition GUID in id.
 - Function create/update/delete are gated. Deleting a Custom API or removing its parameters or response properties follows the Elicitation policy.
 - See [dry-run and confirmation](cli-mcp#dry-run-and-confirmation) for startup policy and approval behavior.
+- Instruction guide sections are indexed at the end of the tool description and read with `read_instruction`; both `name` and `section` are required, and the `docs://` guides are not MCP resources.
 
 ## Example
 

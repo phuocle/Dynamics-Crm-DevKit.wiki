@@ -6,8 +6,8 @@
 | MCP title | Manage Dataverse tables, columns, relationships, alternate keys, and global choices |
 | Category | mutation |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageSchemaTool.cs` |
-| Estimated token count | ~3230 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~3230 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 
@@ -23,7 +23,9 @@ RESOURCES & ACTIONS:
 
 (Table and column deletion are intentionally unsupported — remove dependencies first and delete in Power Apps Maker Portal.)
 
-Read docs://schema_tools_guide (sections: table, key, column, relationship, choice) for full payload properties. Use inspect_metadata(resource='tables') to inspect existing schema and manage_admin(resource='publish') to publish changes.
+Optional read_instruction (name | sections):
+- docs://schema_tools_guide | sections: table, column; autonumber=column_autonumber; relationship, key, choice
+Use inspect_metadata(resource='tables') to inspect existing schema and manage_admin(resource='publish') to publish changes.
 ```
 
 ## Parameters
@@ -35,7 +37,7 @@ Read docs://schema_tools_guide (sections: table, key, column, relationship, choi
 | `entity_name` | `string \| null` | No | `null` | Table Display or logical name (required for column and key; optional for table/relationship polymorphic). |
 | `name` | `string \| null` | No | `null` | Target name: table logical_name, column logical_name, relationship_name, key logical_name, or global choice optionset_name. |
 | `solution_name` | `string \| null` | No | `null` | Unmanaged solution Display or unique name (required for creates and label-only choice adds). |
-| `payload` | `object` | No | - | Resource-specific metadata properties JSON object. Read docs://schema_tools_guide for all keys. |
+| `payload` | `object` | No | - | Resource-specific metadata properties JSON object. |
 | `env` | `string \| null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
 
 ## Input Schema
@@ -98,7 +100,7 @@ Read docs://schema_tools_guide (sections: table, key, column, relationship, choi
       "default": null
     },
     "payload": {
-      "description": "Resource-specific metadata properties JSON object. Read docs://schema_tools_guide for all keys.",
+      "description": "Resource-specific metadata properties JSON object.",
       "type": "object",
       "additionalProperties": true,
       "properties": {
@@ -553,9 +555,7 @@ Read docs://schema_tools_guide (sections: table, key, column, relationship, choi
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `schema_tools_guide` | `docs://schema_tools_guide` | `text/markdown` | Referenced by tool metadata. Rules, type matrices, and immutable property lists for schema tools. Read before complex table, column, or relationship changes and when resolving schema errors. |
+This tool does not require any MCP resources.
 
 ## When To Use
 
@@ -568,6 +568,7 @@ Create or update table schema, relationships, alternate keys, and global choices
 - To change auditing on an existing table or column, use manage_admin with resource audit. To change a table’s search indexing, use resource search_index on manage_admin. Manage alternate keys through the key resource.
 - Table and column actions support upsert, create and update. Table or column deletion is unavailable here.
 - See [dry-run and confirmation](cli-mcp#dry-run-and-confirmation) for startup policy and approval behavior.
+- Instruction guide sections are indexed at the end of the tool description and read with `read_instruction`; both `name` and `section` are required, and the `docs://` guides are not MCP resources.
 
 ## Example
 

@@ -6,13 +6,13 @@
 | MCP title | Inspect plugins, workflows, cloud flows, BPFs, business rules, and SDK messages |
 | Category | readonly |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/InspectAutomationTool.cs` |
-| Estimated token count | ~1254 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~1282 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Inspect Dataverse server-side logic and automation definitions. Read docs://server_logic_guide for filtering and list/detail modes.
+Inspect Dataverse server-side logic and automation definitions.
 
 RESOURCES:
 - 'plugins': assemblies, types, steps, images, or download DLL/.nupkg (options.download=true)
@@ -23,6 +23,9 @@ RESOURCES:
 - 'slas': Service Level Agreements & SLA items (id set = detail)
 - 'duplicate_rules': Duplicate Detection Rules & conditions (id set = detail)
 - 'messages': SDK messages and legacy workflow Custom Actions (MIGRATION RULE: inspect/convert ONE custom action at a time in detail mode)
+
+Optional read_instruction (name | sections):
+- docs://server_logic_guide | sections: tool_overview, list_vs_detail, plugins, workflows, flows, bpfs, business_rules, messages
 ```
 
 ## Parameters
@@ -214,9 +217,7 @@ RESOURCES:
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `server_logic_guide` | `docs://server_logic_guide` | `text/markdown` | Referenced by tool metadata. Custom API mutation payload examples, filtering patterns, list/detail modes, and entity scoping for server-logic tools. |
+This tool does not require any MCP resources.
 
 ## When To Use
 
@@ -226,6 +227,7 @@ Inspect registered server logic and automation definitions.
 
 - Choose the automation resource and use id for supported detail operations. Cloud flow definitions use options.include_definition and run history uses options.action set to runs.
 - Use manage_logic to activate or deactivate an existing flow, workflow, business rule or BPF. Plugin deployment uses devkit server.
+- Instruction guide sections are indexed at the end of the tool description and read with `read_instruction`; both `name` and `section` are required, and the `docs://` guides are not MCP resources.
 
 ## Example
 

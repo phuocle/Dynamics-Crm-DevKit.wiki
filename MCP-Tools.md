@@ -8,24 +8,24 @@ DevKit exposes 14 tools through one MCP server. Run `devkit mcp --tools` for the
 |---|---|---:|---|
 | [`execute_webapi`](mcp_execute_webapi) | mutation | ~877 | Execute a raw Web API request |
 | [`get_context`](mcp_get_context) | readonly | ~354 | Inspect connection identity, .env groups, or parse Dataverse URL |
-| [`inspect_automation`](mcp_inspect_automation) | readonly | ~1254 | Inspect plugins, workflows, cloud flows, BPFs, business rules, and SDK messages |
-| [`inspect_diagnostics`](mcp_inspect_diagnostics) | readonly | ~1083 | Inspect audit history, traces, system jobs, record access, POA, and health checks |
-| [`inspect_metadata`](mcp_inspect_metadata) | readonly | ~1424 | Inspect tables, solution components, layers, dependencies, PCF controls, impact, or env diff |
-| [`manage_admin`](mcp_manage_admin) | mutation | ~2767 | Manage Dataverse security roles, environment variables, organization settings, publishers, solutions, and publishing |
-| [`manage_assets`](mcp_manage_assets) | mutation | ~880 | Manage Dataverse web resources and SSRS reports |
-| [`manage_commanding`](mcp_manage_commanding) | mutation | ~1437 | Manage Dataverse classic ribbon buttons and modern command bar actions |
-| [`manage_data`](mcp_manage_data) | mutation | ~2175 | Manage Dataverse records, bulk upserts and deletes, record files, deleted records, and demo data |
-| [`manage_logic`](mcp_manage_logic) | mutation | ~1689 | Manage Dataverse Custom APIs, Power Fx functions, and automation state |
+| [`inspect_automation`](mcp_inspect_automation) | readonly | ~1282 | Inspect plugins, workflows, cloud flows, BPFs, business rules, and SDK messages |
+| [`inspect_diagnostics`](mcp_inspect_diagnostics) | readonly | ~1105 | Inspect audit history, traces, system jobs, record access, POA, and health checks |
+| [`inspect_metadata`](mcp_inspect_metadata) | readonly | ~1430 | Inspect tables, solution components, layers, dependencies, PCF controls, impact, or env diff |
+| [`manage_admin`](mcp_manage_admin) | mutation | ~2795 | Manage Dataverse security roles, environment variables, organization settings, publishers, solutions, and publishing |
+| [`manage_assets`](mcp_manage_assets) | mutation | ~931 | Manage Dataverse web resources and SSRS reports |
+| [`manage_commanding`](mcp_manage_commanding) | mutation | ~1488 | Manage Dataverse classic ribbon buttons and modern command bar actions |
+| [`manage_data`](mcp_manage_data) | mutation | ~2205 | Manage Dataverse records, bulk upserts and deletes, record files, deleted records, and demo data |
+| [`manage_logic`](mcp_manage_logic) | mutation | ~1703 | Manage Dataverse Custom APIs, Power Fx functions, and automation state |
 | [`manage_schema`](mcp_manage_schema) | mutation | ~3230 | Manage Dataverse tables, columns, relationships, alternate keys, and global choices |
-| [`manage_ui`](mcp_manage_ui) | mutation | ~3953 | Manage Dataverse forms, views, charts, and model-driven apps |
-| [`query_data`](mcp_query_data) | readonly | ~737 | Query Dataverse records (FetchXML, SQL, or Relevance Search) |
-| [`read_instruction`](mcp_read_instruction) | readonly | ~507 | Read instruction and schema resource content |
+| [`manage_ui`](mcp_manage_ui) | mutation | ~4190 | Manage Dataverse forms, views, charts, and model-driven apps |
+| [`query_data`](mcp_query_data) | readonly | ~785 | Query Dataverse records (FetchXML, SQL, or Relevance Search) |
+| [`read_instruction`](mcp_read_instruction) | readonly | ~352 | Read exact sections of the docs:// instruction guides |
 
 Category comes from the tool’s MCP read-only annotation. A mutation-capable tool can also offer read actions. Token estimates use the minified protocol metadata length divided by four.
 
 ## Resources and prompts
 
-Call [`read_instruction`](mcp_read_instruction) with no arguments to list the 12 instruction guides and four schema resources. Use `name` for a resource URI and `section` to focus a large guide. Run `devkit mcp --prompts` to list the built-in MCP playbooks.
+The four `schema://` XML schemas are MCP resources read with `resources/read`. The 12 `docs://` instruction guides are not resources: each tool description ends with an index of the guide sections that tool uses, and [`read_instruction`](mcp_read_instruction) returns those sections when given both `name` and `section`. Run `devkit mcp --prompts` to list the built-in MCP playbooks.
 
 | Prompt | Purpose |
 |---|---|

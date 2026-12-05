@@ -6,8 +6,8 @@
 | MCP title | Manage Dataverse classic ribbon buttons and modern command bar actions |
 | Category | mutation |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageCommandingTool.cs` |
-| Estimated token count | ~1437 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~1488 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 
@@ -19,8 +19,12 @@ CRITICAL ROUTING GUARDRAIL:
 - Use resource='command' (modern appaction) ONLY when the user EXPLICITLY asks for modern command bar, Power Fx command, appaction, or Command Designer. When in doubt, use 'ribbon'.
 
 RESOURCES & ACTIONS:
-- 'ribbon': list | buttons | detail | update | undo (read docs://instructions_for_manage_ribbon)
-- 'command': list | detail | create | update | delete | hide | show | add_flyout | update_flyout | add_flyout_item | remove_flyout_item | add_split_button | update_split_button (read docs://instructions_for_manage_command)
+- 'ribbon': list | buttons | detail | update | undo
+- 'command': list | detail | create | update | delete | hide | show | add_flyout | update_flyout | add_flyout_item | remove_flyout_item | add_split_button | update_split_button
+
+Optional read_instruction (name | sections):
+- docs://instructions_for_manage_ribbon | sections: update=operation_contract
+- docs://instructions_for_manage_command | sections: create, update, delete, dependencies_publishing, visibility, flyout_split
 ```
 
 ## Parameters
@@ -104,7 +108,7 @@ RESOURCES & ACTIONS:
             "array",
             "string"
           ],
-          "description": "ribbon update. RibbonDiffXml operations. See docs://instructions_for_manage_ribbon.",
+          "description": "ribbon update. RibbonDiffXml operations (optional guide: docs://instructions_for_manage_ribbon section 'operation_contract').",
           "items": {
             "type": "object",
             "description": "Operation parameters depend on the action.",
@@ -261,10 +265,7 @@ RESOURCES & ACTIONS:
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `instructions_for_manage_ribbon` | `docs://instructions_for_manage_ribbon` | `text/markdown` | Referenced by tool metadata. Operation fields, examples, and publish workflow for manage_commanding(resource='ribbon'). Read before updating classic ribbon buttons. |
-| `instructions_for_manage_command` | `docs://instructions_for_manage_command` | `text/markdown` | Referenced by tool metadata. Create, update, and delete examples and dependency handling for manage_commanding(resource='command'). |
+This tool does not require any MCP resources.
 
 ## When To Use
 
@@ -275,6 +276,7 @@ Inspect and customize buttons using the classic ribbon or the modern command bar
 - Choose ribbon for generic, JavaScript, Ribbon Workbench, and classic requests. Choose command for explicitly modern appaction or Power Fx requests.
 - Modern command deletion and flyout item removal follow the Elicitation policy. Keep ribbon operations in payload.operations.
 - See [dry-run and confirmation](cli-mcp#dry-run-and-confirmation) for startup policy and approval behavior.
+- Instruction guide sections are indexed at the end of the tool description and read with `read_instruction`; both `name` and `section` are required, and the `docs://` guides are not MCP resources.
 
 ## Example
 

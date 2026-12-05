@@ -6,8 +6,8 @@
 | MCP title | Inspect tables, solution components, layers, dependencies, PCF controls, impact, or env diff |
 | Category | readonly |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/InspectMetadataTool.cs` |
-| Estimated token count | ~1424 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~1430 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 
@@ -24,7 +24,8 @@ RESOURCES:
 - 'impact': where-used blast radius for a table (name) or column (name + filter) across forms, views, formulas, plugins, workflows, keys, dependencies
 - 'env_diff': compare two .env orgs (options.compare_env, scope='solution'|'table'|'env_vars'|'roles')
 
-Read docs://schema_tools_guide (sections: dependencies, component_layers, table, column) for schema rules.
+Optional read_instruction (name | sections):
+- docs://schema_tools_guide | sections: dependencies, component_layers, table, column
 ```
 
 ## Parameters
@@ -221,8 +222,6 @@ Read docs://schema_tools_guide (sections: dependencies, component_layers, table,
 
 | Resource | URI / URI template | MIME type | Reason |
 |---|---|---|---|
-| `instructions_for_manage_app` | `docs://instructions_for_manage_app` | `text/markdown` | Inferred from source. Rules and examples for managing model-driven apps and app navigation through manage_ui(resource='app'). Read this before creating or modifying model-driven apps, sitemaps, or app navigation. |
-| `schema_tools_guide` | `docs://schema_tools_guide` | `text/markdown` | Referenced by tool metadata. Rules, type matrices, and immutable property lists for schema tools. Read before complex table, column, or relationship changes and when resolving schema errors. |
 | `formxml_schema` | `schema://formxml` | `application/xml` | Inferred from source. Returns the XML schema defining the structure of Dataverse forms. FormType is the root element. Structure: form > tabs > tab > columns > column > sections > section > rows > row > cell > control. Read this schema before creating or modifying FormXML. |
 
 ## When To Use
@@ -233,6 +232,7 @@ Inspect schema and solution metadata before making or reviewing changes.
 
 - Use name for a table or solution selector, and options for resource-specific inputs. Set detail_level to full when inspecting formula dependencies or the complete schema.
 - With env_diff, select the base group with env and the comparison group with options.compare_env.
+- Instruction guide sections are indexed at the end of the tool description and read with `read_instruction`; both `name` and `section` are required, and the `docs://` guides are not MCP resources.
 
 ## Example
 

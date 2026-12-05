@@ -6,8 +6,8 @@
 | MCP title | Inspect connection identity, .env groups, or parse Dataverse URL |
 | Category | readonly |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/GetContextTool.cs` |
-| Estimated token count | ~354 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~354 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 

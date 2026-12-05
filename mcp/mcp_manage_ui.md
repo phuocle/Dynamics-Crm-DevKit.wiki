@@ -6,8 +6,8 @@
 | MCP title | Manage Dataverse forms, views, charts, and model-driven apps |
 | Category | mutation |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageUiTool.cs` |
-| Estimated token count | ~3953 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~4190 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 
@@ -24,9 +24,12 @@ Manage model-driven app UI artifacts. Select a resource and its action.
 | app | List can filter by name. Create takes solution_name and payload.display_name. Existing apps use id (GUID) or name. Component actions may also require entity_name. |
 | offline_profile | Use id or name for an existing profile. add_entity and remove_entity also require entity_name. |
 
-For forms see docs://instructions_for_formxml (sections: create, roles, order, fields, subgrid, pcf, navigation) and schema://formxml.
-For views see docs://instructions_for_views and schema://layoutxml. For apps see docs://instructions_for_manage_app and schema://sitemapxml.
-See docs://schema_tools_guide (section: chart) for chart examples. Use manage_commanding for command bars.
+Optional read_instruction (name | sections):
+- docs://instructions_for_formxml | sections: create=create_form; roles=read_roles, set_roles; order=set_order; state=set_state; delete=delete_form; update=operation_contract, tabs_sections, tab_section_positioning, manage_fields, manage_subgrid, form_webresource, form_pcf, related_navigation, libraries_events, specialized_controls; safety=backup, rollback, verify_fields, before_changes, after_changes; conventions=naming_conventions, placement_rules; reference=structure_reference, control_classids; dashboards
+- docs://instructions_for_views | sections: query=fetchxml_query; quick_find; icons=custom_icons; pcf=view_pcf; state=set_state; delete=delete_view; share=share_personal_view; names=view_names; description_solution; structure, layoutxml, hidden_columns; safety=auto_backup, rollback, verify_fields, after_changes
+- docs://instructions_for_manage_app | sections: create=create_app; update=update_app; nav=nav_positions, nav_examples; roles=app_roles; settings=app_settings; add_components=app_components, pages_bpf_wiring; golden_rules, read_before_write; notifications=in_app_notifications
+- docs://schema_tools_guide | sections: chart
+XML schemas via resources/read: schema://formxml, schema://layoutxml, schema://sitemapxml. Use manage_commanding for command bars.
 ```
 
 ## Parameters
@@ -696,10 +699,6 @@ See docs://schema_tools_guide (section: chart) for chart examples. Use manage_co
 
 | Resource | URI / URI template | MIME type | Reason |
 |---|---|---|---|
-| `instructions_for_manage_app` | `docs://instructions_for_manage_app` | `text/markdown` | Referenced by tool metadata. Rules and examples for managing model-driven apps and app navigation through manage_ui(resource='app'). Read this before creating or modifying model-driven apps, sitemaps, or app navigation. |
-| `formxml_instructions` | `docs://instructions_for_formxml` | `text/markdown` | Referenced by tool metadata. Rules and best practices for modifying Dataverse form XML definitions. Read this before making any changes to FormXML via manage_ui(resource='form'). |
-| `layoutxml_instructions` | `docs://instructions_for_views` | `text/markdown` | Referenced by tool metadata. Rules and best practices for modifying Dataverse view definitions. Read this before creating or modifying views via manage_ui(resource='view'). |
-| `schema_tools_guide` | `docs://schema_tools_guide` | `text/markdown` | Referenced by tool metadata. Rules, type matrices, and immutable property lists for schema tools. Read before complex table, column, or relationship changes and when resolving schema errors. |
 | `formxml_schema` | `schema://formxml` | `application/xml` | Referenced by tool metadata. Returns the XML schema defining the structure of Dataverse forms. FormType is the root element. Structure: form > tabs > tab > columns > column > sections > section > rows > row > cell > control. Read this schema before creating or modifying FormXML. |
 | `layoutxml_schema` | `schema://layoutxml` | `application/xml` | Referenced by tool metadata. Returns the XML schema defining the column layout of Dataverse views. Structure: grid > row > cell (with name and width attributes). Read this schema before creating or modifying view column layouts. |
 | `sitemapxml_schema` | `schema://sitemapxml` | `text/markdown` | Referenced by tool metadata. Returns XML schemas and instructions for Dataverse sitemap (app navigation). Includes SiteMap.xsd, SiteMapType.xsd, and generation rules with examples. |
@@ -714,6 +713,7 @@ Inspect and customize forms, views, charts, dashboards, themes, model-driven app
 - Inspect PCF controls with inspect_metadata. Bind form controls through form operations and view controls through bind_control, update_control or unbind_control.
 - Form, view, dashboard, chart and classic theme deletion, and offline profile remove_entity follow the Elicitation policy.
 - See [dry-run and confirmation](cli-mcp#dry-run-and-confirmation) for startup policy and approval behavior.
+- Instruction guide sections are indexed at the end of the tool description and read with `read_instruction`; both `name` and `section` are required, and the `docs://` guides are not MCP resources.
 
 ## Example
 

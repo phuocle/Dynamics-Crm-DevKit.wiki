@@ -6,8 +6,8 @@
 | MCP title | Manage Dataverse security roles, environment variables, organization settings, publishers, solutions, and publishing |
 | Category | mutation |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageAdminTool.cs` |
-| Estimated token count | ~2767 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~2795 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 
@@ -26,7 +26,9 @@ RESOURCES & ACTIONS:
 - 'search_index': status (default) | set_org | set_table | set_find_columns (Dataverse Search org/table index & Quick Find View Find Columns; Elicitation when disabling org search)
 - 'publish': publish (default) — targeted PublishXml or full PublishAll (when no targets are supplied)
 
-Read docs://instructions_for_manage_admin for payload examples. Use get_context(action='whoami') to inspect the current user and direct roles, and inspect_diagnostics(resource='system_jobs') to monitor async publish jobs.
+Optional read_instruction (name | sections):
+- docs://instructions_for_manage_admin | sections: role, field_security, env_var; org_setting=org_settings; publisher; solution=solution_lifecycle; remove_active_layer, audit, publish
+Use get_context(action='whoami') to inspect the current user and direct roles, and inspect_diagnostics(resource='system_jobs') to monitor async publish jobs.
 ```
 
 ## Parameters
@@ -38,7 +40,7 @@ Read docs://instructions_for_manage_admin for payload examples. Use get_context(
 | `target` | `string \| null` | No | `null` | Primary target: field_security profile GUID, role GUID/name, variable_name for env_var, org_setting key, publisher GUID/name/prefix, solution GUID/name (or component object GUID for solution remove_active_layer), or comma-separated entities for publish. |
 | `entity_name` | `string \| null` | No | `null` | role: filter privileges by entity (detail/user); publish: fallback entity list when target is empty. |
 | `solution_name` | `string \| null` | No | `null` | Unmanaged solution Display or unique name (role create/update/copy, env_var list/create). |
-| `payload` | `object` | No | - | Resource-specific JSON object. Read docs://instructions_for_manage_admin for full keys. publisher: {unique_name, display_name, description, prefix, option_value_prefix, max_records, include_microsoft}. solution lifecycle: {unique_name, display_name, description, version, publisher, managed, include_managed, max_records, output_path, target_version}. solution remove_active_layer: {component_type}. |
+| `payload` | `object` | No | - | Resource-specific JSON object. publisher: {unique_name, display_name, description, prefix, option_value_prefix, max_records, include_microsoft}. solution lifecycle: {unique_name, display_name, description, version, publisher, managed, include_managed, max_records, output_path, target_version}. solution remove_active_layer: {component_type}. |
 | `env` | `string \| null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
 
 ## Input Schema
@@ -121,7 +123,7 @@ Read docs://instructions_for_manage_admin for payload examples. Use get_context(
       "default": null
     },
     "payload": {
-      "description": "Resource-specific JSON object. Read docs://instructions_for_manage_admin for full keys. publisher: {unique_name, display_name, description, prefix, option_value_prefix, max_records, include_microsoft}. solution lifecycle: {unique_name, display_name, description, version, publisher, managed, include_managed, max_records, output_path, target_version}. solution remove_active_layer: {component_type}.",
+      "description": "Resource-specific JSON object. publisher: {unique_name, display_name, description, prefix, option_value_prefix, max_records, include_microsoft}. solution lifecycle: {unique_name, display_name, description, version, publisher, managed, include_managed, max_records, output_path, target_version}. solution remove_active_layer: {component_type}.",
       "type": "object",
       "additionalProperties": true,
       "properties": {
@@ -419,9 +421,7 @@ Read docs://instructions_for_manage_admin for payload examples. Use get_context(
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `instructions_for_manage_admin` | `docs://instructions_for_manage_admin` | `text/markdown` | Referenced by tool metadata. Payload examples for manage_admin roles and environment variables, plus publish inputs. |
+This tool does not require any MCP resources.
 
 ## When To Use
 
@@ -434,6 +434,7 @@ Administer security, settings, solutions, connection references, search, audits,
 - For solution import, pass the ZIP path in payload.file_path. Set payload.async for asynchronous import and use the returned asyncOperationId to check system jobs. For connection reference detail or bind, pass its GUID or logical name in target. Bind takes payload.connection_id.
 - Publishing with no targets runs PublishAll. Provide target or supported payload selectors to scope a publish.
 - See [dry-run and confirmation](cli-mcp#dry-run-and-confirmation) for startup policy and approval behavior.
+- Instruction guide sections are indexed at the end of the tool description and read with `read_instruction`; both `name` and `section` are required, and the `docs://` guides are not MCP resources.
 
 ## Example
 

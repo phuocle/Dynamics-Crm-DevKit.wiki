@@ -6,8 +6,8 @@
 | MCP title | Manage Dataverse web resources and SSRS reports |
 | Category | mutation |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageAssetsTool.cs` |
-| Estimated token count | ~880 tokens (char_count/4, 2026-12-04) |
-| Last verified | 2026-12-04 (installed CLI protocol metadata via MCP SDK, offline) |
+| Estimated token count | ~931 tokens (char_count/4, 2026-12-05) |
+| Last verified | 2026-12-05 (CLI protocol metadata via offline in-process MCP probe of the current build) |
 
 ## MCP Tool Description (Exact)
 
@@ -15,8 +15,13 @@
 Manage file-backed Dataverse assets: Web Resources (JS, HTML, CSS, XML, PNG, JPG, GIF, XAP, XSL, ICO, SVG, RESX) and SSRS Reports (including local RDL dataset authoring).
 
 RESOURCES & ACTIONS:
-- 'webresource': list | detail | create | update | delete (read docs://instructions_for_manage_webresource)
-- 'report': list | detail | create | download | update | add_dataset | update_dataset (read docs://instructions_for_manage_report & docs://instructions_for_views)
+- 'webresource': list | detail | create | update | delete
+- 'report': list | detail | create | download | update | add_dataset | update_dataset
+
+Optional read_instruction (name | sections):
+- docs://instructions_for_manage_webresource | sections: list/detail=list_detail; create, update, delete
+- docs://instructions_for_manage_report | sections: actions; local_files, update_language, local_datasets
+- docs://instructions_for_views | sections: add_dataset=fetchxml_query
 ```
 
 ## Parameters
@@ -166,11 +171,7 @@ RESOURCES & ACTIONS:
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `instructions_for_manage_report` | `docs://instructions_for_manage_report` | `text/markdown` | Referenced by tool metadata. Local RDL and dataset workflows, FetchXML support, and Dataverse report deployment for manage_assets(resource='report'). |
-| `instructions_for_manage_webresource` | `docs://instructions_for_manage_webresource` | `text/markdown` | Referenced by tool metadata. Create, update, and delete payload examples for manage_assets(resource='webresource'). |
-| `layoutxml_instructions` | `docs://instructions_for_views` | `text/markdown` | Referenced by tool metadata. Rules and best practices for modifying Dataverse view definitions. Read this before creating or modifying views via manage_ui(resource='view'). |
+This tool does not require any MCP resources.
 
 ## When To Use
 
@@ -181,6 +182,7 @@ Browse, deploy and retrieve web resources and SSRS reports, or edit datasets in 
 - Use the top-level id or name selectors and the guide’s action-specific payload. Path arguments refer to files available to the MCP server.
 - Web resource deletion follows the Elicitation policy. Report add_dataset and update_dataset edit a local RDL.
 - See [dry-run and confirmation](cli-mcp#dry-run-and-confirmation) for startup policy and approval behavior.
+- Instruction guide sections are indexed at the end of the tool description and read with `read_instruction`; both `name` and `section` are required, and the `docs://` guides are not MCP resources.
 
 ## Example
 

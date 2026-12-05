@@ -63,7 +63,7 @@ For each tool:
 
 ## Resource Extraction Rules
 
-Some tools rely on MCP resources such as `docs://...` instruction documents or `schema://...` schemas.
+Some tools rely on MCP resources such as the `schema://...` XML schemas. The `docs://...` instruction guides are not MCP resources: each tool description ends with an index of the guide sections that tool uses, and the `read_instruction` tool returns those sections when both `name` and `section` are passed. Never list a `docs://` guide as a resource; the exact index stays in the copied tool description.
 
 For each generated tool page:
 
@@ -86,15 +86,20 @@ This tool does not require any MCP resources.
 Current resource source files for cross-checking:
 
 ```text
-DynamicsCrm.DevKit.Cli/Mcp/Resources/InstructionResources.cs
 DynamicsCrm.DevKit.Cli/Mcp/Resources/SchemaResources.cs
 ```
 
 Known current resource URI patterns:
 
 ```text
-docs://...
 schema://...
+```
+
+Instruction guides are read through `read_instruction`, not as resources. Cross-check them in:
+
+```text
+DynamicsCrm.DevKit.Cli/Mcp/Resources/InstructionResources.cs
+DynamicsCrm.DevKit.Cli/Mcp/Resources/Instructions/*.md
 ```
 
 ## Token Count Estimate Rules
@@ -297,7 +302,7 @@ Get-ChildItem .\DynamicsCrm.DevKit.Wiki\mcp\mcp_*.md |
 6. Confirm no generated page uses paraphrased descriptions in the exact description section.
 7. Confirm source paths match and categories match the tool method's `ReadOnly` attribute.
 8. Confirm every page has a "Related MCP Resources" section.
-9. Confirm listed resources exist in the resource metadata exported for the same CLI build.
+9. Confirm listed resources exist in the resource metadata exported for the same CLI build, and that no `docs://` guide is listed as a resource.
 10. Confirm every generated page has a "Prompt Examples" section with at least three practical English prompts.
 11. Confirm resource contents are not copied wholesale into tool pages unless explicitly requested.
 
