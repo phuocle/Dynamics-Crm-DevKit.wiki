@@ -17,8 +17,14 @@ devkit report --type dataset --file "Report1.rdl" --action add --name "Dataset2"
 # upload — profile-based deploy of a solution's .rdl files
 devkit report --type upload --conn "..." --json "DynamicsCrm.DevKit.Cli.json" --profile "DEBUG"
 
-# upload — fast deploy a single file
+# upload — fast deploy a single file to an existing report
 devkit report --type upload --conn "..." --file "Account.rdl" --report "Revenue" --language "1033"
+
+# upload — update an existing report directly by GUID
+devkit report --type upload --conn "..." --file "Account.rdl" --reportid "11111111-1111-1111-1111-111111111111"
+
+# upload --create — create a new unmanaged SSRS report from a local .rdl and add it to a solution
+devkit report --type upload --create --conn "..." --file "Account.rdl" --report "Revenue" --language "1033" --solution "YourSolution"
 
 # download — download a solution's reports
 devkit report --type download --conn "..." --json "DynamicsCrm.DevKit.Cli.json" --profile "DEBUG"
@@ -40,16 +46,18 @@ see [CLI-Commands](CLI-Commands) and the project `.env` fallback.
 | `--fetchxml-file` | dataset: path of a file containing FetchXML. | `--fetchxml-file "filter.xml"` |
 | `--prefilter`, `-p` | dataset: pre-filter toggles. | `--prefilter "account=on,ctry=off"` |
 | `--force` | dataset: skip confirmations (removed fields on update, references on delete). | `--force` |
-| `--report`, `-r` | upload fast deploy: name, filename, or GUID of the report in Dataverse. | `--report "Revenue"` |
-| `--reportid` (shorthand `-rid`) | upload fast deploy: deploy `--file` straight to this report GUID — no Config.json mapping, no name search, no language filter; exclusive with `--report`. | `--reportid "11111111-1111-1111-1111-111111111111"` |
-| `--language`, `-l` | upload fast deploy: language name (e.g. `English`) or LCID. Default: `1033` (ignored with `--reportid`). | `--language "1033"` |
+| `--report`, `-r` | upload fast deploy: existing report name, filename, or GUID (or new report display name with `--create`; defaults to file name without `.rdl`). | `--report "Revenue"` |
+| `--reportid` (shorthand `-rid`) | upload fast deploy: deploy `--file` straight to this report GUID — no Config.json mapping, no name search, no language filter; exclusive with `--report` and `--create`. | `--reportid "11111111-1111-1111-1111-111111111111"` |
+| `--language`, `-l` | upload fast deploy / `--create`: language name (e.g. `English`) or LCID. Default: `1033` (ignored with `--reportid`). | `--language "1033"` |
+| `--create` | upload: opt-in flag to create a new unmanaged SSRS report from `--file`. Validates RDL XML, rejects duplicates in the same locale, returns the created report ID, and exits non-zero on failure. | `--create` |
+| `--solution`, `-s` | upload `--create`: target unmanaged solution unique or display name to add the newly created report to (verifies membership after creation). | `--solution "YourSolution"` |
 
 ### Option sets per type
 
 | `--type` | Allowed options |
 |---|---|
 | `dataset` | `--file`, `--action`, `--name`, `--new-name`, `--fetchxml`, `--fetchxml-file`, `--prefilter`, `--force` |
-| `upload` | `--file`, `--report`, `--reportid`, `--language` |
+| `upload` | `--file`, `--report`, `--reportid`, `--language`, `--create`, `--solution` |
 | `download` | (none — only the shared `--json` / `--profile`) |
 
 ## JSON Configuration
