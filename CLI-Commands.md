@@ -16,7 +16,7 @@
 | `uploadreport` | Deprecated | Compatibility alias that redirects to `report --type upload`. | [cli-uploadreport-deprecated](cli-uploadreport-deprecated) |
 | `downloadwebresource` | Deprecated | Compatibility alias that redirects to `webresource --type download`. | [cli-downloadwebresource-deprecated](cli-downloadwebresource-deprecated) |
 | `datasource` | Deprecated | Compatibility alias that redirects to `server --type datasources`. | [cli-datasource-deprecated](cli-datasource-deprecated) |
-| `mcp` | Current | Start the DevKit MCP server or list/setup MCP tools. | [cli-mcp](cli-mcp) |
+| `mcp` | Current | Start the DevKit MCP server, list tools/prompts, or print the setup guide. | [cli-mcp](cli-mcp) |
 | `plugin` | Deprecated | Compatibility alias for server deployment with `plugins` profile type. Use `server`. | [cli-plugin-deprecated](cli-plugin-deprecated) |
 | `workflow` | Deprecated | Compatibility alias for server deployment with `workflows` profile type. Use `server`. | [cli-workflow-deprecated](cli-workflow-deprecated) |
 | `dataprovider` | Deprecated | Compatibility alias for server deployment with `dataproviders` profile type. Use `server`. | [cli-dataprovider-deprecated](cli-dataprovider-deprecated) |
@@ -37,8 +37,8 @@ Most commands inherit these options from the shared DevKit command base:
 | `--clientid` | Azure AD application client ID. |
 | `--clientsecret` | Azure AD client secret. |
 | `--pacprofile` | PAC CLI authentication profile name or index. |
-| `--username` | Username for OAuth authentication. |
-| `--password` | Password for OAuth authentication. |
+| `--username` | Username for OAuth or AD authentication. |
+| `--password` | Password for OAuth or AD authentication. |
 | `--domain` | Domain for AD/on-premises authentication. |
 | `--sdk-login` | Legacy compatibility flag. |
 | `--plain` | Use plain text output. For scaffolding, this also disables prompts. |

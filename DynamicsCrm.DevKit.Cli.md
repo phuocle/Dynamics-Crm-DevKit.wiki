@@ -30,7 +30,7 @@ The CLI also converts legacy `/arg:value` arguments to the modern form so existi
 | `report` | Report operations selected by `--type`: `dataset` (manage FetchXML datasets in a .rdl), `upload`, `download`. | `downloadreports`, `uploadreports` |
 | [`new-project`](cli-new-project) | Add a template project to an existing solution. | CLI options |
 | [`new-item`](cli-new-item) | Add a template item to a project. | CLI options and optional named `customTemplates` |
-| `mcp` | Start the MCP server for AI-assisted Dataverse work. | command options only |
+| `mcp` | Start the MCP server for AI-assisted Dataverse work. | project `.env` or command options |
 
 ## Compatibility Commands
 

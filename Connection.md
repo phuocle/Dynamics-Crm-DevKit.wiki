@@ -1,7 +1,7 @@
 DynamicsCrm.DevKit supports six Dataverse connection types. The same connection model is used by the VSIX and the CLI, but each host supplies values differently:
 
 * The VSIX stores named connections in `DynamicsCrm.DevKit.json` at the Visual Studio solution root.
-* Normal CLI commands accept `--conn`, explicit `--auth` options, or project `.env` values. `devkit mcp` accepts explicit args or OS `DEVKIT_*` environment variables.
+* Normal CLI commands accept `--conn`, explicit `--auth` options, or project `.env` values. `devkit mcp` uses mutually exclusive modes: project `.env` mode (supporting one or more numbered/aliased groups) or args-only mode (complete connection arguments, skipping `.env`). OS environment variables are not read for connection values.
 * `FromPac` reuses an existing Power Platform CLI authentication profile.
 
 ## Connection Types
@@ -85,11 +85,12 @@ The CLI resolves connection values in this order:
 2. Project `.env` file found from the `DynamicsCrm.DevKit.Cli.json` folder or current directory upward.
 3. Empty values, which usually fail validation.
 
-The `devkit mcp` command resolves connection values separately:
+The `devkit mcp` command uses mutually exclusive configuration sources (never OS environment variables):
 
-1. Explicit command-line arguments.
-2. OS `DEVKIT_*` environment variables.
-3. Empty values, which usually fail validation.
+1. **Project `.env` mode** (instance name and optional `--env <id|alias|default>`): searches upward from the launch directory for `.env` and supports multiple connection groups (`DEVKIT_*` for `default`, `DEVKIT_<id>_*` for numbered groups, plus `ALIAS`, `DRY_RUN`, `BYPASS_ELICITATION`, `AS_USER`, and `DEVKIT_NO_COLOR`).
+2. **Args-only mode** (any explicit configuration option such as `--auth`, `--conn`, `--dry-run`, `--bypass-elicitation`, `--as-user`, or `--plain`): serves one organization, requires complete connection arguments, skips `.env`, and cannot be combined with `--env`.
+
+See [CLI MCP command](cli-mcp) or run `devkit mcp --setup-guide` for multi-group `.env` examples.
 
 `--conn` has priority when you provide a full Dataverse connection string. Otherwise use `--auth` with the matching fields.
 

@@ -100,8 +100,10 @@ The AI can use:
 
 | MCP tool | Purpose |
 |---|---|
-| [parse_record_url](mcp_parse_record_url) | Extracts the Plugin Trace Log record ID from the Dataverse URL. |
-| [get_plugin_trace_logs](mcp_get_plugin_trace_logs) | Opens the trace log detail and reads the full `messageblock` and exception details. |
+| [get_context](mcp_get_context) (`action='parse_url'`) | Extracts the Plugin Trace Log entity and record ID from the Dataverse URL. |
+| [inspect_diagnostics](mcp_inspect_diagnostics) (`resource='plugin_traces'`) | Opens the trace log detail and reads the full `messageblock` and exception details. |
+
+You can also invoke the built-in `debug_plugin_error` MCP prompt playbook (`devkit mcp --prompts`) with the Plugin Trace Log URL or correlation ID to correlate traces, failed system jobs, and registered plug-in steps automatically.
 
 For compressed traces, ask the AI to keep the generated `.Decompress()` call. For normal traces, ask it to preserve the generated `Replace("'", "\"")` form. The goal is to update the Console project with the exact trace payload, not a summarized version.
 

@@ -38,7 +38,7 @@ If the plugin needs NuGet dependencies, use [Package Project Template](Package-P
 
 ## How do I debug a plugin from Plugin Trace Log?
 
-Use [Debug Plugin](howto-debug-plugin). DevKit can write the plugin execution context as JSON into Plugin Trace Log, then replay it from a [Console Project Template](Console-Project-Template). If an AI agent is connected to DevKit MCP, paste the Plugin Trace Log URL and ask it to extract the JSON with [parse_record_url](mcp_parse_record_url) and [get_plugin_trace_logs](mcp_get_plugin_trace_logs).
+Use [Debug Plugin](howto-debug-plugin). DevKit can write the plugin execution context as JSON into Plugin Trace Log, then replay it from a [Console Project Template](Console-Project-Template). If an AI agent is connected to DevKit MCP, paste the Plugin Trace Log URL and ask it to extract the JSON with [get_context](mcp_get_context) (`action='parse_url'`) and [inspect_diagnostics](mcp_inspect_diagnostics) (`resource='plugin_traces'`), or invoke the built-in `debug_plugin_error` MCP prompt.
 
 ## Where are command docs?
 
@@ -60,4 +60,4 @@ Usually commit `DynamicsCrm.DevKit.Cli.json` because it defines repeatable proje
 
 ## How is Wiki Map updated?
 
-Run `DynamicsCrm.DevKit.Scripts\Update-Wiki-Map.ps1` from the repository. The script regenerates [Wiki Map](Wiki-Map) from the wiki files and excludes internal pages such as `update.prompt`.
+Run `.agents\skills\devkit-skill-shared\scripts\Update-Wiki-Map.ps1` from the repository. The script regenerates [Wiki Map](Wiki-Map) from the wiki files and excludes internal pages such as `update.prompt`.

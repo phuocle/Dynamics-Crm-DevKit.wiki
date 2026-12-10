@@ -9,8 +9,8 @@ mcp_<exact_tool_name>.md
 Examples:
 
 ```text
-mcp_whoami.md
-mcp_manage_ribbon.md
+mcp_get_context.md
+mcp_manage_commanding.md
 ```
 
 The `<exact_tool_name>` value must come from the MCP tool metadata, not from the C# class name.
@@ -148,7 +148,7 @@ from pathlib import Path
 import tiktoken
 
 tools = json.loads(Path("tools-list.json").read_text(encoding="utf-8"))["tools"]
-tool = next(t for t in tools if t["name"] == "whoami")
+tool = next(t for t in tools if t["name"] == "get_context")
 payload = json.dumps(tool, ensure_ascii=False, separators=(",", ":"))
 encoding = tiktoken.get_encoding("o200k_base")
 print(len(encoding.encode(payload)))
@@ -158,7 +158,7 @@ If `tiktoken` is not available, use an approximation and label it as approximate
 
 ```powershell
 $json = Get-Content -Raw .\tools-list.json | ConvertFrom-Json
-$tool = $json.tools | Where-Object name -eq 'whoami'
+$tool = $json.tools | Where-Object name -eq 'get_context'
 $payload = $tool | ConvertTo-Json -Depth 100 -Compress
 [math]::Ceiling($payload.Length / 4)
 ```
