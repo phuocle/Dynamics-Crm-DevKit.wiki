@@ -1,12 +1,14 @@
-DynamicsCrm.DevKit is distributed as four developer tools. You can install only the parts you need, but most teams use the VSIX for Visual Studio work and the CLI for repeatable automation.
+DynamicsCrm.DevKit is distributed as three core developer packages plus a lightweight Visual Studio 2019 report upload VSIX. You can install only the parts you need, but most teams use the VSIX for Visual Studio work and the CLI for repeatable automation.
 
 | Tool | Package / artifact | Install when you need |
 |---|---|---|
 | Visual Studio extension | [`DynamicsCrm.DevKit` VSIX](https://marketplace.visualstudio.com/items?itemName=PhuocLe.DynamicsCrmDevKit) | Project templates, item templates, T4 customization, connection management, and Visual Studio context-menu commands. |
 | Visual Studio report upload extension | [`DynamicsCrm.DevKit.2019` VSIX](https://github.com/phuocle/Dynamics-Crm-DevKit/releases) | Lightweight report upload command for `.rdl` files. Use when maintaining SSRS reports with Visual Studio 2019-era Report Authoring tooling. |
-| CLI | [`DynamicsCrm.DevKit.Cli`](https://www.nuget.org/packages/DynamicsCrm.DevKit.Cli) | `devkit` command-line automation for deployment, generators, web resources, reports, solution packaging, modelbuilder, and MCP. |
-| DevKit tools | [`DynamicsCrm.DevKit.Tool`](https://www.nuget.org/packages/DynamicsCrm.DevKit.Tool) | `devkit-tool` companion utilities such as documentation generation, code documentation, minification, coverage conversion, password decryption, and other helper commands. |
+| CLI | [`DynamicsCrm.DevKit.Cli`](https://www.nuget.org/packages/DynamicsCrm.DevKit.Cli) | `devkit` command-line automation for deployment, generators, PCF controls, web resources, reports, solution packaging, modelbuilder, `devkit tool` utilities, `devkit auth`, and MCP. |
 | Roslyn analyzers | [`DynamicsCrm.DevKit.Analyzers`](https://www.nuget.org/packages/DynamicsCrm.DevKit.Analyzers) | DEVKIT1001-DEVKIT1021 compile-time diagnostics for Dataverse plugins, workflows, Custom APIs, and related server-side code. |
+
+> [!NOTE]
+> The standalone `DynamicsCrm.DevKit.Tool` (`devkit-tool`) package has been retired. Its utility commands (`doc`, `doc-code`, `nuglify`, `coverage-to-xml`, `solution-layer`) are now built into `DynamicsCrm.DevKit.Cli` under `devkit tool`.
 
 ## Official Links
 
@@ -15,7 +17,6 @@ Use the official package pages when installing or verifying the latest published
 * [Visual Studio Marketplace: DynamicsCrm.DevKit](https://marketplace.visualstudio.com/items?itemName=PhuocLe.DynamicsCrmDevKit)
 * [GitHub Releases: DynamicsCrm.DevKit.2019 report upload VSIX](https://github.com/phuocle/Dynamics-Crm-DevKit/releases)
 * [NuGet: DynamicsCrm.DevKit.Cli](https://www.nuget.org/packages/DynamicsCrm.DevKit.Cli)
-* [NuGet: DynamicsCrm.DevKit.Tool](https://www.nuget.org/packages/DynamicsCrm.DevKit.Tool)
 * [NuGet: DynamicsCrm.DevKit.Analyzers](https://www.nuget.org/packages/DynamicsCrm.DevKit.Analyzers)
 
 ## Visual Studio Extension
@@ -74,31 +75,15 @@ devkit server --auth FromPac --pacprofile DEV --json DynamicsCrm.DevKit.Cli.json
 
 The CLI also keeps compatibility with older `/arg:value` syntax for existing scripts.
 
-## DevKit Tools
+## DevKit Utility Tools
 
-[![NuGet Tool](https://img.shields.io/nuget/v/DynamicsCrm.DevKit.Tool?label=Tool)](https://www.nuget.org/packages/DynamicsCrm.DevKit.Tool)
-
-Install the companion tool package:
+Utility commands previously distributed in `DynamicsCrm.DevKit.Tool` (`devkit-tool`) are now built into `DynamicsCrm.DevKit.Cli`:
 
 ```powershell
-dotnet tool install --global DynamicsCrm.DevKit.Tool
+devkit tool --help
 ```
 
-Package page: [DynamicsCrm.DevKit.Tool on NuGet](https://www.nuget.org/packages/DynamicsCrm.DevKit.Tool)
-
-Update:
-
-```powershell
-dotnet tool update --global DynamicsCrm.DevKit.Tool
-```
-
-Verify:
-
-```powershell
-devkit-tool --help
-```
-
-Use this package for utility commands that support the development workflow but are not Dataverse deployment commands.
+See [Tools](Tools) for the full subcommand list (`doc`, `doc-code`, `nuglify`, `coverage-to-xml`, `solution-layer`).
 
 ## Analyzers
 
@@ -122,7 +107,6 @@ For a normal developer workstation:
 
 ```powershell
 dotnet tool install --global DynamicsCrm.DevKit.Cli
-dotnet tool install --global DynamicsCrm.DevKit.Tool
 ```
 
 Then install the VSIX in Visual Studio and add `DynamicsCrm.DevKit.Analyzers` to the Dataverse server-side projects that should be checked during build.

@@ -1,9 +1,11 @@
 ## Purpose
 
 `devkit server` deploys server-side assemblies (plugins, custom workflow
-activities, custom actions/APIs, data providers) and creates virtual table
-data source records. The task type is selected with `--type`; when omitted it
-defaults to `servers`.
+activities, custom actions/APIs, data providers), creates virtual table data
+source records (`--type datasources`), safely unregisters server components
+(`--type unregister`), and manages plugin managed identities
+(`--type managedidentity`). The task type is selected with `--type`; when
+omitted it defaults to `servers`.
 
 ## Syntax
 
@@ -12,20 +14,38 @@ devkit server --conn "YourConnectionString" --json "DynamicsCrm.DevKit.Cli.json"
 
 # explicit task type
 devkit server --type datasources --conn "..." --json "DynamicsCrm.DevKit.Cli.json" --profile "DEFAULT"
+
+# standalone unregister (no --json/--profile required)
+devkit server --type unregister --target-type step --id "<step-guid>" --dry-run
+
+# standalone managed identity lifecycle (no --json/--profile required)
+devkit server --type managedidentity --action list
 ```
 
 ## Options
 
 Every command inherits the shared connection options (`--conn`, `--auth`,
-`--url`, `--clientid`, `--clientsecret`, `--pacprofile`, `--username`,
-`--password`, `--domain`, `--sdk-login`, `--json`, `--profile`) — see
-[CLI-Commands](CLI-Commands) for the full list and the project `.env`
+`--url`, `--clientid`, `--clientsecret`, `--accesstoken`, `--tenantid`,
+`--certthumbprint`, `--certpath`, `--certpassword`, `--certstore`,
+`--pacprofile`, `--username`, `--password`, `--domain`, `--json`, `--profile`) —
+see [CLI-Commands](CLI-Commands) for the full list and the project `.env`
 fallback (`DEVKIT_*` keys, CLI args win per field).
 
 | Option | Description | Example |
 |---|---|---|
-| `--type` | Task type: `servers` (default), `plugins`, `workflows`, `dataproviders`, `datasources`. `datasource` is accepted as a shorthand for `datasources`. | `--type datasources` |
-| `--onlyupdateassembly`, `--only-assembly` | Only update the assembly without registering steps. | `--only-assembly` |
+| `--type`, `-t` | Task type: `servers` (default), `plugins`, `workflows`, `dataproviders`, `datasources` (alias `datasource`), `unregister`, `managedidentity` (aliases `managed-identity`, `mi`). | `--type managedidentity` |
+| `--onlyupdateassembly`, `--only-assembly`, `-o` | Only update the assembly without registering steps. | `--only-assembly` |
+| `--action` | Action for `--type managedidentity`: `list`, `detail`, `create`, `update`, `bind`, `unbind`, `delete`. | `--action create` |
+| `--target-type` | Target component type: `image`, `step`, `assembly`, `package` (for `unregister`) or `assembly`, `package` (for `managedidentity` `bind`/`unbind`). | `--target-type step` |
+| `--id` | Record GUID for `unregister` target or `managedidentity` record. | `--id "<guid>"` |
+| `--target-id` | Target `pluginassembly` or `pluginpackage` GUID for `managedidentity` `bind`/`unbind`. | `--target-id "<guid>"` |
+| `--identity-tenant-id` | Entra tenant GUID for `managedidentity` operations (does not alter CLI auth `--tenantid`). | `--identity-tenant-id "<guid>"` |
+| `--expected-tenant-id` | Expected environment tenant GUID used to validate `managedidentity` tenant. | `--expected-tenant-id "<guid>"` |
+| `--application-id` | Entra application GUID for `managedidentity` operations. | `--application-id "<guid>"` |
+| `--name` | Display name or filter for `managedidentity` operations. | `--name "Contoso Plugin MI"` |
+| `--solution` | Optional solution unique name for `managedidentity` `create`/`bind`. | `--solution "MySolution"` |
+| `--dry-run` | Preview planned `unregister` or `managedidentity` changes without writing or deleting. | `--dry-run` |
+| `--yes`, `-y` | Skip interactive confirmation prompts for `unregister` or `managedidentity` operations. | `--yes` |
 
 ## JSON Configuration
 
@@ -80,7 +100,9 @@ fallback (`DEVKIT_*` keys, CLI args win per field).
 ### Assembly deployment (`servers`, `plugins`, `workflows`, `dataproviders`)
 
 - Detects registration metadata from `[CrmPluginRegistration]` attributes
+- Supports `Unregister = true` on `[CrmPluginRegistration(...)]` to unregister or rename an existing plugin type/step on deploy without Plugin Registration Tool (PRT)
 - Registers/updates plugin steps, images, and secure configurations
+- Supports all 10 virtual table data provider events (`Retrieve`, `RetrieveMultiple`, `Create`, `Update`, `Delete`, `CreateMultiple`, `UpdateMultiple`, `DeleteMultiple`, `Upsert`, `UpsertMultiple`)
 - Handles plugin isolation modes (Sandbox/None)
 - Only updates changed assemblies; preserves existing registrations
 - Manages plugin step states (Active/Inactive)
@@ -90,6 +112,18 @@ fallback (`DEVKIT_*` keys, CLI args win per field).
 
 - Creates the virtual table data source entity records from the profile
 - Validates the target solution exists
+
+### Unregister (`unregister`)
+
+- Standalone mode (does not require `--json` or `--profile`)
+- Safely removes plugin images, steps, assemblies, or plugin packages by `--target-type` and `--id`
+- Supports `--dry-run` preview and `--yes` for non-interactive scripts
+
+### Managed Identity (`managedidentity`)
+
+- Standalone mode (does not require `--json` or `--profile`)
+- Manages Dataverse `managedidentity` records (`list`, `detail`, `create`, `update`, `delete`) and binds/unbinds them to `pluginassembly` or `pluginpackage` records (`bind`, `unbind`)
+- Validates Entra tenant alignment when `--expected-tenant-id` is supplied and supports `--dry-run` preview
 
 ## Examples
 

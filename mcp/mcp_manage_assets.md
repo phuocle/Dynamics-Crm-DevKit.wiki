@@ -3,24 +3,24 @@
 | Field | Value |
 |---|---|
 | Tool name | `manage_assets` |
-| MCP title | `Manage Dataverse web resources and SSRS reports` |
+| MCP title | `Manage Dataverse web resources, SSRS reports, and Word/Excel document templates` |
 | Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageAssetsTool.cs` |
-| Estimated token count | `~908 tokens (tools/list tool JSON, o200k_base, measured 2026-12-10)` |
-| Last verified | `2026-12-10 (offline MCP SDK assembly metadata)` |
+| Estimated token count | `~1613 tokens (tools/list tool JSON, o200k_base, measured 2026-12-25)` |
+| Last verified | `2026-12-25` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Manage file-backed Dataverse assets: Web Resources (JS, HTML, CSS, XML, PNG, JPG, GIF, XAP, XSL, ICO, SVG, RESX) and SSRS Reports (including local RDL dataset authoring).
-
-RESOURCES & ACTIONS:
+Manage Dataverse web resources, SSRS reports (including local RDL datasets), and Word/Excel document templates.
 - 'webresource': list | detail | create | update | delete | undo
-- 'report': list | detail | create | download | update | delete | undo | add_dataset | update_dataset
-
+- 'report': list | detail | create (local .rdl file only) | download | update | delete | undo | list_datasets | validate_dataset | add_dataset | update_dataset | delete_dataset (dataset actions are local .rdl only)
+- 'document_template': list | detail | download | inspect | generate | validate | create (live) | update | delete | undo | activate | deactivate | share | unshare (requires payload.scope='organization'|'personal'; share/unshare are personal-only; solution_name is blocked)
+Note: report create and dataset actions operate on local .rdl files only; creating a live report in Dataverse requires CLI 'devkit report --type upload --create'.
 Optional read_instruction (name | sections):
-- docs://instructions_for_manage_webresource | sections: list/detail=list_detail; create, update, delete
+- docs://instructions_for_manage_webresource | sections: list_detail; create, update, delete
 - docs://instructions_for_manage_report | sections: actions; local_files, update_language, local_datasets
+- docs://instructions_for_manage_document_template | sections: actions, local_files, word, excel
 - docs://instructions_for_views | sections: add_dataset=fetchxml_query
 ```
 
@@ -28,13 +28,13 @@ Optional read_instruction (name | sections):
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `resource` | `string` | Yes | - | Required: 'webresource' or 'report'. |
-| `action` | `string` | No | - | Action: webresource='list'\|'detail'\|'create'\|'update'\|'delete'\|'undo'; report='list'\|'detail'\|'create'\|'download'\|'update'\|'delete'\|'undo'\|'add_dataset'\|'update_dataset'. |
-| `id` | `string, null` | No | `null` | Target selector: web_resource_id (GUID/Display/unique name) or report_id (GUID, name, or .rdl filename). |
-| `name` | `string, null` | No | `null` | webresource: unique name (create) or contains filter (list); report: new report name (create) or name_filter (list). |
-| `solution_name` | `string, null` | No | `null` | Unmanaged solution Display or unique name. |
-| `payload` | `object` | No | - | Resource-specific JSON object. webresource: {display_name, description, file_path, type, type_filter, max_records, include_content, backup_path}. report: {file_path, description, language, name_filter, max_records, dataset_name, fetchxml, entity_name, output_folder, prefilter, backup_path}. |
-| `env` | `string, null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
+| `resource` | `string` | Yes | - | - |
+| `action` | `string` | No | - | - |
+| `id` | `string | null` | No | `null` | Web resource GUID/display/unique name, report GUID/name/.rdl filename, or document_template GUID |
+| `name` | `string | null` | No | `null` | Create/update name (webresource: unique) or list substring |
+| `solution_name` | `string | null` | No | `null` | Unmanaged solution Display or unique name (not used for document_template). |
+| `payload` | `object` | No | - | - |
+| `env` | `string | null` | No | `null` | Env ID/alias (omit=startup) |
 
 ## Input Schema
 
@@ -43,15 +43,14 @@ Optional read_instruction (name | sections):
   "type": "object",
   "properties": {
     "resource": {
-      "description": "Required: 'webresource' or 'report'.",
       "type": "string",
       "enum": [
         "webresource",
-        "report"
+        "report",
+        "document_template"
       ]
     },
     "action": {
-      "description": "Action: webresource='list'|'detail'|'create'|'update'|'delete'|'undo'; report='list'|'detail'|'create'|'download'|'update'|'delete'|'undo'|'add_dataset'|'update_dataset'.",
       "type": "string",
       "enum": [
         "list",
@@ -61,12 +60,22 @@ Optional read_instruction (name | sections):
         "delete",
         "undo",
         "download",
+        "inspect",
+        "generate",
+        "validate",
+        "list_datasets",
+        "validate_dataset",
         "add_dataset",
-        "update_dataset"
+        "update_dataset",
+        "delete_dataset",
+        "activate",
+        "deactivate",
+        "share",
+        "unshare"
       ]
     },
     "id": {
-      "description": "Target selector: web_resource_id (GUID/Display/unique name) or report_id (GUID, name, or .rdl filename).",
+      "description": "Web resource GUID/display/unique name, report GUID/name/.rdl filename, or document_template GUID",
       "type": [
         "string",
         "null"
@@ -74,7 +83,7 @@ Optional read_instruction (name | sections):
       "default": null
     },
     "name": {
-      "description": "webresource: unique name (create) or contains filter (list); report: new report name (create) or name_filter (list).",
+      "description": "Create/update name (webresource: unique) or list substring",
       "type": [
         "string",
         "null"
@@ -82,7 +91,7 @@ Optional read_instruction (name | sections):
       "default": null
     },
     "solution_name": {
-      "description": "Unmanaged solution Display or unique name.",
+      "description": "Unmanaged solution Display or unique name (not used for document_template).",
       "type": [
         "string",
         "null"
@@ -90,77 +99,279 @@ Optional read_instruction (name | sections):
       "default": null
     },
     "payload": {
-      "description": "Resource-specific JSON object. webresource: {display_name, description, file_path, type, type_filter, max_records, include_content, backup_path}. report: {file_path, description, language, name_filter, max_records, dataset_name, fetchxml, entity_name, output_folder, prefilter, backup_path}.",
       "type": "object",
       "additionalProperties": true,
       "properties": {
         "display_name": {
           "type": "string",
-          "description": "webresource. Display label."
+          "description": "webresource"
         },
         "description": {
-          "type": "string",
-          "description": "Web resource or report description."
+          "type": "string"
         },
         "file_path": {
           "type": "string",
-          "description": "Local source file path for the web resource or report."
+          "description": "Local source or template file path"
         },
         "type": {
           "type": "string",
-          "description": "webresource. Type such as js, html, css, xml, png, or svg."
+          "description": "webresource",
+          "enum": [
+            "html",
+            "css",
+            "js",
+            "xml",
+            "png",
+            "jpg",
+            "gif",
+            "xap",
+            "xsl",
+            "ico",
+            "svg",
+            "resx"
+          ]
         },
         "type_filter": {
           "type": "string",
-          "description": "webresource list. Filter by resource type."
+          "description": "webresource list",
+          "enum": [
+            "html",
+            "css",
+            "js",
+            "xml",
+            "png",
+            "jpg",
+            "gif",
+            "xap",
+            "xsl",
+            "ico",
+            "svg",
+            "resx"
+          ]
         },
         "max_records": {
           "type": "integer",
-          "description": "List result limit.",
+          "description": "Max records (default 50; document_template 1-200)",
           "default": 50
         },
         "include_content": {
           "type": "boolean",
-          "description": "webresource detail. Include the stored content.",
+          "description": "webresource detail",
+          "default": false
+        },
+        "include_managed": {
+          "type": "boolean",
+          "description": "webresource list",
           "default": false
         },
         "language": {
           "type": "string",
-          "description": "report update. Report language."
+          "description": "report"
         },
         "name_filter": {
           "type": "string",
-          "description": "report list. Filter by name."
+          "description": "report"
         },
         "dataset_name": {
           "type": "string",
-          "description": "report. Name of the RDL dataset."
+          "description": "report: RDL dataset"
         },
         "fetchxml": {
           "type": "string",
-          "description": "report. FetchXML for the dataset."
+          "description": "report dataset"
         },
         "entity_name": {
           "type": "string",
-          "description": "report. Table logical name for the dataset."
+          "description": "report dataset or document_template table logical name"
         },
         "output_folder": {
           "type": "string",
-          "description": "report. Local output folder."
+          "description": "report: local"
         },
         "prefilter": {
           "type": "boolean",
-          "description": "report. Enable Dataverse prefiltering for the dataset.",
+          "description": "report",
           "default": true
+        },
+        "force": {
+          "type": "boolean",
+          "description": "report delete_dataset: delete even if referenced",
+          "default": false
+        },
+        "visibility": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "report update: reports_area|form|list or 1|2|3"
+        },
+        "related_entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "report update: table logical names"
+        },
+        "parent_report": {
+          "type": "string",
+          "description": "report update: parent report GUID, name, or filename ('' or 'none' to clear)"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "description": "report update: category codes 1-4 or standard names (omit/null keeps existing; [] clears)"
+        },
+        "category_codes": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "description": "report update: alias for categories (1-4)"
+        },
+        "user_id": {
+          "type": "string",
+          "description": "document_template share/unshare (personal): systemuser GUID"
+        },
+        "team_id": {
+          "type": "string",
+          "description": "document_template share/unshare (personal): team GUID"
+        },
+        "access_rights": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Read",
+              "Write",
+              "Delete",
+              "Append",
+              "AppendTo",
+              "Assign",
+              "Share"
+            ]
+          },
+          "description": "document_template share (personal): default ['Read']"
+        },
+        "replace": {
+          "type": "boolean",
+          "description": "document_template share (personal): true replaces direct rights instead of merging",
+          "default": false
         },
         "backup_path": {
           "type": "string",
-          "description": "webresource or report undo. Path to the Envelope v2 .meta.json (or companion content) backup file."
+          "description": "undo: v2 .meta.json (document_template requires .meta.json only; webresource/report also accept companion)"
+        },
+        "publish": {
+          "type": "boolean",
+          "description": "webresource batch: false then manage_admin publish once",
+          "default": true
+        },
+        "scope": {
+          "type": "string",
+          "description": "document_template: required scope",
+          "enum": [
+            "organization",
+            "personal"
+          ]
+        },
+        "document_type": {
+          "type": "string",
+          "description": "document_template: Word (.docx) or Excel (.xlsx)",
+          "enum": [
+            "word",
+            "excel"
+          ]
+        },
+        "language_code": {
+          "type": "integer",
+          "description": "document_template: provisioned LCID integer (e.g. 1033)",
+          "minimum": 1
+        },
+        "mode": {
+          "type": "string",
+          "description": "document_template generate: blank seed or compose layout",
+          "enum": [
+            "blank",
+            "compose"
+          ]
+        },
+        "input_sha256": {
+          "type": "string",
+          "description": "document_template generate(compose): SHA-256 from inspect"
+        },
+        "seed_path": {
+          "type": "string",
+          "description": "document_template generate: native seed file path"
+        },
+        "source_path": {
+          "type": "string",
+          "description": "document_template validate/create/update: explicit .source.json manifest path"
+        },
+        "source_host": {
+          "type": "string",
+          "description": "document_template: bare Dataverse host for UI-downloaded template"
+        },
+        "view_id": {
+          "type": "string",
+          "description": "document_template excel generate: savedquery/userquery GUID"
+        },
+        "is_personal_view": {
+          "type": "boolean",
+          "description": "document_template excel generate: true for userquery, false for savedquery",
+          "default": false
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "document_template generate: ordered column logical names"
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "document_template word generate: 1:N or N:1 relationship schema names"
+        },
+        "mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "anchor": {
+                "type": "string",
+                "description": "Anchor ID from inspect"
+              },
+              "field": {
+                "type": "string",
+                "description": "Column logical name"
+              },
+              "relationship": {
+                "type": "string",
+                "description": "Optional Word relationship schema name"
+              },
+              "repeat_group": {
+                "type": "string",
+                "description": "Optional Word 1:N repeating row group ID from inspect"
+              }
+            },
+            "additionalProperties": true
+          },
+          "description": "document_template compose mappings ({anchor,field,relationship?,repeat_group?})"
         }
       }
     },
     "env": {
-      "description": "Optional .env connection group: numeric id (\"1\"), alias (\"prod\"), or \"default\". Omit for startup connection. Call get_context(action='connections') to list groups.",
+      "description": "Env ID/alias (omit=startup)",
       "type": [
         "string",
         "null"
@@ -176,9 +387,7 @@ Optional read_instruction (name | sections):
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `fetchxml_schema` | `schema://fetchxml` | `application/xml` | Inferred from source — reference when authoring FetchXML datasets for SSRS report `add_dataset` / `update_dataset`. |
+This tool does not require any MCP resources.
 
 ## When To Use
 

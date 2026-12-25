@@ -3,47 +3,49 @@
 | Field | Value |
 |---|---|
 | Tool name | `manage_ui` |
-| MCP title | `Manage Dataverse forms, dashboards, themes, views, charts, model-driven apps, and offline profiles` |
+| MCP title | `Manage Dataverse forms, dialogs, dashboards, themes, views, charts, model-driven apps, sitemaps, and offline profiles` |
 | Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageUiTool.cs` |
-| Estimated token count | `~3603 tokens (tools/list tool JSON, o200k_base, measured 2026-12-10)` |
-| Last verified | `2026-12-10 (offline MCP SDK assembly metadata)` |
+| Estimated token count | `~5062 tokens (tools/list tool JSON, o200k_base, measured 2026-12-25)` |
+| Last verified | `2026-12-25` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Manage model-driven app UI artifacts. Select a resource and its action.
-
-| Resource | Top-level parameters by action |
-| --- | --- |
-| form | Use entity_name for table forms and set_order. Use id alone for roles, set_state and delete. Copy uses id and payload.new_name. Detail accepts id or name. |
-| dashboard | Use name for create, id or name for detail, and id for other item actions. Rename also takes the new name. Interactive single-table create requires entity_name. |
-| theme | Use id or name for existing classic themes. apply_modern uses payload.webresource_name and may use solution_name. |
-| view | Use entity_name for list, create and standard editing. Create also takes name. Use id for copy, delete, sharing and grid binding. Detail accepts id or name. |
-| chart | Use entity_name for list and create, plus name for create. Detail can select by id or name. Delete requires id. |
-| app | List can filter by name. Create takes solution_name and payload.display_name. Existing apps use id (GUID) or name. Component actions may also require entity_name. |
-| offline_profile | Use id or name for an existing profile. add_entity and remove_entity also require entity_name. |
-
+Manage model-driven app UI artifacts.
+| Resource | Actions | Key params |
+| --- | --- | --- |
+| form | list, detail, navigation_list, create, update, rename, copy, get_roles, set_roles, set_order, set_state, delete, undo | entity_name; id/name |
+| dialog | list, detail, validate, create, publish, update, copy, delete, undo | type 8 global only (set_state & entity-bound blocked); omit entity_name; name+solution_name+spec |
+| dashboard | list (default), detail, create, update, rename, set_default, delete, undo, get_roles, set_roles | id/name; omit entity_name for global; payload.scope='system'|'personal' |
+| theme | list (default), detail, create_classic, get_modern, reset_modern, apply_modern, clone, update, publish, delete, undo | id/name or webresource_name |
+| view | list, detail, create, update, rename, copy, set_default, set_state, share, unshare, list_shares, share_batch, bind_control, update_control, unbind_control, delete, undo | entity_name; id/name |
+| table_grid | detail (default), bind_control, update_control, unbind_control, undo | entity_name |
+| chart | list, detail, create, update, rename, set_default, delete, undo | entity_name; id/name; payload.scope='system'|'personal', datadescription |
+| app | list, detail (default), create, update, update_navigation, add_components, remove_components, get_roles, set_roles, get_settings, set_setting, set_settings, reset_setting, validate, delete, undo | id/name; create: solution_name+display_name |
+| sitemap | list (default), detail, update, delete | id/name; update supports operations/sitemap_xml (blocks managed & unconfirmed default); delete unmanaged unreferenced non-default |
+| offline_profile | list (default), detail, create, update_profile, add_entity, update_item_filter, remove_entity, assign, unassign, add_association, remove_association, publish, delete, undo | id/name; entity_name for item/association edits |
 Optional read_instruction (name | sections):
-- docs://instructions_for_formxml | sections: create=create_form; roles=read_roles, set_roles; order=set_order; state=set_state; delete=delete_form; update=operation_contract, tabs_sections, tab_section_positioning, manage_fields, manage_subgrid, form_webresource, form_pcf, related_navigation, libraries_events, specialized_controls; safety=backup, rollback, verify_fields, before_changes, after_changes; conventions=naming_conventions, placement_rules; reference=structure_reference, control_classids; dashboards
-- docs://instructions_for_views | sections: query=fetchxml_query; quick_find; icons=custom_icons; pcf=view_pcf; state=set_state; delete=delete_view; share=share_personal_view; names=view_names; description_solution; structure, layoutxml, hidden_columns; safety=auto_backup, rollback, verify_fields, after_changes
-- docs://instructions_for_manage_app | sections: create=create_app; update=update_app; nav=nav_positions, nav_examples; roles=app_roles; settings=app_settings; add_components=app_components, pages_bpf_wiring; golden_rules, read_before_write; notifications=in_app_notifications
+- docs://instructions_for_dialogxml | sections: intent, list_detail; spec, controls, parameters, events; lookup, wizard, pcf; validate, create, publish, update_undo; diagnostics, limitations, client_example
+- docs://instructions_for_formxml | sections: create_form; read_roles, set_roles; set_order; set_state; delete_form; update=operation_contract, tabs_sections, tab_section_positioning; manage_fields, manage_subgrid; controls=form_webresource, form_pcf, related_navigation; libraries_events, specialized_controls; safety=backup, rollback; checks=verify_fields, before_changes, after_changes; naming_conventions, placement_rules; structure_reference, control_classids; dashboards
+- docs://instructions_for_views | sections: fetchxml_query; quick_find; custom_icons; view_pcf; set_state; delete_view; share_personal_view; view_names; description_solution; structure, layoutxml, hidden_columns; safety=auto_backup, rollback, verify_fields, after_changes
+- docs://instructions_for_manage_app | sections: create_app; update_app; nav_positions, nav_examples; app_roles; app_settings; app_components, pages_bpf_wiring; golden_rules, read_before_write; in_app_notifications; theme, offline_profile
 - docs://schema_tools_guide | sections: chart
-XML schemas via resources/read: schema://formxml, schema://layoutxml, schema://sitemapxml. Use manage_commanding for command bars.
+XML schemas: schema://dialogxml, schema://formxml, schema://layoutxml. Command bars: manage_commanding; Custom Pages/PCF: inspect_metadata.
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `resource` | `string` | Yes | - | Required: 'form', 'dashboard', 'theme', 'view', 'chart', 'app', or 'offline_profile'. |
-| `action` | `string` | No | - | Actions by resource<br>- form — list, detail, navigation_list, get_roles, set_roles, set_order, set_state, copy, delete, create, update, rename, undo<br>- dashboard — list (default), detail, create, update, rename, set_default, delete, undo<br>- theme — list (default), detail, apply_modern, clone, update, publish, delete, undo<br>- view — list, detail, create, update, rename, copy, set_default, set_state, delete, share, unshare, bind_control, update_control, unbind_control, undo<br>- chart — list, detail, create, update, rename, set_default, delete, undo<br>- app — list, detail (default), create, update, update_navigation, add_components, remove_components, get_roles, set_roles, get_settings, set_setting, validate, undo, delete<br>- offline_profile — list (default), detail, add_entity, remove_entity, publish, delete, undo |
-| `entity_name` | `string, null` | No | `null` | Table display or logical name. Use the logical name for form set_order. |
-| `id` | `string, null` | No | `null` | GUID of the existing UI artifact. |
-| `name` | `string, null` | No | `null` | Artifact display or unique name, list filter, or new name for create and rename where supported. |
-| `solution_name` | `string, null` | No | `null` | Unmanaged solution Display or unique name. |
-| `payload` | `object` | No | - | Options for the selected resource and action. Keys from other actions may be rejected. |
-| `env` | `string, null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
+| `resource` | `string` | Yes | - | - |
+| `action` | `string` | No | - | - |
+| `entity_name` | `string | null` | No | `null` | Display/logical name. set_order: logical |
+| `id` | `string | null` | No | `null` | Artifact GUID |
+| `name` | `string | null` | No | `null` | Display/unique name, filter or new name |
+| `solution_name` | `string | null` | No | `null` | Unmanaged solution Display or unique name. |
+| `payload` | `object` | No | - | Use only keys for this action |
+| `env` | `string | null` | No | `null` | Env ID/alias (omit=startup) |
 
 ## Input Schema
 
@@ -52,20 +54,21 @@ XML schemas via resources/read: schema://formxml, schema://layoutxml, schema://s
   "type": "object",
   "properties": {
     "resource": {
-      "description": "Required: 'form', 'dashboard', 'theme', 'view', 'chart', 'app', or 'offline_profile'.",
       "type": "string",
       "enum": [
         "form",
+        "dialog",
         "dashboard",
         "theme",
         "view",
+        "table_grid",
         "chart",
         "app",
+        "sitemap",
         "offline_profile"
       ]
     },
     "action": {
-      "description": "Actions by resource\n- form — list, detail, navigation_list, get_roles, set_roles, set_order, set_state, copy, delete, create, update, rename, undo\n- dashboard — list (default), detail, create, update, rename, set_default, delete, undo\n- theme — list (default), detail, apply_modern, clone, update, publish, delete, undo\n- view — list, detail, create, update, rename, copy, set_default, set_state, delete, share, unshare, bind_control, update_control, unbind_control, undo\n- chart — list, detail, create, update, rename, set_default, delete, undo\n- app — list, detail (default), create, update, update_navigation, add_components, remove_components, get_roles, set_roles, get_settings, set_setting, validate, undo, delete\n- offline_profile — list (default), detail, add_entity, remove_entity, publish, delete, undo",
       "type": "string",
       "enum": [
         "list",
@@ -82,11 +85,16 @@ XML schemas via resources/read: schema://formxml, schema://layoutxml, schema://s
         "rename",
         "undo",
         "set_default",
+        "create_classic",
+        "get_modern",
+        "reset_modern",
         "apply_modern",
         "clone",
         "publish",
         "share",
         "unshare",
+        "list_shares",
+        "share_batch",
         "bind_control",
         "update_control",
         "unbind_control",
@@ -95,13 +103,21 @@ XML schemas via resources/read: schema://formxml, schema://layoutxml, schema://s
         "remove_components",
         "get_settings",
         "set_setting",
+        "set_settings",
+        "reset_setting",
         "validate",
         "add_entity",
-        "remove_entity"
+        "remove_entity",
+        "update_profile",
+        "update_item_filter",
+        "assign",
+        "unassign",
+        "add_association",
+        "remove_association"
       ]
     },
     "entity_name": {
-      "description": "Table display or logical name. Use the logical name for form set_order.",
+      "description": "Display/logical name. set_order: logical",
       "type": [
         "string",
         "null"
@@ -109,7 +125,7 @@ XML schemas via resources/read: schema://formxml, schema://layoutxml, schema://s
       "default": null
     },
     "id": {
-      "description": "GUID of the existing UI artifact.",
+      "description": "Artifact GUID",
       "type": [
         "string",
         "null"
@@ -117,7 +133,7 @@ XML schemas via resources/read: schema://formxml, schema://layoutxml, schema://s
       "default": null
     },
     "name": {
-      "description": "Artifact display or unique name, list filter, or new name for create and rename where supported.",
+      "description": "Display/unique name, filter or new name",
       "type": [
         "string",
         "null"
@@ -133,306 +149,579 @@ XML schemas via resources/read: schema://formxml, schema://layoutxml, schema://s
       "default": null
     },
     "payload": {
-      "description": "Options for the selected resource and action. Keys from other actions may be rejected.",
+      "description": "Use only keys for this action",
       "type": "object",
       "additionalProperties": true,
       "properties": {
         "form_type": {
           "type": "integer",
-          "description": "form. 2 Main, 6 Quick View, 7 Quick Create, or 11 Card. Use dashboard for dashboards."
+          "description": "form: 2 Main, 6 QV, 7 QC, 8 Dialog, 11 Card, 12 MainInt",
+          "enum": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            11,
+            12
+          ]
         },
         "include_formxml": {
           "type": "boolean",
-          "description": "form or dashboard. Include raw FormXML. Typically true for detail and false for list."
+          "description": "form/dashboard default true, dialog false"
         },
         "formxml": {
           "type": "string",
-          "description": "form or dashboard. Inline FormXML."
+          "description": "form/dashboard XML"
         },
         "backup_path": {
           "type": "string",
-          "description": "undo. Path to the Envelope v2 backup file (or .fetchxml.xml for view update pair)."
+          "description": "undo v2 or .fetchxml.xml"
         },
         "backup_path2": {
           "type": "string",
-          "description": "view undo (update pair only). Path to the paired .layoutxml.xml backup file."
+          "description": "view undo: .layoutxml.xml"
         },
         "operations": {
           "type": [
             "array",
             "string"
           ],
-          "description": "form or app. Structured edit operations. See the corresponding instructions.",
           "items": {
             "type": "object",
-            "description": "Operation parameters depend on the action.",
             "properties": {
               "action": {
-                "type": "string",
-                "description": "Operation to perform."
+                "type": "string"
               }
             },
             "additionalProperties": true
-          }
+          },
+          "description": "form/app edit ops"
         },
         "role_ids": {
           "type": "array",
-          "description": "form or app set_roles. Desired role GUIDs. An empty form array selects Everyone.",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "form/app/dashboard role GUIDs"
         },
         "is_fallback": {
           "type": "boolean",
-          "description": "form set_roles. Set whether the form is available as a fallback."
+          "description": "form set_roles"
         },
         "form_ids": {
           "type": "array",
-          "description": "form set_order or app components. Form GUIDs, ordered for set_order.",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "form/app GUIDs"
         },
         "state": {
           "type": "string",
-          "description": "form or view set_state. Use active or inactive."
+          "description": "form/view",
+          "enum": [
+            "active",
+            "inactive"
+          ]
         },
         "new_name": {
           "type": "string",
-          "description": "form or view copy, or theme clone. Name of the new artifact."
+          "description": "copy/clone name"
         },
         "description": {
-          "type": "string",
-          "description": "Description of the UI artifact."
+          "type": "string"
         },
         "is_personal_view": {
           "type": "boolean",
-          "description": "view. Use a personal view instead of a system view.",
+          "description": "view",
           "default": false
+        },
+        "query_type": {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "description": "view create/update: 0 Public (create only), 1 AdvancedFind, 2 Associated, 4 QuickFind, 64 Lookup"
+        },
+        "status_code": {
+          "type": "integer",
+          "description": "personal view set_state: 1 Active, 2 Inactive, 3 All"
         },
         "fetchxml": {
           "type": "string",
-          "description": "view. FetchXML defining the data query."
+          "description": "view"
         },
         "layoutxml": {
           "type": "string",
-          "description": "view. LayoutXML (read/update). For undo, use backup_path + backup_path2."
+          "description": "view LayoutXML (omit for auto)"
         },
         "cell_updates_json": {
           "type": [
             "array",
             "string"
           ],
-          "description": "view update. Patch cells in an existing or regenerated LayoutXML grid.",
           "items": {
             "type": "object",
-            "description": "Layout cell patch.",
             "properties": {
               "cell_name": {
-                "type": "string",
-                "description": "Name of the cell to patch."
+                "type": "string"
               },
               "set_attributes": {
                 "type": "object",
-                "description": "Attributes to set.",
                 "properties": {
                   "width": {
                     "type": "string",
-                    "description": "Example width in pixels, encoded as XML attribute text."
+                    "description": "px"
                   },
                   "imageproviderwebresource": {
-                    "type": "string",
-                    "description": "Icon provider web resource."
+                    "type": "string"
                   },
                   "imageproviderfunctionname": {
-                    "type": "string",
-                    "description": "Icon provider function."
+                    "type": "string"
                   }
                 },
                 "additionalProperties": true
               },
               "remove_attributes": {
                 "type": "array",
-                "description": "Attribute names to remove.",
                 "items": {
                   "type": "string"
                 }
               }
             },
             "additionalProperties": true
-          }
+          },
+          "description": "view: patch LayoutXML cells"
         },
         "include_layoutjson": {
           "type": "boolean",
-          "description": "view. Include the layout as JSON.",
+          "description": "view layout JSON",
           "default": false
+        },
+        "include_view_definition": {
+          "type": "boolean",
+          "description": "view: false omits XML/layout",
+          "default": true
         },
         "user_id": {
           "type": "string",
-          "description": "view share or unshare. User GUID. Provide one principal."
+          "description": "view share GUID"
         },
         "team_id": {
           "type": "string",
-          "description": "view share or unshare. Team GUID. Provide one principal."
+          "description": "view share GUID"
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "user_id": {
+                "type": "string"
+              },
+              "team_id": {
+                "type": "string"
+              },
+              "access_rights": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Read",
+                    "Write",
+                    "Delete",
+                    "Append",
+                    "AppendTo",
+                    "Assign",
+                    "Share"
+                  ]
+                }
+              },
+              "replace": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true
+          },
+          "description": "view share_batch: principal entries (deduplicated)"
+        },
+        "user_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "view share_batch: systemuser GUIDs"
+        },
+        "team_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "view share_batch: team GUIDs"
+        },
+        "access_rights": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Read",
+              "Write",
+              "Delete",
+              "Append",
+              "AppendTo",
+              "Assign",
+              "Share"
+            ]
+          },
+          "description": "view share_batch: default ['Read']"
+        },
+        "replace": {
+          "type": "boolean",
+          "description": "view share_batch: true replaces direct rights",
+          "default": false
+        },
+        "page": {
+          "type": "integer",
+          "description": "view list_shares: 1-based page",
+          "default": 1,
+          "minimum": 1
         },
         "publish": {
           "type": "boolean",
-          "description": "view or chart. Publish the customization when the action supports it.",
+          "description": "false to batch publish",
           "default": true
+        },
+        "view_type": {
+          "type": "string",
+          "description": "view grid selector",
+          "enum": [
+            "public",
+            "associated",
+            "quick_find",
+            "lookup",
+            "advanced_find"
+          ]
         },
         "custom_control_name": {
           "type": "string",
-          "description": "view grid binding. PCF control name."
+          "description": "grid PCF name"
         },
         "form_factors": {
           "type": "array",
-          "description": "view grid binding. Device codes 0 Phone, 1 Tablet, 2 Web.",
           "items": {
-            "type": "integer"
-          }
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "description": "grid: 0 Phone, 1 Tablet, 2 Web"
+        },
+        "enable_dropdown_color": {
+          "type": "boolean"
+        },
+        "enable_status_icons": {
+          "type": "boolean"
+        },
+        "enable_type_icons": {
+          "type": "boolean"
+        },
+        "enable_status_column": {
+          "type": "boolean"
         },
         "enable_editing": {
-          "type": "boolean",
-          "description": "view grid binding. Enable inline editing."
+          "type": "boolean"
+        },
+        "disable_child_items_editing": {
+          "type": "boolean"
         },
         "enable_filtering": {
-          "type": "boolean",
-          "description": "view grid binding. Enable filtering."
+          "type": "boolean"
+        },
+        "enable_sorting": {
+          "type": "boolean"
         },
         "enable_grouping": {
-          "type": "boolean",
-          "description": "view grid binding. Enable grouping."
+          "type": "boolean"
         },
         "enable_aggregation": {
-          "type": "boolean",
-          "description": "view grid binding. Enable aggregation."
+          "type": "boolean"
+        },
+        "enable_column_moving": {
+          "type": "boolean"
+        },
+        "enable_multiple_selection": {
+          "type": "boolean"
+        },
+        "enable_range_selection": {
+          "type": "boolean"
         },
         "enable_jump_bar": {
-          "type": "boolean",
-          "description": "view grid binding. Enable the jump bar."
+          "type": [
+            "boolean",
+            "string"
+          ],
+          "description": "bool|yes|auto|no"
+        },
+        "enable_pagination": {
+          "type": "boolean"
+        },
+        "navigation_types_allowed": {
+          "type": "string",
+          "enum": [
+            "all",
+            "primaryOnly",
+            "none"
+          ]
+        },
+        "reflow_behavior": {
+          "type": "string",
+          "enum": [
+            "Reflow",
+            "GridOnly",
+            "ListOnly"
+          ]
+        },
+        "show_avatar": {
+          "type": "boolean"
+        },
+        "show_column_names_for_list_view": {
+          "type": "boolean"
+        },
+        "enable_banded_rows_for_list_view": {
+          "type": "boolean"
+        },
+        "number_of_list_columns": {
+          "type": "integer"
+        },
+        "show_footer": {
+          "type": "boolean"
+        },
+        "show_column_headers": {
+          "type": "boolean"
+        },
+        "date_time_format": {
+          "type": "string",
+          "enum": [
+            "longDate",
+            "shortDate",
+            "shortDateTime",
+            "none"
+          ]
+        },
+        "date_only_format": {
+          "type": "string",
+          "enum": [
+            "longDate",
+            "shortDate",
+            "none"
+          ]
+        },
+        "grid_customizer_control_full_name": {
+          "type": "string"
         },
         "nested_grid": {
           "type": "object",
-          "description": "view grid binding. Nested grid configuration.",
           "properties": {
             "target_entity": {
-              "type": "string",
-              "description": "Related table logical name."
+              "type": "string"
             },
             "view_id": {
-              "type": "string",
-              "description": "Nested view GUID."
+              "type": "string"
             },
             "relationship_name": {
-              "type": "string",
-              "description": "Relationship schema name."
+              "type": "string"
+            },
+            "parent_entity_reference": {
+              "type": "string"
             }
           },
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "grid"
         },
         "parameters": {
           "type": "object",
-          "description": "view grid binding. Additional PCF parameter names and string values.",
           "properties": {
-            "EnableEditing": {
-              "type": "string",
-              "description": "Example Power Apps grid parameter."
+            "EnableDropdownColor": {
+              "type": "string"
             }
           },
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "grid PCF map"
         },
         "chart_type": {
           "type": "string",
-          "description": "chart. Series type such as column, bar, or pie."
+          "description": "chart",
+          "enum": [
+            "Column",
+            "Bar",
+            "Line",
+            "Pie",
+            "Doughnut",
+            "Funnel",
+            "Area",
+            "Bubble",
+            "Radar",
+            "StackedColumn",
+            "StackedColumn100",
+            "StackedBar",
+            "StackedBar100",
+            "StackedArea",
+            "StackedArea100"
+          ]
         },
         "group_by_column": {
           "type": "string",
-          "description": "chart. Logical name of the grouping column."
+          "description": "chart"
+        },
+        "secondary_group_by_column": {
+          "type": "string",
+          "description": "chart"
+        },
+        "date_grouping": {
+          "type": "string",
+          "description": "chart",
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "quarter",
+            "year"
+          ]
+        },
+        "top_count": {
+          "type": "integer",
+          "description": "chart",
+          "minimum": 1
+        },
+        "bottom_count": {
+          "type": "integer",
+          "description": "chart",
+          "minimum": 1
+        },
+        "series_colors": {
+          "type": [
+            "array",
+            "string"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "chart #RRGGBB list"
         },
         "aggregate_column": {
           "type": "string",
-          "description": "chart. Logical name of the aggregate column."
+          "description": "chart"
         },
         "aggregate_type": {
           "type": "string",
-          "description": "chart. Aggregation such as count, sum, avg, min, or max."
+          "description": "chart",
+          "enum": [
+            "count",
+            "countcolumn",
+            "sum",
+            "avg",
+            "min",
+            "max"
+          ]
         },
         "measures": {
           "type": "string",
-          "description": "chart. Semicolon-separated column:aggregate_type[:label] definitions."
+          "description": "chart col:agg[:label[:type]];..."
         },
         "filter": {
           "type": "string",
-          "description": "chart. FetchXML filter."
+          "description": "chart or app get_settings"
         },
         "presentationdescription": {
           "type": "string",
-          "description": "chart. Presentation XML override (create/update). For undo, use backup_path."
+          "description": "chart XML"
+        },
+        "datadescription": {
+          "type": "string",
+          "description": "chart create/update: raw datadescription XML (mutually exclusive with spec params)"
+        },
+        "owner_id": {
+          "type": "string",
+          "description": "chart (scope='personal'): owner GUID"
         },
         "validate": {
           "type": "boolean",
-          "description": "chart. Validate the chart before writing.",
+          "description": "chart",
           "default": true
         },
         "confirmed": {
           "type": "boolean",
-          "description": "chart create. Confirm the planned write.",
+          "description": "chart create",
           "default": false
         },
-        "app_name": {
+        "app": {
           "type": "string",
-          "description": "app list. Legacy app name filter. Use top-level name."
+          "description": "app GUID/name"
         },
         "display_name": {
           "type": "string",
-          "description": "app create or update. Display name."
+          "description": "app"
         },
         "unique_name": {
           "type": "string",
-          "description": "app create. Unique name."
+          "description": "app create"
         },
         "icon_webresource": {
           "type": "string",
-          "description": "app. Icon web resource name."
+          "description": "app: name/GUID/'default'"
+        },
+        "welcome_page_webresource": {
+          "type": "string",
+          "description": "app: HTML name/GUID/'none'"
         },
         "view_ids": {
           "type": "array",
-          "description": "app components. View GUIDs.",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "app GUIDs"
         },
         "dashboard_ids": {
           "type": "array",
-          "description": "app components. Dashboard GUIDs.",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "app GUIDs"
         },
         "chart_ids": {
           "type": "array",
-          "description": "app components. Chart GUIDs.",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "app GUIDs"
         },
         "page_ids": {
           "type": "array",
-          "description": "app components. Custom page GUIDs.",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "app GUIDs"
         },
         "bpf_ids": {
           "type": "array",
-          "description": "app components. Business process flow GUIDs.",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "app GUIDs"
+        },
+        "offline_profile_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "app GUIDs/names"
         },
         "setting_name": {
           "type": "string",
-          "description": "app settings. Setting unique name."
+          "description": "app"
         },
         "value": {
           "type": [
@@ -440,244 +729,707 @@ XML schemas via resources/read: schema://formxml, schema://layoutxml, schema://s
             "integer",
             "string"
           ],
-          "description": "app set_setting. JSON value matching the setting type."
+          "description": "app set_setting"
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "AsyncOnSave": {
+              "type": [
+                "boolean",
+                "integer",
+                "string"
+              ],
+              "description": "Setting value"
+            }
+          },
+          "additionalProperties": true,
+          "description": "app set_settings (1-50)"
+        },
+        "overridable_only": {
+          "type": "boolean",
+          "description": "app",
+          "default": true
+        },
+        "overridden_only": {
+          "type": "boolean",
+          "description": "app",
+          "default": false
+        },
+        "include_hidden": {
+          "type": "boolean",
+          "description": "app",
+          "default": true
         },
         "max_records": {
           "type": "integer",
-          "description": "app or offline_profile. Limit results. Default 100 for apps and 50 for offline profiles."
+          "description": "app/offline/dialog"
+        },
+        "include_managed": {
+          "type": "boolean",
+          "description": "dialog list",
+          "default": true
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "integer",
+              "description": "Dialog version",
+              "enum": [
+                1
+              ]
+            },
+            "unique_name": {
+              "type": "string"
+            },
+            "lcid": {
+              "type": "integer"
+            },
+            "description": {
+              "type": "string"
+            },
+            "includes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "parameters": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "direction": {
+                    "type": "string",
+                    "default": "inout",
+                    "enum": [
+                      "in",
+                      "out",
+                      "inout"
+                    ]
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "header": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "disabled": {
+                    "type": "boolean"
+                  },
+                  "visible": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true,
+                "description": "Dialog control ({kind,id,label,...}); see docs://instructions_for_dialog controls"
+              }
+            },
+            "tabs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "header": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "required": {
+                          "type": "boolean"
+                        },
+                        "disabled": {
+                          "type": "boolean"
+                        },
+                        "visible": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "description": "Dialog control ({kind,id,label,...}); see docs://instructions_for_dialog controls"
+                    }
+                  },
+                  "footer": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "required": {
+                          "type": "boolean"
+                        },
+                        "disabled": {
+                          "type": "boolean"
+                        },
+                        "visible": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "description": "Dialog control ({kind,id,label,...}); see docs://instructions_for_dialog controls"
+                    }
+                  },
+                  "sections": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "controls": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "required": {
+                                "type": "boolean"
+                              },
+                              "disabled": {
+                                "type": "boolean"
+                              },
+                              "visible": {
+                                "type": "boolean"
+                              },
+                              "title": {
+                                "type": "boolean"
+                              },
+                              "max_length": {
+                                "type": "integer"
+                              },
+                              "rows": {
+                                "type": "integer"
+                              },
+                              "min": {
+                                "type": "number"
+                              },
+                              "max": {
+                                "type": "number"
+                              },
+                              "precision": {
+                                "type": "integer"
+                              },
+                              "format": {
+                                "type": "string"
+                              },
+                              "default_value": {
+                                "type": [
+                                  "integer",
+                                  "boolean"
+                                ]
+                              },
+                              "targets": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "entity": {
+                                      "type": "string"
+                                    },
+                                    "default_view": {
+                                      "type": "string"
+                                    },
+                                    "available_views": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "additionalProperties": true
+                                }
+                              },
+                              "disable_view_picker": {
+                                "type": "boolean"
+                              },
+                              "disable_quick_find": {
+                                "type": "boolean"
+                              },
+                              "disable_mru": {
+                                "type": "boolean"
+                              },
+                              "auto_resolve": {
+                                "type": "boolean"
+                              },
+                              "use_main_form_dialog_for_create": {
+                                "type": "boolean"
+                              },
+                              "use_main_form_dialog_for_edit": {
+                                "type": "boolean"
+                              },
+                              "pcf": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "factors": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "config_resource": {
+                                    "type": "string"
+                                  },
+                                  "bindings": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "property": {
+                                          "type": "string"
+                                        },
+                                        "target": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "additionalProperties": true
+                                    }
+                                  }
+                                },
+                                "additionalProperties": true
+                              },
+                              "view": {
+                                "type": "object",
+                                "properties": {
+                                  "entity": {
+                                    "type": "string"
+                                  },
+                                  "default_view": {
+                                    "type": "string"
+                                  },
+                                  "available_views": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "additionalProperties": true
+                              },
+                              "visualization": {
+                                "type": "string"
+                              },
+                              "resource": {
+                                "type": "string"
+                              },
+                              "source": {
+                                "type": "object",
+                                "properties": {
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "entity": {
+                                    "type": "string"
+                                  },
+                                  "column": {
+                                    "type": "string"
+                                  },
+                                  "initializer": {
+                                    "type": "string"
+                                  },
+                                  "options": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "value": {
+                                          "type": "integer"
+                                        },
+                                        "label": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "additionalProperties": true
+                                    }
+                                  }
+                                },
+                                "additionalProperties": true
+                              }
+                            },
+                            "additionalProperties": true
+                          }
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "footer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "disabled": {
+                    "type": "boolean"
+                  },
+                  "visible": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true,
+                "description": "Dialog control ({kind,id,label,...}); see docs://instructions_for_dialog controls"
+              }
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "library": {
+                    "type": "string"
+                  },
+                  "function": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "type": "string"
+                  },
+                  "args": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          },
+          "additionalProperties": true,
+          "description": "Dialog v1 spec; see instructions_for_dialogxml"
+        },
+        "expected_version": {
+          "type": "string",
+          "description": "dialog version guard"
+        },
+        "expected_digest": {
+          "type": "string",
+          "description": "dialog publish digest"
+        },
+        "include_spec": {
+          "type": "boolean",
+          "description": "dialog detail",
+          "default": true
+        },
+        "continuation_token": {
+          "type": "string",
+          "description": "dialog list"
+        },
+        "scope": {
+          "type": "string",
+          "description": "dashboard/chart/view: 'system' (default) or 'personal'",
+          "default": "system",
+          "enum": [
+            "system",
+            "personal"
+          ]
         },
         "kind": {
           "type": "string",
-          "description": "dashboard. standard, interactive_multi, interactive_single, or all for list.",
-          "default": "standard"
+          "description": "dashboard (powerbi: system list/detail read-only)",
+          "default": "standard",
+          "enum": [
+            "standard",
+            "interactive_multi",
+            "interactive_single",
+            "powerbi",
+            "all"
+          ]
         },
         "layout": {
           "type": "string",
-          "description": "dashboard. Layout preset for the tile builder."
+          "description": "dashboard",
+          "enum": [
+            "2_column_regular",
+            "3_column_regular",
+            "3_column_overview",
+            "4_column_overview",
+            "focal_left"
+          ]
         },
         "tiles": {
           "type": "array",
-          "description": "dashboard. Tiles for the dashboard layout.",
           "items": {
             "type": "object",
-            "description": "Dashboard tile.",
             "properties": {
               "kind": {
                 "type": "string",
-                "description": "Use chart, view, webresource, or iframe."
+                "enum": [
+                  "chart",
+                  "view",
+                  "tile",
+                  "webresource",
+                  "iframe"
+                ]
               },
               "label": {
-                "type": "string",
-                "description": "Tile label."
+                "type": "string"
               },
               "column": {
                 "type": "integer",
-                "description": "Layout column index."
+                "description": "1-based",
+                "minimum": 1
               },
               "rowspan": {
-                "type": "integer",
-                "description": "Number of rows to span."
+                "type": "integer"
               },
               "control_id": {
-                "type": "string",
-                "description": "Control identifier."
+                "type": "string"
               },
               "entity": {
-                "type": "string",
-                "description": "Chart or view table logical name."
+                "type": "string"
               },
               "view_id": {
-                "type": "string",
-                "description": "Chart or view GUID for the backing view."
+                "type": "string"
               },
               "chart_id": {
-                "type": "string",
-                "description": "Chart GUID."
+                "type": "string"
+              },
+              "show_as_tile": {
+                "type": "boolean",
+                "default": false
               },
               "rows_per_page": {
                 "type": "integer",
-                "description": "Number of rows to display in a view.",
                 "default": 10
               },
               "enable_view_picker": {
-                "type": "boolean",
-                "description": "Show the view picker.",
-                "default": true
+                "type": "boolean"
+              },
+              "enable_chart_picker": {
+                "type": "boolean"
               },
               "enable_quick_find": {
                 "type": "boolean",
-                "description": "Enable Quick Find for a view.",
                 "default": true
               },
               "webresource": {
-                "type": "string",
-                "description": "Web resource name or path."
+                "type": "string"
               },
               "url": {
-                "type": "string",
-                "description": "URL for an iframe."
+                "type": "string"
               },
               "pass_parameters": {
                 "type": "boolean",
-                "description": "Pass parameters to the web resource or iframe.",
                 "default": false
               },
               "border": {
-                "type": "boolean",
-                "description": "Show the tile border."
+                "type": "boolean"
               },
               "security": {
                 "type": "boolean",
-                "description": "Restrict iframe scripting.",
                 "default": true
               }
             },
             "additionalProperties": true
-          }
+          },
+          "description": "dashboard tiles"
         },
         "filter_by_column": {
           "type": "string",
-          "description": "dashboard. Logical name of the interactive filter column."
+          "description": "dashboard"
         },
         "timeframe": {
           "type": "string",
-          "description": "dashboard. Interactive dashboard timeframe."
+          "description": "dashboard",
+          "enum": [
+            "Today",
+            "Yesterday",
+            "ThisWeek",
+            "LastWeek",
+            "ThisMonth",
+            "LastMonth",
+            "MonthToDate",
+            "ThisQuarter",
+            "LastQuarter"
+          ]
         },
         "webresource_name": {
           "type": "string",
-          "description": "theme apply_modern. Custom theme XML web resource name."
-        },
-        "base_palette_color": {
-          "type": "string",
-          "description": "theme apply_modern. Base palette color."
+          "description": "theme"
         },
         "font": {
           "type": "string",
-          "description": "theme apply_modern. Font family."
+          "description": "theme"
         },
-        "background": {
-          "type": "string",
-          "description": "theme apply_modern. Default background color."
-        },
-        "foreground": {
-          "type": "string",
-          "description": "theme apply_modern. Default foreground color."
-        },
-        "background_hover": {
-          "type": "string",
-          "description": "theme apply_modern. Background color on hover."
-        },
-        "foreground_hover": {
-          "type": "string",
-          "description": "theme apply_modern. Foreground color on hover."
-        },
-        "background_pressed": {
-          "type": "string",
-          "description": "theme apply_modern. Background color when pressed."
-        },
-        "foreground_pressed": {
-          "type": "string",
-          "description": "theme apply_modern. Foreground color when pressed."
-        },
-        "background_selected": {
-          "type": "string",
-          "description": "theme apply_modern. Selected background color."
-        },
-        "foreground_selected": {
-          "type": "string",
-          "description": "theme apply_modern. Selected foreground color."
+        "colors": {
+          "type": "object",
+          "properties": {
+            "base_palette_color": {
+              "type": "string",
+              "description": "Modern"
+            },
+            "navbar_background_color": {
+              "type": "string",
+              "description": "Classic"
+            }
+          },
+          "additionalProperties": true,
+          "description": "theme #RRGGBB map"
         },
         "app_unique_name": {
           "type": "string",
-          "description": "theme apply_modern. Target app unique name."
+          "description": "theme"
+        },
+        "logo_id": {
+          "type": "string",
+          "description": "theme: logo webresource GUID"
         },
         "logo_webresource": {
           "type": "string",
-          "description": "classic theme. Logo web resource name."
+          "description": "theme"
         },
         "logo_tooltip": {
           "type": "string",
-          "description": "classic theme. Logo tooltip."
-        },
-        "navbar_background_color": {
-          "type": "string",
-          "description": "classic theme. Navigation bar background color."
-        },
-        "navbar_shelf_color": {
-          "type": "string",
-          "description": "classic theme. Navigation shelf color."
-        },
-        "main_color": {
-          "type": "string",
-          "description": "classic theme. Main color."
-        },
-        "accent_color": {
-          "type": "string",
-          "description": "classic theme. Accent color."
-        },
-        "global_link_color": {
-          "type": "string",
-          "description": "classic theme. Global link color."
-        },
-        "header_color": {
-          "type": "string",
-          "description": "classic theme. Header color."
-        },
-        "page_header_background_color": {
-          "type": "string",
-          "description": "classic theme. Page header background color."
-        },
-        "panel_header_background_color": {
-          "type": "string",
-          "description": "classic theme. Panel header background color."
-        },
-        "hover_link_effect": {
-          "type": "string",
-          "description": "classic theme. Hover link color."
-        },
-        "selected_link_effect": {
-          "type": "string",
-          "description": "classic theme. Selected link color."
-        },
-        "process_control_color": {
-          "type": "string",
-          "description": "classic theme. Process control color."
-        },
-        "default_entity_color": {
-          "type": "string",
-          "description": "classic theme. Default system table color."
-        },
-        "default_custom_entity_color": {
-          "type": "string",
-          "description": "classic theme. Default custom table color."
-        },
-        "control_border": {
-          "type": "string",
-          "description": "classic theme. Control border color."
-        },
-        "control_shade": {
-          "type": "string",
-          "description": "classic theme. Control shade color."
-        },
-        "background_color": {
-          "type": "string",
-          "description": "classic theme. Background color."
+          "description": "theme"
         },
         "criteria": {
-          "type": [
-            "string",
-            "integer"
-          ],
-          "description": "offline_profile add_entity. Record download criterion."
+          "type": "string",
+          "description": "offline_profile",
+          "default": "all_records",
+          "enum": [
+            "related_only",
+            "all_records",
+            "other",
+            "custom_filter"
+          ]
         },
         "filter_xml": {
           "type": "string",
-          "description": "offline_profile. FetchXML for the custom filter criterion."
+          "description": "offline_profile FetchXML"
+        },
+        "item_id": {
+          "type": "string",
+          "description": "offline_profile update_item_filter: mobileofflineprofileitem GUID"
+        },
+        "allow_multiple": {
+          "type": "boolean",
+          "description": "offline_profile assign: allow multiple profiles (advanced mode)",
+          "default": false
+        },
+        "relationship_name": {
+          "type": "string",
+          "description": "offline_profile add_association/remove_association: relationship schema name"
+        },
+        "target_entity": {
+          "type": "string",
+          "description": "offline_profile add_association: target entity logical name"
+        },
+        "association_name": {
+          "type": "string",
+          "description": "offline_profile add_association: display name"
+        },
+        "association_id": {
+          "type": "string",
+          "description": "offline_profile remove_association: mobileofflineprofileitemassociation GUID"
+        },
+        "is_app_aware": {
+          "type": "boolean",
+          "description": "sitemap list: filter app-aware vs standalone"
+        },
+        "include_xml": {
+          "type": "boolean",
+          "description": "sitemap detail: include sitemapxml",
+          "default": true
+        },
+        "sitemap_xml": {
+          "type": "string",
+          "description": "sitemap update: raw SiteMap XML (DTD/XXE blocked)"
+        },
+        "confirm_default_sitemap": {
+          "type": "boolean",
+          "description": "sitemap update: explicit confirmation for suspected org default SiteMap",
+          "default": false
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "sitemap update: preview without writes",
+          "default": false
         }
       }
     },
     "env": {
-      "description": "Optional .env connection group: numeric id (\"1\"), alias (\"prod\"), or \"default\". Omit for startup connection. Call get_context(action='connections') to list groups.",
+      "description": "Env ID/alias (omit=startup)",
       "type": [
         "string",
         "null"
@@ -695,9 +1447,9 @@ XML schemas via resources/read: schema://formxml, schema://layoutxml, schema://s
 
 | Resource | URI / URI template | MIME type | Reason |
 |---|---|---|---|
-| `formxml_schema` | `schema://formxml` | `application/xml` | Listed in tool description — read via `resources/read` before creating or modifying FormXML (`resource='form'`). |
-| `layoutxml_schema` | `schema://layoutxml` | `application/xml` | Listed in tool description — read via `resources/read` before creating or modifying view LayoutXML (`resource='view'`). |
-| `sitemapxml_schema` | `schema://sitemapxml` | `text/markdown` | Listed in tool description — read via `resources/read` before modifying Model-Driven App SiteMap navigation (`resource='app'`). |
+| `dialogxml_schema` | `schema://dialogxml` | `application/xml` | Structural XSD reference for native Dataverse dialog (systemform type 8) XML. |
+| `formxml_schema` | `schema://formxml` | `application/xml` | Optional FormXML XSD reference for advanced form XML edge cases (standard edits use JSON operations). |
+| `layoutxml_schema` | `schema://layoutxml` | `application/xml` | Optional LayoutXML XSD reference when authoring custom view `payload.layoutxml`. |
 
 ## When To Use
 

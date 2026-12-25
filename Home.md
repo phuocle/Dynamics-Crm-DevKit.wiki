@@ -2,9 +2,9 @@ DynamicsCrm.DevKit is a toolkit for building Dataverse / Dynamics 365 solutions 
 
 The Visual Studio extension is the starting point for most developers. It creates the project and item templates used in a DevKit solution, generates server-side and client-side code, lets teams customize C# generation through T4 templates, and adds right-click commands for common actions such as deploying web resources or synchronizing `CrmPluginRegistration` attributes from Dataverse.
 
-The CLI is the automation surface. Use it when the same work needs to run outside Visual Studio: generating code, deploying plugins and web resources, building models, downloading reports, packing solutions, or running compatibility commands for older DevKit workflows. The CLI also hosts the MCP server, so AI agents can inspect and operate against Dataverse through documented DevKit tools instead of ad-hoc scripts.
+The CLI is the automation surface. Use it when the same work needs to run outside Visual Studio: generating code, deploying plugins and web resources, building models, packaging PCF controls, downloading reports, packing solutions, running utility tools (`devkit tool`), or running compatibility commands for older DevKit workflows. The CLI also hosts the MCP server, so AI agents can inspect and operate against Dataverse through documented DevKit tools instead of ad-hoc scripts.
 
-Around those two main surfaces, DevKit provides companion tools and analyzers. `devkit-tool` handles supporting tasks such as documentation generation, code documentation, coverage conversion, minification, entity scaffolding, and solution layer inspection. The analyzer package adds `DEVKIT1001` through `DEVKIT1021` rules to catch Dataverse-specific risks before runtime, including registration mistakes, unsupported images, expensive SDK usage, missing tracing, sandbox-blocked APIs, and unsafe plugin patterns.
+Around those two main surfaces, DevKit provides built-in CLI utility tools and Roslyn analyzers. `devkit tool` (integrated into `DynamicsCrm.DevKit.Cli`, replacing the retired standalone `devkit-tool` package) handles supporting tasks such as documentation generation, code documentation, coverage conversion, minification, and solution layer inspection. The analyzer package adds `DEVKIT1001` through `DEVKIT1021` rules to catch Dataverse-specific risks before runtime, including registration mistakes, unsupported images, expensive SDK usage, missing tracing, sandbox-blocked APIs, and unsafe plugin patterns.
 
 Start with Install, Connection, and Configuration if this is your first time using DevKit. Use VSIX when you are creating or editing a solution in Visual Studio, CLI when you need repeatable automation, Tools for supporting utilities, and Analyzers when you want Dataverse rules enforced while coding. Tutorials show how these pieces fit together in real development scenarios.
 
@@ -23,7 +23,7 @@ Start with Install, Connection, and Configuration if this is your first time usi
 | [Tutorials](Tutorials) | Practical walkthroughs that combine templates, generated code, deployment, testing, and Dataverse configuration. |
 | [VSIX](VSIX) | Visual Studio project templates, item templates, T4 template customization, and right-click commands. |
 | [CLI](CLI) | Command-line automation and MCP server documentation for repeatable local, CI, and AI-assisted workflows. |
-| [Tools](Tools) | Companion `devkit-tool` commands for docs, coverage, minification, entity scaffolding, and solution diagnostics. |
+| [Tools](Tools) | Built-in `devkit tool` utility commands for docs, coverage, minification, and solution layer audits. |
 | [Analyzers](Analyzers) | Roslyn diagnostics for Dataverse plugin, workflow, HTTP, SDK, tracing, image, and sandbox best practices. |
 
 ## VSIX Details

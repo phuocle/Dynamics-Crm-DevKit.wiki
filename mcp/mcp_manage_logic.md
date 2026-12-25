@@ -6,38 +6,38 @@
 | MCP title | `Manage Dataverse Custom APIs, Power Fx functions, and automation lifecycle` |
 | Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageLogicTool.cs` |
-| Estimated token count | `~1508 tokens (tools/list tool JSON, o200k_base, measured 2026-12-10)` |
-| Last verified | `2026-12-10 (offline MCP SDK assembly metadata)` |
+| Estimated token count | `~2278 tokens (tools/list tool JSON, o200k_base, measured 2026-12-25)` |
+| Last verified | `2026-12-25` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Manage Custom API definitions, Dataverse Power Fx functions, and automation activation.
-
-RESOURCES & ACTIONS:
-- 'custom_api': list | detail | create | update | delete | undo
-- 'function': list | detail | validate | invoke (create/update/delete gated)
-
-- 'flow' | 'workflow' | 'business_rule': activate | deactivate | delete | undo (Draft-state recreate from backup)
-- 'bpf': activate | deactivate | delete (JSON backup only; undo not supported due to backing-entity lifecycle)
-
+Manage Custom API definitions, Classic Custom Actions, Dataverse Power Fx functions, duplicate detection rules, and automation lifecycle.
+- 'custom_api': list | detail | create | update | delete | undo | invoke
+- 'classic_action': list | detail | validate | create | update | activate | deactivate | delete (category=3; XAML authoring blocked with Designer/Solution guidance)
+- 'function': list | detail | validate | invoke | list_automated | capabilities (create/update/delete & automated authoring gated; invoke supports scalars + Entity/EntityReference/Money/Picklist)
+- 'business_rule': validate | create | update | activate | deactivate | delete | undo (flat IF/ELSE IF/ELSE only; blocks nested IF, BPF stage, and related-entity conditions)
+- 'workflow': validate | create | update | execute_workflow | activate | deactivate | delete | undo (Draft-only authoring from template/exported XAML; Active on-demand execute_workflow)
+- 'flow': validate_definition | create_definition | update_definition | run | resubmit | cancel | activate | deactivate | delete | undo (Draft-state authoring; run/resubmit/cancel require Power Automate Management external channel)
+- 'bpf': validate | activate | deactivate | delete (read-only graph validation; direct stage mutation & undo blocked due to backing-entity lifecycle)
+- 'duplicate_rule': list | detail | create | update | publish | unpublish | delete (requires unpublish before update/delete)
 Optional read_instruction (name | sections):
-- docs://server_logic_guide | sections: custom_api, function; activate/deactivate=set_state
-For read-only inspection of plugins, workflows, flows, BPFs, business rules, or SDK messages, use inspect_automation.
+- docs://server_logic_guide | sections: custom_api, classic_action, function; business_rule_authoring, workflow_authoring, duplicate_rule; activate/deactivate=set_state
+Inspection: inspect_automation.
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `resource` | `string` | Yes | - | Required: 'custom_api', 'function', 'flow', 'workflow', 'business_rule', or 'bpf'. |
-| `action` | `string` | No | - | Action: custom_api='list'\|'detail'\|'create'\|'update'\|'delete'\|'undo'; function='list'\|'detail'\|'validate'\|'invoke'; flow/workflow/business_rule='activate'\|'deactivate'\|'delete'\|'undo'; bpf='activate'\|'deactivate'\|'delete'. |
-| `name` | `string, null` | No | `null` | Target name: api_name or function_name (Display Name, unique name, or GUID). |
-| `entity_name` | `string, null` | No | `null` | custom_api only: bound entity Display or logical name. |
-| `solution_name` | `string, null` | No | `null` | Unmanaged solution Display or unique name. |
-| `payload` | `object` | No | - | Resource-specific JSON object. For custom_api, supply request_parameters and response_properties as arrays of objects. For function, supply definition_json and arguments_json as objects. |
-| `env` | `string, null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
-| `id` | `string, null` | No | `null` | Automation only: workflowid (definition GUID) for flow, workflow, business_rule, or bpf. Omit name, entity_name, and solution_name. |
+| `resource` | `string` | Yes | - | - |
+| `action` | `string` | No | - | - |
+| `name` | `string | null` | No | `null` | API/function display/unique name or GUID; optional business_rule name override |
+| `entity_name` | `string | null` | No | `null` | custom_api bound or business_rule target table display/logical name |
+| `solution_name` | `string | null` | No | `null` | Unmanaged solution Display or unique name. |
+| `payload` | `object` | No | - | invoke: arguments_json, record_id if bound. function: definition_json. business_rule: definition, activate, expected_version. |
+| `env` | `string | null` | No | `null` | Env ID/alias (omit=startup) |
+| `id` | `string | null` | No | `null` | Automation definition GUID (activate/deactivate/delete and business_rule update). |
 
 ## Input Schema
 
@@ -46,19 +46,19 @@ For read-only inspection of plugins, workflows, flows, BPFs, business rules, or 
   "type": "object",
   "properties": {
     "resource": {
-      "description": "Required: 'custom_api', 'function', 'flow', 'workflow', 'business_rule', or 'bpf'.",
       "type": "string",
       "enum": [
         "custom_api",
+        "classic_action",
         "function",
         "flow",
         "workflow",
         "business_rule",
-        "bpf"
+        "bpf",
+        "duplicate_rule"
       ]
     },
     "action": {
-      "description": "Action: custom_api='list'|'detail'|'create'|'update'|'delete'|'undo'; function='list'|'detail'|'validate'|'invoke'; flow/workflow/business_rule='activate'|'deactivate'|'delete'|'undo'; bpf='activate'|'deactivate'|'delete'.",
       "type": "string",
       "enum": [
         "list",
@@ -69,12 +69,23 @@ For read-only inspection of plugins, workflows, flows, BPFs, business rules, or 
         "undo",
         "validate",
         "invoke",
+        "list_automated",
+        "capabilities",
         "activate",
-        "deactivate"
+        "deactivate",
+        "execute_workflow",
+        "publish",
+        "unpublish",
+        "validate_definition",
+        "create_definition",
+        "update_definition",
+        "run",
+        "resubmit",
+        "cancel"
       ]
     },
     "name": {
-      "description": "Target name: api_name or function_name (Display Name, unique name, or GUID).",
+      "description": "API/function display/unique name or GUID; optional business_rule name override",
       "type": [
         "string",
         "null"
@@ -82,7 +93,7 @@ For read-only inspection of plugins, workflows, flows, BPFs, business rules, or 
       "default": null
     },
     "entity_name": {
-      "description": "custom_api only: bound entity Display or logical name.",
+      "description": "custom_api bound or business_rule target table display/logical name",
       "type": [
         "string",
         "null"
@@ -98,239 +109,490 @@ For read-only inspection of plugins, workflows, flows, BPFs, business rules, or 
       "default": null
     },
     "payload": {
-      "description": "Resource-specific JSON object. For custom_api, supply request_parameters and response_properties as arrays of objects. For function, supply definition_json and arguments_json as objects.",
+      "description": "invoke: arguments_json, record_id if bound. function: definition_json. business_rule: definition, activate, expected_version.",
       "type": "object",
       "additionalProperties": true,
       "properties": {
+        "unique_name": {
+          "type": "string",
+          "description": "classic_action: unique name"
+        },
         "display_name": {
           "type": "string",
-          "description": "custom_api. Display label."
+          "description": "custom_api/classic_action"
         },
         "description": {
           "type": "string",
-          "description": "custom_api. Description."
+          "description": "custom_api/classic_action/workflow/duplicate_rule"
         },
         "binding_type": {
           "type": "string",
-          "description": "custom_api. Binding type."
+          "description": "custom_api",
+          "enum": [
+            "Global",
+            "Entity",
+            "EntityCollection"
+          ]
+        },
+        "binding": {
+          "type": "string",
+          "description": "classic_action",
+          "enum": [
+            "global",
+            "bound"
+          ]
         },
         "is_function": {
           "type": "boolean",
-          "description": "custom_api. Expose the API as a function."
+          "description": "custom_api"
         },
         "is_private": {
           "type": "boolean",
-          "description": "custom_api. Mark the API private."
+          "description": "custom_api"
         },
         "allowed_custom_processing_step_type": {
           "type": "string",
-          "description": "custom_api. Allowed custom processing step type."
+          "description": "custom_api",
+          "enum": [
+            "None",
+            "AsyncOnly",
+            "SyncAndAsync"
+          ]
         },
         "workflow_sdk_step_enabled": {
           "type": "boolean",
-          "description": "custom_api. Allow use as a workflow SDK step."
+          "description": "custom_api"
         },
         "execute_privilege_name": {
           "type": "string",
-          "description": "custom_api. Privilege required for execution."
+          "description": "custom_api"
         },
         "request_parameters": {
           "type": "array",
-          "description": "custom_api. Request parameter definitions.",
           "items": {
             "type": "object",
-            "description": "Custom API parameter or property.",
             "properties": {
               "name": {
-                "type": "string",
-                "description": "Unique name."
+                "type": "string"
               },
               "display_name": {
-                "type": "string",
-                "description": "Display label."
+                "type": "string"
               },
               "type": {
                 "type": [
                   "string",
                   "integer"
                 ],
-                "description": "Dataverse type name or code."
+                "description": "Name/code"
               },
               "logical_entity_name": {
-                "type": "string",
-                "description": "Logical name for an entity reference or entity value."
+                "type": "string"
               },
               "is_optional": {
-                "type": "boolean",
-                "description": "Whether a request parameter is optional."
+                "type": "boolean"
               },
               "description": {
-                "type": "string",
-                "description": "Description."
+                "type": "string"
               },
               "action": {
                 "type": "string",
-                "description": "Change to make to an existing item."
+                "enum": [
+                  "add",
+                  "update",
+                  "remove"
+                ]
               }
             },
             "additionalProperties": true
-          }
+          },
+          "description": "custom_api"
         },
         "response_properties": {
           "type": "array",
-          "description": "custom_api. Response property definitions.",
           "items": {
             "type": "object",
-            "description": "Custom API parameter or property.",
             "properties": {
               "name": {
-                "type": "string",
-                "description": "Unique name."
+                "type": "string"
               },
               "display_name": {
-                "type": "string",
-                "description": "Display label."
+                "type": "string"
               },
               "type": {
                 "type": [
                   "string",
                   "integer"
                 ],
-                "description": "Dataverse type name or code."
+                "description": "Name/code"
               },
               "logical_entity_name": {
-                "type": "string",
-                "description": "Logical name for an entity reference or entity value."
-              },
-              "is_optional": {
-                "type": "boolean",
-                "description": "Whether a request parameter is optional."
+                "type": "string"
               },
               "description": {
-                "type": "string",
-                "description": "Description."
+                "type": "string"
               },
               "action": {
                 "type": "string",
-                "description": "Change to make to an existing item."
+                "enum": [
+                  "add",
+                  "update",
+                  "remove"
+                ]
               }
             },
             "additionalProperties": true
-          }
+          },
+          "description": "custom_api"
+        },
+        "input_parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "description": "classic_action validate: input parameter descriptors"
+        },
+        "output_parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "description": "classic_action validate: output parameter descriptors"
         },
         "include_microsoft": {
           "type": "boolean",
-          "description": "custom_api list. Include Microsoft APIs.",
+          "description": "custom_api list: managed including 3rd-party",
           "default": false
         },
         "status": {
           "type": "string",
-          "description": "custom_api list. Filter by status.",
-          "default": "active"
+          "description": "custom_api/classic_action/duplicate_rule list",
+          "default": "active",
+          "enum": [
+            "active",
+            "inactive",
+            "draft",
+            "suspended",
+            "published",
+            "unpublished",
+            "all"
+          ]
         },
         "definition_json": {
           "type": "object",
-          "description": "function validate. DevKit function definition.",
           "properties": {
             "displayName": {
-              "type": "string",
-              "description": "Function display name."
+              "type": "string"
             },
             "formula": {
               "type": "string",
-              "description": "Power Fx record expression."
+              "description": "Power Fx {..}"
             },
             "description": {
-              "type": "string",
-              "description": "Function description."
+              "type": "string"
             },
             "inputs": {
               "type": "array",
-              "description": "Declared inputs.",
               "items": {
                 "type": "object",
-                "description": "Function parameter.",
                 "properties": {
                   "name": {
-                    "type": "string",
-                    "description": "Parameter name."
+                    "type": "string"
                   },
                   "type": {
                     "type": "string",
-                    "description": "Declared Power Fx parameter type."
+                    "enum": [
+                      "boolean",
+                      "datetime",
+                      "decimal",
+                      "float",
+                      "integer",
+                      "string"
+                    ]
                   },
                   "description": {
-                    "type": "string",
-                    "description": "Description."
+                    "type": "string"
                   }
                 },
                 "additionalProperties": true
-              }
+              },
+              "description": "Inputs"
             },
             "outputs": {
               "type": "array",
-              "description": "Declared outputs.",
               "items": {
                 "type": "object",
-                "description": "Function parameter.",
                 "properties": {
                   "name": {
-                    "type": "string",
-                    "description": "Parameter name."
+                    "type": "string"
                   },
                   "type": {
                     "type": "string",
-                    "description": "Declared Power Fx parameter type."
+                    "enum": [
+                      "boolean",
+                      "datetime",
+                      "decimal",
+                      "float",
+                      "integer",
+                      "string"
+                    ]
                   },
                   "description": {
-                    "type": "string",
-                    "description": "Description."
+                    "type": "string"
                   }
                 },
                 "additionalProperties": true
-              }
+              },
+              "description": "Outputs"
             },
             "tableReferences": {
               "type": "array",
-              "description": "Referenced table logical names.",
               "items": {
                 "type": "string"
               }
             }
           },
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "function/business_rule/classic_action JSON"
+        },
+        "definition": {
+          "type": [
+            "object",
+            "string"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string",
+              "default": "entity",
+              "enum": [
+                "entity",
+                "all_forms",
+                "form"
+              ]
+            },
+            "form": {
+              "type": "string",
+              "description": "scope='form' name/GUID"
+            },
+            "branches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "is_else": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "logic": {
+                    "type": "string",
+                    "default": "and",
+                    "enum": [
+                      "and",
+                      "or"
+                    ]
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          },
+          "additionalProperties": true,
+          "description": "business_rule JSON ({name,scope,form?,branches:[{conditions,actions}]}); see business_rule_authoring"
+        },
+        "activate": {
+          "type": "boolean",
+          "description": "business_rule"
+        },
+        "expected_version": {
+          "type": "string",
+          "description": "business_rule/workflow versionnumber guard"
+        },
+        "xaml": {
+          "type": "string",
+          "description": "workflow validate/create/update: exported Workflow Foundation XAML (never freeform/DSL)"
+        },
+        "template_id": {
+          "type": "string",
+          "description": "workflow create: workflow template GUID (type=3, category=0)"
+        },
+        "mode": {
+          "type": "string",
+          "description": "workflow create",
+          "enum": [
+            "background",
+            "realtime"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "description": "workflow create",
+          "enum": [
+            "user",
+            "business_unit",
+            "parent_child_bu",
+            "organization"
+          ]
+        },
+        "ondemand": {
+          "type": "boolean",
+          "description": "workflow create/update: allow on-demand execution"
+        },
+        "matching_entity_name": {
+          "type": "string",
+          "description": "duplicate_rule: matching table logical name (defaults to entity_name)"
+        },
+        "exclude_inactive_records": {
+          "type": "boolean",
+          "description": "duplicate_rule: exclude inactive records",
+          "default": true
+        },
+        "is_case_sensitive": {
+          "type": "boolean",
+          "description": "duplicate_rule: case-sensitive matching",
+          "default": false
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "base_attribute": {
+                "type": "string",
+                "description": "Base table attribute logical name"
+              },
+              "matching_attribute": {
+                "type": "string",
+                "description": "Matching table attribute logical name"
+              },
+              "operator": {
+                "type": "string",
+                "description": "exact_match|same_first_characters|same_last_characters|same_date|same_date_and_time|exact_match_picklist_label|exact_match_picklist_value"
+              },
+              "operator_param": {
+                "type": "integer",
+                "description": "Character count 1-450 for first/last characters",
+                "minimum": 1
+              },
+              "ignore_blank_values": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            "additionalProperties": true
+          },
+          "description": "duplicate_rule create/update: duplicaterulecondition entries"
+        },
+        "wait_for_completion": {
+          "type": "boolean",
+          "description": "duplicate_rule publish: poll publish job status",
+          "default": true
         },
         "arguments_json": {
           "type": "object",
-          "description": "function invoke. Map declared input names to argument values.",
           "properties": {
             "inputName": {
-              "description": "Example key. Use the real input name and type from function detail."
+              "description": "Input value"
             }
           },
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "invoke inputs"
         },
         "record_id": {
           "type": "string",
-          "description": "function invoke. Bound record GUID for an entity-bound function."
+          "description": "invoke or workflow execute_workflow target record GUID"
+        },
+        "redact_fields": {
+          "description": "custom_api invoke: bool or output names"
         },
         "max_records": {
           "type": "integer",
-          "description": "custom_api or function list. Limit results. Defaults to 100 and 50, respectively."
+          "description": "custom_api/classic_action/function/duplicate_rule"
         },
         "include_managed": {
           "type": "boolean",
-          "description": "function list. Include managed functions.",
+          "description": "function/classic_action list",
           "default": false
         },
         "backup_path": {
           "type": "string",
-          "description": "custom_api, flow, workflow, or business_rule undo. Path to the Envelope v2 backup file."
+          "description": "undo v2 file"
+        },
+        "clientdata": {
+          "type": "string",
+          "description": "flow validate_definition/create_definition/update_definition: Cloud Flow clientdata JSON"
+        },
+        "check_connection_references": {
+          "type": "boolean",
+          "description": "flow authoring: verify connectionreference records in Dataverse",
+          "default": true
+        },
+        "run_id": {
+          "type": "string",
+          "description": "flow resubmit/cancel: Power Automate run ID"
+        },
+        "trigger_name": {
+          "type": "string",
+          "description": "flow run: trigger name"
+        },
+        "inputs_json": {
+          "type": [
+            "object",
+            "string"
+          ],
+          "properties": {
+            "name": {
+              "description": "Field"
+            },
+            "description": {
+              "description": "Field"
+            }
+          },
+          "additionalProperties": true,
+          "description": "flow run: trigger inputs"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "description": "flow resubmit: duplicate-resubmit guard key"
+        },
+        "environment_id": {
+          "type": "string",
+          "description": "flow run/resubmit/cancel: Power Platform environment ID"
+        },
+        "check_active_instances": {
+          "type": "boolean",
+          "description": "bpf validate: warn about active BPF instances",
+          "default": true
         }
       }
     },
     "env": {
-      "description": "Optional .env connection group: numeric id (\"1\"), alias (\"prod\"), or \"default\". Omit for startup connection. Call get_context(action='connections') to list groups.",
+      "description": "Env ID/alias (omit=startup)",
       "type": [
         "string",
         "null"
@@ -338,7 +600,7 @@ For read-only inspection of plugins, workflows, flows, BPFs, business rules, or 
       "default": null
     },
     "id": {
-      "description": "Automation only: workflowid (definition GUID) for flow, workflow, business_rule, or bpf. Omit name, entity_name, and solution_name.",
+      "description": "Automation definition GUID (activate/deactivate/delete and business_rule update).",
       "type": [
         "string",
         "null"
@@ -354,9 +616,7 @@ For read-only inspection of plugins, workflows, flows, BPFs, business rules, or 
 
 ## Related MCP Resources
 
-```text
 This tool does not require any MCP resources.
-```
 
 ## When To Use
 

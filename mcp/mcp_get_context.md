@@ -6,8 +6,8 @@
 | MCP title | `Inspect connection identity, .env groups, or parse Dataverse URL` |
 | Category | `readonly` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/GetContextTool.cs` |
-| Estimated token count | `~334 tokens (tools/list tool JSON, o200k_base, measured 2026-12-10)` |
-| Last verified | `2026-12-10 (offline MCP SDK assembly metadata)` |
+| Estimated token count | `~303 tokens (tools/list tool JSON, o200k_base, measured 2026-12-25)` |
+| Last verified | `2026-12-25` |
 
 ## MCP Tool Description (Exact)
 
@@ -25,8 +25,8 @@ ACTIONS:
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
 | `action` | `string` | No | `"whoami"` | 'whoami' (default), 'connections' (offline), or 'parse_url'. |
-| `input` | `string, null` | No | `null` | Required for action='parse_url': Dynamics 365 URL, Web API URL, maker portal URL, or raw GUID. |
-| `env` | `string, null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
+| `input` | `string | null` | No | `null` | Required for action='parse_url': Dynamics 365 URL, Web API URL, maker portal URL, or raw GUID. |
+| `env` | `string | null` | No | `null` | Env ID/alias (omit=startup) |
 
 ## Input Schema
 
@@ -53,7 +53,7 @@ ACTIONS:
       "default": null
     },
     "env": {
-      "description": "Optional .env connection group: numeric id (\"1\"), alias (\"prod\"), or \"default\". Omit for startup connection. Call get_context(action='connections') to list groups.",
+      "description": "Env ID/alias (omit=startup)",
       "type": [
         "string",
         "null"
@@ -66,9 +66,7 @@ ACTIONS:
 
 ## Related MCP Resources
 
-```text
 This tool does not require any MCP resources.
-```
 
 ## When To Use
 

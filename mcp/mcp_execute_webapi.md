@@ -6,41 +6,28 @@
 | MCP title | `Execute a raw Web API request` |
 | Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ExecuteWebApiTool.cs` |
-| Estimated token count | `~791 tokens (tools/list tool JSON, o200k_base, measured 2026-12-10)` |
-| Last verified | `2026-12-10 (offline MCP SDK assembly metadata)` |
+| Estimated token count | `~572 tokens (tools/list tool JSON, o200k_base, measured 2026-12-25)` |
+| Last verified | `2026-12-25` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Raw Dataverse Web API call. url is relative; SDK adds base URL. PUT/PATCH/DELETE destructive — confirm.
-
-WHEN TO USE:
-- Read endpoints not covered by a specialized tool, including $metadata. Writes are limited to verified Dataverse row CRUD endpoints. Batch requests, solution imports, and raw write actions are blocked.
-- Metadata/system endpoints (forms, views, sitemap, schema, choice, webresource, roles, publish, env vars, deleted records, command bar) are BLOCKED/REDIRECTED at runtime to the dedicated tool named in the error
-
-RELATED TOOLS:
-- get_context(action='whoami') → current connection identity (GET WhoAmI is redirected here)
-- inspect_metadata(resource='tables') / manage_schema → tables, columns, relationships, choices
-- manage_ui → forms, views, charts, model-driven apps & sitemap
-- manage_commanding → classic ribbon & modern command bar
-- manage_logic → Custom APIs & Power Fx functions
-- manage_assets → web resources & SSRS reports
-- manage_data → record CRUD, bulk upsert, file/image columns, deleted records, demo data
-- manage_admin → security roles, environment variables, publish customizations
-- query_data(mode='sql') → SQL SELECT queries; the ?sql= query option is BLOCKED/REDIRECTED to query_data(mode='sql')
+Dataverse Web API fallback. GET includes $metadata. Relative URLs. Confirm destructive PUT/PATCH/DELETE.
+Writes only to verified row CRUD endpoints or POST <entitySet>/Microsoft.Dynamics.CRM.OnExternalCreated|OnExternalUpdated|OnExternalDeleted. No $batch, imports or other raw actions.
+Metadata/system routes redirect to dedicated tools. WhoAmI: get_context. asyncoperations: inspect_diagnostics. workflows: inspect_automation. SQL: query_data(mode='sql'), never ?sql=.
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `method` | `string` | No | `"GET"` | GET, POST, PUT, PATCH, or DELETE. Default GET. |
-| `url` | `string` | Yes | - | Relative path, e.g. 'accounts', 'contacts(guid)', '$metadata'. Writes require a Dataverse entity set or a single row. SDK adds base URL. Required. |
-| `body` | `object` | No | - | Dataverse row fields as a JSON object for POST, PUT, or PATCH. Use the logical column names for the target table. |
-| `headers` | `object, string` | No | - | Extra HTTP headers. Accepts a header map or serialized JSON. |
-| `include_headers` | `boolean, null` | No | `null` | Include response headers in text output. Default false. |
-| `max_response_lines` | `integer, null` | No | `null` | Truncate response body. Use 50 for large outputs ($metadata). Default 200. |
-| `env` | `string, null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
+| `method` | `string` | No | `"GET"` | - |
+| `url` | `string` | Yes | - | Relative path, e.g. accounts, contacts(guid), $metadata. SDK supplies base URL. |
+| `body` | `object` | No | - | JSON object for POST/PUT/PATCH, or {"Target":{"@odata.type":"Microsoft.Dynamics.CRM.<virtual_table>",...}} for virtual table events. |
+| `headers` | `object | string` | No | - | Extra HTTP headers (object or JSON string) |
+| `include_headers` | `boolean | null` | No | `null` | In text output |
+| `max_response_lines` | `integer | null` | No | `null` | Default 200, 20,000 chars max. Use 50 for $metadata. |
+| `env` | `string | null` | No | `null` | Env ID/alias (omit=startup) |
 
 ## Input Schema
 
@@ -49,7 +36,6 @@ RELATED TOOLS:
   "type": "object",
   "properties": {
     "method": {
-      "description": "GET, POST, PUT, PATCH, or DELETE. Default GET.",
       "type": "string",
       "default": "GET",
       "enum": [
@@ -61,50 +47,61 @@ RELATED TOOLS:
       ]
     },
     "url": {
-      "description": "Relative path, e.g. 'accounts', 'contacts(guid)', '$metadata'. Writes require a Dataverse entity set or a single row. SDK adds base URL. Required.",
+      "description": "Relative path, e.g. accounts, contacts(guid), $metadata. SDK supplies base URL.",
       "type": "string"
     },
     "body": {
       "type": "object",
-      "description": "Dataverse row fields as a JSON object for POST, PUT, or PATCH. Use the logical column names for the target table.",
       "properties": {
         "name": {
-          "description": "Example field. The value type depends on table metadata."
+          "description": "Field"
         },
         "description": {
-          "description": "Example description field."
+          "description": "Field"
         },
         "@odata.type": {
-          "type": "string",
-          "description": "Optional OData type annotation."
+          "type": "string"
+        },
+        "Target": {
+          "type": "object",
+          "properties": {
+            "@odata.type": {
+              "type": "string",
+              "description": "Microsoft.Dynamics.CRM.<virtual_table>"
+            },
+            "odata_type": {
+              "type": "string",
+              "description": "Alias for @odata.type"
+            }
+          },
+          "additionalProperties": true,
+          "description": "Virtual table event payload"
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "description": "JSON object for POST/PUT/PATCH, or {\"Target\":{\"@odata.type\":\"Microsoft.Dynamics.CRM.<virtual_table>\",...}} for virtual table events."
     },
     "headers": {
       "type": [
         "object",
         "string"
       ],
-      "description": "Extra HTTP headers. Accepts a header map or serialized JSON.",
       "properties": {
         "Prefer": {
-          "type": "string",
-          "description": "OData preference, for example return=representation."
+          "type": "string"
         },
         "If-Match": {
-          "type": "string",
-          "description": "ETag precondition for an update or delete."
+          "type": "string"
         },
         "If-None-Match": {
-          "type": "string",
-          "description": "ETag precondition for a conditional request."
+          "type": "string"
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "description": "Extra HTTP headers (object or JSON string)"
     },
     "include_headers": {
-      "description": "Include response headers in text output. Default false.",
+      "description": "In text output",
       "type": [
         "boolean",
         "null"
@@ -112,7 +109,7 @@ RELATED TOOLS:
       "default": null
     },
     "max_response_lines": {
-      "description": "Truncate response body. Use 50 for large outputs ($metadata). Default 200.",
+      "description": "Default 200, 20,000 chars max. Use 50 for $metadata.",
       "type": [
         "integer",
         "null"
@@ -120,7 +117,7 @@ RELATED TOOLS:
       "default": null
     },
     "env": {
-      "description": "Optional .env connection group: numeric id (\"1\"), alias (\"prod\"), or \"default\". Omit for startup connection. Call get_context(action='connections') to list groups.",
+      "description": "Env ID/alias (omit=startup)",
       "type": [
         "string",
         "null"
@@ -136,9 +133,7 @@ RELATED TOOLS:
 
 ## Related MCP Resources
 
-```text
 This tool does not require any MCP resources.
-```
 
 ## When To Use
 

@@ -6,38 +6,38 @@
 | MCP title | `Inspect audit history, traces, system jobs, record access, POA, and health checks` |
 | Category | `readonly` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/InspectDiagnosticsTool.cs` |
-| Estimated token count | `~996 tokens (tools/list tool JSON, o200k_base, measured 2026-12-10)` |
-| Last verified | `2026-12-10 (offline MCP SDK assembly metadata)` |
+| Estimated token count | `~1411 tokens (tools/list tool JSON, o200k_base, measured 2026-12-25)` |
+| Last verified | `2026-12-25` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Inspect Dataverse runtime diagnostics, execution traces, audit history, and pre-release health checks.
-
-RESOURCES:
-- 'audit': browse recent audit events or inspect field-level changes for one record (record_id + entity_name)
-- 'plugin_traces': list recent plugin trace logs or inspect one trace by record_id
-- 'system_jobs': list asynchronous system jobs (default status='failed') or inspect one job by record_id
-- 'record_access': inspect direct shares for entity_name + record_id and effective rights for one optional User or Team
-- 'poa_report': count Activity POA rows by type and access source
-- 'health_check': pre-release audit for active layers, missing dependencies, unfiltered Update plugins, empty env vars, and audit/trace summary
-
+Inspect Dataverse diagnostics, audit history and pre-release health.
+- 'audit': events, field changes (record_id + entity_name), or detail by audit_id (RetrieveAuditDetails)
+- 'plugin_traces' and 'system_jobs': list or detail by record_id. Jobs default to failed.
+- 'solution_history': msdyn_solutionhistory (history) or importjob XML errors (import_log)
+- 'record_access': direct shares and effective user/team rights
+- 'poa_report': POA counts for Activity, regular table (scope='table'), or org-wide top_n (scope='organization')
+- 'workflow_log': Classic workflow execution step logs (list, steps, detail) with redacted errors and cursor paging
+- 'import_log': Read-only paged importlog line errors (PII redacted; never re-submits)
+- 'health_check': active layers, dependencies, unfiltered Update plugins, empty env vars, audit/trace
+Cloud runs: inspect_automation flows. Audit config: manage_admin audit.
 Optional read_instruction (name | sections):
-- docs://data_operations_guide | sections: record_access, poa_report
+- docs://data_operations_guide | sections: record_access, poa_report, workflow_log
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `resource` | `string` | Yes | - | Required: 'audit', 'plugin_traces', 'system_jobs', 'record_access', 'poa_report', or 'health_check'. |
-| `record_id` | `string, null` | No | `null` | Record GUID. Required for record_access. For audit record detail, also pass entity_name. For poa_report, optionally filter by one activity GUID. |
-| `entity_name` | `string, null` | No | `null` | Entity Display/logical name (required for record_access and for audit with record_id). For poa_report, omit to include all Activity types. |
-| `minutes_ago` | `integer, null` | No | `null` | Lookback minutes (max 43200). Defaults: audit=1440, plugin_traces=60, system_jobs=1440. |
-| `max_records` | `integer, null` | No | `null` | List cap (default 50; max: audit/system_jobs/record_access=500, plugin_traces=200). |
-| `correlation_id` | `string, null` | No | `null` | GUID to trace one request across plugin_traces or system_jobs. |
-| `options` | `object` | No | - | Resource filters. audit: {user_filter, operation, attribute_name, from_date, to_date}. plugin_traces: {type_name, message_name, mode}. system_jobs: {status, operation_type, name_filter}. record_access: {user_id or team_id}. health_check: {solution_name, checks, severity_filter}. |
-| `env` | `string, null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
+| `resource` | `string` | Yes | - | - |
+| `record_id` | `string | null` | No | `null` | Detail GUID: trace, job, poa_report or audit (+entity_name). Required for record_access |
+| `entity_name` | `string | null` | No | `null` | Display/logical name for record_access and audit detail. Omit for all POA activities |
+| `minutes_ago` | `integer | null` | No | `null` | Max 43200. Default 1440, plugin_traces 60 |
+| `max_records` | `integer | null` | No | `null` | Default 50. Max audit/system_jobs/record_access 500, plugin_traces 200 |
+| `correlation_id` | `string | null` | No | `null` | GUID to trace one request across plugin_traces or system_jobs. |
+| `options` | `object` | No | - | - |
+| `env` | `string | null` | No | `null` | Env ID/alias (omit=startup) |
 
 ## Input Schema
 
@@ -46,19 +46,21 @@ Optional read_instruction (name | sections):
   "type": "object",
   "properties": {
     "resource": {
-      "description": "Required: 'audit', 'plugin_traces', 'system_jobs', 'record_access', 'poa_report', or 'health_check'.",
       "type": "string",
       "enum": [
         "audit",
         "plugin_traces",
         "system_jobs",
+        "solution_history",
         "record_access",
         "poa_report",
+        "workflow_log",
+        "import_log",
         "health_check"
       ]
     },
     "record_id": {
-      "description": "Record GUID. Required for record_access. For audit record detail, also pass entity_name. For poa_report, optionally filter by one activity GUID.",
+      "description": "Detail GUID: trace, job, poa_report or audit (+entity_name). Required for record_access",
       "type": [
         "string",
         "null"
@@ -66,7 +68,7 @@ Optional read_instruction (name | sections):
       "default": null
     },
     "entity_name": {
-      "description": "Entity Display/logical name (required for record_access and for audit with record_id). For poa_report, omit to include all Activity types.",
+      "description": "Display/logical name for record_access and audit detail. Omit for all POA activities",
       "type": [
         "string",
         "null"
@@ -74,7 +76,7 @@ Optional read_instruction (name | sections):
       "default": null
     },
     "minutes_ago": {
-      "description": "Lookback minutes (max 43200). Defaults: audit=1440, plugin_traces=60, system_jobs=1440.",
+      "description": "Max 43200. Default 1440, plugin_traces 60",
       "type": [
         "integer",
         "null"
@@ -82,7 +84,7 @@ Optional read_instruction (name | sections):
       "default": null
     },
     "max_records": {
-      "description": "List cap (default 50; max: audit/system_jobs/record_access=500, plugin_traces=200).",
+      "description": "Default 50. Max audit/system_jobs/record_access 500, plugin_traces 200",
       "type": [
         "integer",
         "null"
@@ -98,83 +100,234 @@ Optional read_instruction (name | sections):
       "default": null
     },
     "options": {
-      "description": "Resource filters. audit: {user_filter, operation, attribute_name, from_date, to_date}. plugin_traces: {type_name, message_name, mode}. system_jobs: {status, operation_type, name_filter}. record_access: {user_id or team_id}. health_check: {solution_name, checks, severity_filter}.",
       "type": "object",
       "additionalProperties": true,
       "properties": {
         "user_filter": {
           "type": "string",
-          "description": "audit. Filter by user name or GUID."
+          "description": "audit: display name/email"
         },
         "operation": {
           "type": "string",
-          "description": "audit. Filter by operation."
+          "description": "audit/solution_history: operation or action name",
+          "enum": [
+            "Create",
+            "Update",
+            "Delete",
+            "Activate",
+            "Deactivate",
+            "Assign",
+            "Merge",
+            "Cascade",
+            "SetState",
+            "UserAccess",
+            "Login",
+            "Share",
+            "ModifyShare",
+            "Unshare"
+          ]
+        },
+        "action_code": {
+          "type": "string",
+          "description": "audit: numeric action code"
+        },
+        "audit_id": {
+          "type": "string",
+          "description": "audit (action='detail'): audit record GUID for RetrieveAuditDetails"
         },
         "attribute_name": {
           "type": "string",
-          "description": "audit. Filter by column logical name."
+          "description": "audit: logical name"
         },
         "from_date": {
           "type": "string",
-          "description": "audit. ISO 8601 start date."
+          "description": "audit/workflow_log/solution_history: ISO 8601"
         },
         "to_date": {
           "type": "string",
-          "description": "audit. ISO 8601 end date."
+          "description": "audit/workflow_log/solution_history: ISO 8601"
         },
         "type_name": {
           "type": "string",
-          "description": "plugin_traces. Filter by plug-in class name."
+          "description": "plugin_traces: class"
         },
         "message_name": {
           "type": "string",
-          "description": "plugin_traces. Filter by SDK message name."
+          "description": "plugin_traces"
         },
         "mode": {
           "type": "string",
-          "description": "plugin_traces. Filter synchronous or asynchronous execution using sync or async."
+          "description": "plugin_traces",
+          "enum": [
+            "sync",
+            "async"
+          ]
+        },
+        "errors_only": {
+          "type": "boolean",
+          "description": "plugin_traces: only traces with exceptions",
+          "default": false
+        },
+        "min_duration_ms": {
+          "type": "integer",
+          "description": "plugin_traces: minimum execution duration ms",
+          "minimum": 0
+        },
+        "pluginstepid": {
+          "type": "string",
+          "description": "plugin_traces: SdkMessageProcessingStep GUID"
         },
         "status": {
           "type": "string",
-          "description": "system_jobs. Filter by job status.",
-          "default": "failed"
+          "description": "system_jobs/workflow_log/solution_history",
+          "default": "failed",
+          "enum": [
+            "failed",
+            "succeeded",
+            "waiting",
+            "in_progress",
+            "canceled",
+            "running",
+            "all"
+          ]
         },
         "operation_type": {
           "type": "string",
-          "description": "system_jobs. Filter by operation type."
+          "description": "system_jobs",
+          "enum": [
+            "plugin",
+            "workflow",
+            "bulk_delete",
+            "import",
+            "duplicate_detection",
+            "rollup_calculate",
+            "rollup_calculate_single",
+            "rollup_mass_calculate",
+            "goal_rollup",
+            "solution",
+            "all"
+          ]
         },
         "name_filter": {
           "type": "string",
-          "description": "system_jobs. Filter by job name."
+          "description": "system_jobs"
+        },
+        "import_job_id": {
+          "type": "string",
+          "description": "solution_history (import_log): importjob GUID"
+        },
+        "import_file_id": {
+          "type": "string",
+          "description": "import_log: importfile GUID"
+        },
+        "import_id": {
+          "type": "string",
+          "description": "import_log: import GUID"
+        },
+        "line_number": {
+          "type": "integer",
+          "description": "import_log: line number filter",
+          "minimum": 1
+        },
+        "error_number": {
+          "type": "integer",
+          "description": "import_log: error code filter"
+        },
+        "async_operation_id": {
+          "type": "string",
+          "description": "solution_history (import_log): asyncoperation GUID"
+        },
+        "page": {
+          "type": "integer",
+          "description": "solution_history: page number",
+          "minimum": 1
         },
         "user_id": {
           "type": "string",
-          "description": "record_access. User GUID."
+          "description": "record_access GUID"
         },
         "team_id": {
           "type": "string",
-          "description": "record_access. Team GUID."
+          "description": "record_access GUID"
+        },
+        "scope": {
+          "type": "string",
+          "description": "poa_report",
+          "enum": [
+            "activity",
+            "table",
+            "organization"
+          ]
+        },
+        "top_n": {
+          "type": "integer",
+          "description": "poa_report (scope='organization'): 1-100",
+          "minimum": 1
+        },
+        "cursor": {
+          "type": "string",
+          "description": "poa_report/workflow_log/solution_history: opaque nextCursor for paging"
+        },
+        "action": {
+          "type": "string",
+          "description": "workflow_log/audit/solution_history",
+          "enum": [
+            "list",
+            "steps",
+            "detail",
+            "history",
+            "import_log"
+          ]
+        },
+        "workflow_id": {
+          "type": "string",
+          "description": "workflow_log: classic workflow GUID (category=0)"
+        },
+        "instance_id": {
+          "type": "string",
+          "description": "workflow_log: workflow instance/asyncoperation GUID"
+        },
+        "asyncoperation_id": {
+          "type": "string",
+          "description": "workflow_log: alias for instance_id"
         },
         "solution_name": {
           "type": "string",
-          "description": "health_check. Solution display or unique name."
+          "description": "health_check/solution_history: display/unique name"
         },
         "checks": {
           "type": "array",
-          "description": "health_check. Check names to run.",
           "items": {
-            "type": "string"
-          }
+            "type": "string",
+            "enum": [
+              "active_layers",
+              "missing_dependencies",
+              "plugin_filtering",
+              "env_vars",
+              "audit_summary"
+            ]
+          },
+          "description": "health_check"
+        },
+        "include_findings": {
+          "type": "boolean",
+          "description": "health_check: false for status and counts only",
+          "default": true
         },
         "severity_filter": {
           "type": "string",
-          "description": "health_check. Filter findings by severity.",
-          "default": "all"
+          "description": "health_check",
+          "default": "all",
+          "enum": [
+            "all",
+            "warning",
+            "error"
+          ]
         }
       }
     },
     "env": {
-      "description": "Optional .env connection group: numeric id (\"1\"), alias (\"prod\"), or \"default\". Omit for startup connection. Call get_context(action='connections') to list groups.",
+      "description": "Env ID/alias (omit=startup)",
       "type": [
         "string",
         "null"
@@ -190,9 +343,7 @@ Optional read_instruction (name | sections):
 
 ## Related MCP Resources
 
-```text
 This tool does not require any MCP resources.
-```
 
 ## When To Use
 

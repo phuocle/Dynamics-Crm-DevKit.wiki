@@ -1,19 +1,19 @@
 Tool | Category | Estimated Tokens | Notes
 -----|----------|------------------|------
-`get_context` | readonly | ~334 tokens | [Inspect connection identity, .env groups, or parse Dataverse URL](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_context)
-`inspect_automation` | readonly | ~1162 tokens | [Inspect plugins, workflows, cloud flows, BPFs, business rules, SLAs, duplicate rules, and SDK messages](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_inspect_automation)
-`inspect_diagnostics` | readonly | ~996 tokens | [Inspect audit history, traces, system jobs, record access, POA, and health checks](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_inspect_diagnostics)
-`inspect_metadata` | readonly | ~1221 tokens | [Inspect tables, solution components, layers, dependencies, PCF controls, pages, impact, or env diff](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_inspect_metadata)
-`query_data` | readonly | ~846 tokens | [Query Dataverse records (FetchXML, SQL, or Relevance Search)](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_query_data)
-`read_instruction` | readonly | ~326 tokens | [Read specific instruction section(s)](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_read_instruction)
-`execute_webapi` | mutation | ~791 tokens | [Execute a raw Web API request](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_execute_webapi)
-`manage_admin` | mutation | ~2970 tokens | [Manage roles, field security, env vars/settings, publishers, solutions, connection refs, audit, cleanup, teams, search index, and publishing](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_admin)
-`manage_assets` | mutation | ~908 tokens | [Manage Dataverse web resources and SSRS reports](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_assets)
-`manage_commanding` | mutation | ~1346 tokens | [Manage Dataverse classic ribbon buttons and modern command bar actions](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_commanding)
-`manage_data` | mutation | ~2067 tokens | [Manage Dataverse records, bulk upserts and deletes, record files, deleted records, and demo data](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_data)
-`manage_logic` | mutation | ~1508 tokens | [Manage Dataverse Custom APIs, Power Fx functions, and automation lifecycle](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_logic)
-`manage_schema` | mutation | ~2938 tokens | [Manage Dataverse tables, columns, relationships, alternate keys, and global choices](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_schema)
-`manage_ui` | mutation | ~3603 tokens | [Manage Dataverse forms, dashboards, themes, views, charts, model-driven apps, and offline profiles](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_ui)
+`get_context` | readonly | ~303 tokens | [Inspect connection identity, .env groups, or parse Dataverse URL](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_get_context)
+`inspect_automation` | readonly | ~988 tokens | [Inspect plugins, workflows, cloud flows, BPFs, business rules, SLAs, duplicate rules, and SDK messages](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_inspect_automation)
+`inspect_diagnostics` | readonly | ~1411 tokens | [Inspect audit history, traces, system jobs, record access, POA, and health checks](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_inspect_diagnostics)
+`inspect_metadata` | readonly | ~1537 tokens | [Inspect tables, solution components, layers, dependencies, PCF controls, pages, impact, or env diff](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_inspect_metadata)
+`query_data` | readonly | ~839 tokens | [Query Dataverse records (FetchXML, SQL, or Relevance Search)](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_query_data)
+`read_instruction` | readonly | ~333 tokens | [Read specific instruction section(s)](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_read_instruction)
+`execute_webapi` | mutation | ~572 tokens | [Execute a raw Web API request](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_execute_webapi)
+`manage_admin` | mutation | ~4259 tokens | [Manage roles, field security, env vars/settings, user settings, publishers, solutions, connection refs, audit, cleanup, teams, search index, and publishing](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_admin)
+`manage_assets` | mutation | ~1613 tokens | [Manage Dataverse web resources, SSRS reports, and Word/Excel document templates](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_assets)
+`manage_commanding` | mutation | ~1604 tokens | [Manage Dataverse classic ribbon buttons and modern command bar actions](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_commanding)
+`manage_data` | mutation | ~3754 tokens | [Manage Dataverse records, bulk upserts and deletes, record files, deleted records, and demo data](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_data)
+`manage_logic` | mutation | ~2278 tokens | [Manage Dataverse Custom APIs, Power Fx functions, and automation lifecycle](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_logic)
+`manage_schema` | mutation | ~4085 tokens | [Manage Dataverse tables, columns, relationships, alternate keys, and global choices](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_schema)
+`manage_ui` | mutation | ~5062 tokens | [Manage Dataverse forms, dialogs, dashboards, themes, views, charts, model-driven apps, sitemaps, and offline profiles](https://github.com/phuocle/Dynamics-Crm-DevKit/wiki/mcp_manage_ui)
 
 ## Consolidated Tool Migration Map
 

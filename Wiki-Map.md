@@ -11,6 +11,7 @@
 * [cli-modelbuilder](cli-modelbuilder)
 * [cli-new-item](cli-new-item)
 * [cli-new-project](cli-new-project)
+* [cli-pcf](cli-pcf)
 * [cli-plugin-deprecated](cli-plugin-deprecated)
 * [cli-proxytype-deprecated](cli-proxytype-deprecated)
 * [cli-report](cli-report)

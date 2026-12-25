@@ -6,23 +6,22 @@
 | MCP title | `Query Dataverse records (FetchXML, SQL, or Relevance Search)` |
 | Category | `readonly` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/QueryDataTool.cs` |
-| Estimated token count | `~846 tokens (tools/list tool JSON, o200k_base, measured 2026-12-10)` |
-| Last verified | `2026-12-10 (offline MCP SDK assembly metadata)` |
+| Estimated token count | `~839 tokens (tools/list tool JSON, o200k_base, measured 2026-12-25)` |
+| Last verified | `2026-12-25` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Read-only Dataverse data queries via FetchXML, SQL SELECT, or Dataverse Relevance Search.
-
-MODES:
-- 'fetchxml': deterministic FetchXML query (single-page or bounded auto-paging)
-- 'sql': Dataverse Web API SQL SELECT subset (JOINs, aggregates, WHERE, ORDER BY; no SELECT *)
-- 'search': keyword relevance search across searchable tables (detail_level='full' saves raw payload under .devkit/{envId}/search/)
-- 'search_status': diagnose Dataverse Search provisioning and entity index readiness
-
+Read-only Dataverse queries.
+- 'fetchxml': FetchXML with bounded paging (returns continuationToken when more pages exist)
+- 'sql': Web API SQL SELECT with JOINs, aggregates, WHERE, ORDER BY. No SELECT *
+- 'search': keyword relevance (supports skip, facets, orderby)
+- 'suggest': type-ahead record suggestions (separate schema from autocomplete)
+- 'autocomplete': query completion string (separate schema from suggest)
+- 'search_status': provisioning and index readiness. Configure via manage_admin search_index.
 Optional read_instruction (name | sections):
-- docs://data_operations_guide | sections: fetchxml=fetchxml_query; search=search_syntax
-- docs://instructions_for_sql | sections: sql=inspect_schema, column_types, paging_limits, conversion_cheat_sheet
+- docs://data_operations_guide | sections: fetchxml_query; search_syntax
+- docs://instructions_for_sql | sections: inspect_schema, column_types, paging_limits, conversion_cheat_sheet
 XML schema via resources/read: schema://fetchxml
 ```
 
@@ -30,17 +29,22 @@ XML schema via resources/read: schema://fetchxml
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `mode` | `string` | Yes | - | Required: 'fetchxml', 'sql', 'search', or 'search_status'. |
-| `query` | `string, null` | No | `null` | Required for fetchxml (<fetch>...), sql (SELECT ...), or search (1-100 chars keyword query). Omit for search_status. (For fetchxml, do NOT put top, count, page, or paging-cookie attributes inside <fetch>; use max_records and get_all instead.) |
-| `max_records` | `integer, null` | No | `null` | Max rows. Defaults: fetchxml 5000 (1-5000), sql 5000 (1-50000), search 50 (1-100). |
-| `get_all` | `boolean, null` | No | `null` | fetchxml/sql only: true = auto-page until max_records; false (default) = first page only. |
-| `entities` | `string, null` | No | `null` | search only: comma-separated Display Names or logical names (e.g. 'Account,contact'). Empty = all searchable. |
-| `filter` | `string, null` | No | `null` | search only: OData filter applied after search, e.g. 'statecode eq 0'. |
-| `detail_level` | `string` | No | - | search/search_status only: 'compact' (default) or 'full' (saves raw API payload under .devkit/{envId}/search/). |
-| `export_format` | `string` | No | - | fetchxml/sql export: 'auto' (default, saves JSON to .devkit/{envId}/exports/ when >500 rows), 'none', 'csv', 'json', or 'import_json' (exact syntax for manage_data bulk upsert). |
-| `include_id` | `boolean, null` | No | `null` | fetchxml/sql export: true (default) preserves record GUID (<entity>id) for migration; false omits primary key GUID. |
-| `preserve_createdon` | `boolean, null` | No | `null` | fetchxml/sql export (import_json/csv): true maps source 'createdon' to writable 'overriddencreatedon' (ISO 8601 UTC) when the table supports it, while still stripping read-only 'createdon'. Default false. |
-| `env` | `string, null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
+| `mode` | `string` | Yes | - | - |
+| `query` | `string | null` | No | `null` | FetchXML (no top/count/page/paging-cookie), SQL SELECT or search keywords (1-100 chars). Omit for search_status. |
+| `max_records` | `integer | null` | No | `null` | Default/max: fetchxml 5000/5000, sql 5000/50000, search 50/100 |
+| `get_all` | `boolean | null` | No | `null` | fetchxml/sql: page to max_records, default first page |
+| `continuation_token` | `string | null` | No | `null` | fetchxml only: opaque continuation_token returned by a previous page (cannot combine with get_all=true) |
+| `entities` | `string | null` | No | `null` | search/suggest/autocomplete: CSV display/logical names. Empty: all |
+| `filter` | `string | null` | No | `null` | search/suggest/autocomplete: post-search OData |
+| `skip` | `integer | null` | No | `null` | search only: number of results to skip for paging (0-1000) |
+| `facets` | `string | null` | No | `null` | search only: CSV/semicolon or JSON array of facet fields (e.g. 'address1_city,count:5;industrycode') |
+| `orderby` | `string | null` | No | `null` | search/suggest: CSV or JSON array of sort fields (e.g. 'name asc, createdon desc') |
+| `fuzzy` | `boolean | null` | No | `null` | suggest/autocomplete: enable fuzzy matching |
+| `detail_level` | `string` | No | - | sql: compact (default) strips annotations/etag; full keeps them. search/suggest/autocomplete/search_status: compact default, full saves .devkit/{envId}/search/ |
+| `export_format` | `string` | No | - | fetchxml/sql: auto saves JSON above 500 rows or 24 KB to .devkit/{envId}/exports/. import_json for manage_data bulk upsert |
+| `include_id` | `boolean | null` | No | `null` | fetchxml/sql export: keep GUID (default true) |
+| `preserve_createdon` | `boolean | null` | No | `null` | csv/import_json: map createdon to overriddencreatedon where supported, always strip createdon |
+| `env` | `string | null` | No | `null` | Env ID/alias (omit=startup) |
 
 ## Input Schema
 
@@ -49,17 +53,18 @@ XML schema via resources/read: schema://fetchxml
   "type": "object",
   "properties": {
     "mode": {
-      "description": "Required: 'fetchxml', 'sql', 'search', or 'search_status'.",
       "type": "string",
       "enum": [
         "fetchxml",
         "sql",
         "search",
+        "suggest",
+        "autocomplete",
         "search_status"
       ]
     },
     "query": {
-      "description": "Required for fetchxml (<fetch>...), sql (SELECT ...), or search (1-100 chars keyword query). Omit for search_status. (For fetchxml, do NOT put top, count, page, or paging-cookie attributes inside <fetch>; use max_records and get_all instead.)",
+      "description": "FetchXML (no top/count/page/paging-cookie), SQL SELECT or search keywords (1-100 chars). Omit for search_status.",
       "type": [
         "string",
         "null"
@@ -67,7 +72,7 @@ XML schema via resources/read: schema://fetchxml
       "default": null
     },
     "max_records": {
-      "description": "Max rows. Defaults: fetchxml 5000 (1-5000), sql 5000 (1-50000), search 50 (1-100).",
+      "description": "Default/max: fetchxml 5000/5000, sql 5000/50000, search 50/100",
       "type": [
         "integer",
         "null"
@@ -75,15 +80,23 @@ XML schema via resources/read: schema://fetchxml
       "default": null
     },
     "get_all": {
-      "description": "fetchxml/sql only: true = auto-page until max_records; false (default) = first page only.",
+      "description": "fetchxml/sql: page to max_records, default first page",
       "type": [
         "boolean",
         "null"
       ],
       "default": null
     },
+    "continuation_token": {
+      "description": "fetchxml only: opaque continuation_token returned by a previous page (cannot combine with get_all=true)",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
     "entities": {
-      "description": "search only: comma-separated Display Names or logical names (e.g. 'Account,contact'). Empty = all searchable.",
+      "description": "search/suggest/autocomplete: CSV display/logical names. Empty: all",
       "type": [
         "string",
         "null"
@@ -91,15 +104,47 @@ XML schema via resources/read: schema://fetchxml
       "default": null
     },
     "filter": {
-      "description": "search only: OData filter applied after search, e.g. 'statecode eq 0'.",
+      "description": "search/suggest/autocomplete: post-search OData",
       "type": [
         "string",
         "null"
       ],
       "default": null
     },
+    "skip": {
+      "description": "search only: number of results to skip for paging (0-1000)",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null
+    },
+    "facets": {
+      "description": "search only: CSV/semicolon or JSON array of facet fields (e.g. 'address1_city,count:5;industrycode')",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "orderby": {
+      "description": "search/suggest: CSV or JSON array of sort fields (e.g. 'name asc, createdon desc')",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "fuzzy": {
+      "description": "suggest/autocomplete: enable fuzzy matching",
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null
+    },
     "detail_level": {
-      "description": "search/search_status only: 'compact' (default) or 'full' (saves raw API payload under .devkit/{envId}/search/).",
+      "description": "sql: compact (default) strips annotations/etag; full keeps them. search/suggest/autocomplete/search_status: compact default, full saves .devkit/{envId}/search/",
       "type": "string",
       "enum": [
         "compact",
@@ -107,7 +152,7 @@ XML schema via resources/read: schema://fetchxml
       ]
     },
     "export_format": {
-      "description": "fetchxml/sql export: 'auto' (default, saves JSON to .devkit/{envId}/exports/ when >500 rows), 'none', 'csv', 'json', or 'import_json' (exact syntax for manage_data bulk upsert).",
+      "description": "fetchxml/sql: auto saves JSON above 500 rows or 24 KB to .devkit/{envId}/exports/. import_json for manage_data bulk upsert",
       "type": "string",
       "enum": [
         "auto",
@@ -118,7 +163,7 @@ XML schema via resources/read: schema://fetchxml
       ]
     },
     "include_id": {
-      "description": "fetchxml/sql export: true (default) preserves record GUID (<entity>id) for migration; false omits primary key GUID.",
+      "description": "fetchxml/sql export: keep GUID (default true)",
       "type": [
         "boolean",
         "null"
@@ -126,7 +171,7 @@ XML schema via resources/read: schema://fetchxml
       "default": null
     },
     "preserve_createdon": {
-      "description": "fetchxml/sql export (import_json/csv): true maps source 'createdon' to writable 'overriddencreatedon' (ISO 8601 UTC) when the table supports it, while still stripping read-only 'createdon'. Default false.",
+      "description": "csv/import_json: map createdon to overriddencreatedon where supported, always strip createdon",
       "type": [
         "boolean",
         "null"
@@ -134,7 +179,7 @@ XML schema via resources/read: schema://fetchxml
       "default": null
     },
     "env": {
-      "description": "Optional .env connection group: numeric id (\"1\"), alias (\"prod\"), or \"default\". Omit for startup connection. Call get_context(action='connections') to list groups.",
+      "description": "Env ID/alias (omit=startup)",
       "type": [
         "string",
         "null"
@@ -152,7 +197,7 @@ XML schema via resources/read: schema://fetchxml
 
 | Resource | URI / URI template | MIME type | Reason |
 |---|---|---|---|
-| `fetchxml_schema` | `schema://fetchxml` | `application/xml` | Listed in tool description — read via `resources/read` for advanced FetchXML schema syntax (`mode='fetchxml'`). |
+| `fetchxml_schema` | `schema://fetchxml` | `application/xml` | Optional FetchXML XSD reference for advanced FetchXML queries. |
 
 ## When To Use
 

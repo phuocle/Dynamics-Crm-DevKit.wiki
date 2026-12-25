@@ -7,7 +7,7 @@
 | 05 | [C# Custom Action Class](CSharp-Custom-Action-Item-Template) | Custom action handler scaffold. | [Custom Action T4](CSharp-Custom-Action-Item-Template-Customize) |
 | 06 | [C# Custom Api Class](CSharp-Custom-Api-Item-Template) | Custom API handler scaffold. | [Custom API T4](CSharp-Custom-Api-Item-Template-Customize) |
 | 07 | [C# Workflow Class](CSharp-Workflow-Item-Template) | Custom workflow activity scaffold. | [Workflow T4](CSharp-Workflow-Item-Template-Customize) |
-| 08 | [C# Data Provider Class](CSharp-Data-Provider-Item-Template) | Virtual table data provider operations: retrieve, retrieve multiple, create, update, delete. | [Data Provider T4](CSharp-Data-Provider-Item-Template-Customize) |
+| 08 | [C# Data Provider Class](CSharp-Data-Provider-Item-Template) | Virtual table data provider operations: Retrieve, RetrieveMultiple, Create, Update, Delete, CreateMultiple, UpdateMultiple, DeleteMultiple, Upsert, and UpsertMultiple. | [Data Provider T4](CSharp-Data-Provider-Item-Template-Customize) |
 | 09 | [C# Test Class](CSharp-Test-Item-Template) | Server-side unit test scaffold. | [Test T4](CSharp-Test-Item-Template-Customize) |
 | 10 | [C# Ui Test Class](CSharp-Ui-Test-Item-Template) | UI automation test scaffold. | [UI Test T4](CSharp-Ui-Test-Item-Template-Customize) |
 | 11 | [Resource String](Resource-String-Item-Template) | Dataverse localization resource file. | - |

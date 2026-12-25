@@ -3,7 +3,7 @@
 `devkit mcp` starts the DynamicsCrm.DevKit MCP server over stdio for AI agent
 integration. Without connecting to Dataverse, it can print command help
 (`--help`), setup guidance (`--setup-guide`), the enabled 14-tool catalog
-(`--tools`), and the 6 built-in prompt playbooks (`--prompts`).
+(`--tools`), and the 8 built-in prompt playbooks (`--prompts`).
 
 ## Syntax
 
@@ -44,13 +44,16 @@ Selector syntax is validated before `--tools`, `--prompts`, and `--setup-guide`.
 | `--plain` | Use plain output. When starting MCP, selects args-only mode and requires complete connection arguments (in `.env` mode, use `DEVKIT_NO_COLOR`). |
 | `--setup-guide` | Show the full MCP setup guide (`.env` groups, per-client configs, verification). |
 | `--tools` | List all 14 enabled MCP tools alphabetically with their titles. |
-| `--prompts` | List all 6 built-in MCP prompt playbooks alphabetically with their titles. |
+| `--prompts` | List all 8 built-in MCP prompt playbooks alphabetically with their titles. |
 | `--help` | Show usage, examples, and CLI options. |
 
 Connection options: `--auth` (`Interactive`, `DeviceCode`, `ClientSecret`,
-`FromPac`, `OAuth`, `AD`), `--url`, `--clientid`, `--clientsecret`,
-`--pacprofile`, `--username`, `--password`, `--domain`, or the legacy
-`--conn` string (`--profile` belongs to `DynamicsCrm.DevKit.Cli.json` commands).
+`Certificate`, `DefaultAzure`, `ManagedIdentity`, `WorkloadIdentity`,
+`AccessToken`, `FromPac`, `OAuth`, `AD`), `--url`, `--clientid`, `--clientsecret`,
+`--accesstoken`, `--tenantid`, `--certthumbprint`, `--certpath`,
+`--certpassword`, `--certstore`, `--pacprofile`, `--username`, `--password`,
+`--domain`, or the legacy `--conn` string (`--profile` belongs to
+`DynamicsCrm.DevKit.Cli.json` commands).
 
 ## Dry-Run and Confirmation
 
@@ -61,21 +64,23 @@ Connection options: `--auth` (`Interactive`, `DeviceCode`, `ClientSecret`,
 
 ## Built-in Prompts
 
-Run `devkit mcp --prompts` to list the 6 built-in prompt playbooks exposed by the server:
+Run `devkit mcp --prompts` to list the 8 built-in prompt playbooks exposed by the server:
 
 | Prompt | Title |
 |---|---|
 | `debug_plugin_error` | Debug Dataverse plugin error end-to-end |
+| `dynamic_ribbon_flyout` | Build a dynamic Ribbon FlyoutAnchor (Entity or Global ApplicationRibbon) |
 | `entity_erd` | Generate Mermaid ERD and schema summary |
 | `impact_analysis` | Column or table impact analysis (Where-Used) |
 | `pre_release_audit` | Pre-release solution audit and cross-env diff |
+| `scaffold_dialog` | Design a native Dataverse dialog (type 8) |
 | `scaffold_mda_module` | Scaffold a Model-Driven App module |
 | `security_troubleshoot` | Troubleshoot Dataverse user record access |
 
 ## MCP Resources and Instructions
 
-- **4 XML Schema MCP resources** (`resources/read`): `schema://fetchxml`, `schema://formxml`, `schema://layoutxml`, and `schema://sitemapxml`.
-- **12 embedded `docs://` instruction guides** (`read_instruction`): `docs://` guides are intentionally not registered as MCP resources. Read specific H2 sections on demand with [`read_instruction`](mcp_read_instruction) by passing both `name` and exact snake_case `section` key(s) listed in the target tool's description.
+- **4 XML Schema MCP resources** (`resources/read`): `schema://fetchxml`, `schema://formxml`, `schema://layoutxml`, and `schema://dialogxml`.
+- **14 embedded `docs://` instruction guides** (`read_instruction`): `docs://` guides are intentionally not registered as MCP resources. Read specific H2 sections on demand with [`read_instruction`](mcp_read_instruction) by passing both `name` and exact snake_case `section` key(s) listed in the target tool's description.
 
 ## MCP Client Configuration Examples
 

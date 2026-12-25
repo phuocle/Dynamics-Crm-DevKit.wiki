@@ -1,25 +1,26 @@
-`devkit-tool` is the DynamicsCrm.DevKit companion .NET global tool for documentation generation, code documentation, coverage conversion, minification, password decryption, entity scaffolding, and solution layer inspection.
+`devkit tool` provides built-in DynamicsCrm.DevKit utility subcommands inside `DynamicsCrm.DevKit.Cli` for documentation generation, code documentation, coverage conversion, minification, and solution layer auditing.
 
-## Commands
+> [!NOTE]
+> The standalone `DynamicsCrm.DevKit.Tool` (`devkit-tool`) package has been retired. Use `devkit tool <subcommand>` from `DynamicsCrm.DevKit.Cli` instead.
+
+## Subcommands
 
 | Command | Description | Documentation |
 |---|---|---|
-| `documentgenerator` | Generate Dataverse entity documentation as Markdown from live solution metadata. | [tools-documentgenerator](tools-documentgenerator) |
-| `documentcodegenerator` | Generate server-side code documentation from compiled assemblies. | [tools-documentcodegenerator](tools-documentcodegenerator) |
-| `coveragetoxml` | Convert Visual Studio `.coverage` files to XML. | [tools-coveragetoxml](tools-coveragetoxml) |
-| `nuglify` | Minify HTML, CSS, or JavaScript files. | [tools-nuglify](tools-nuglify) |
-| `decrypt` | Decrypt an encrypted password string. | [tools-decrypt](tools-decrypt) |
-| `createentity` | Create a Dataverse entity with standard forms and attributes. | [tools-createentity](tools-createentity) |
-| `solutionlayer` | Check unmanaged active solution layers in Dataverse solutions. | [tools-solutionlayer](tools-solutionlayer) |
+| `devkit tool doc` | Generate Dataverse solution & entity Markdown docs from one or more solutions (`--solutions`, ERD, Global OptionSets, Apps, WebResources, PluginSteps, Automations, Env Vars, Security Roles, Custom APIs, Reports/Dashboards, Field Security, Connection Refs, and optional `--code-folders` one-command pipeline). | [tools-documentgenerator](tools-documentgenerator) |
+| `devkit tool doc-code` | Generate server-side code documentation in Markdown from compiled assemblies (`[DocumentMethod]`). | [tools-documentcodegenerator](tools-documentcodegenerator) |
+| `devkit tool coverage-to-xml` | Convert Visual Studio `.coverage` files to XML via `dotnet-coverage`. | [tools-coveragetoxml](tools-coveragetoxml) |
+| `devkit tool nuglify` | Minify HTML, CSS, or JavaScript files using NUglify. | [tools-nuglify](tools-nuglify) |
+| `devkit tool solution-layer` | Audit unmanaged active solution layers across one or more Dataverse solutions. | [tools-solutionlayer](tools-solutionlayer) |
 
 ## Install
 
 ```powershell
-dotnet tool install --global DynamicsCrm.DevKit.Tool
+dotnet tool install --global DynamicsCrm.DevKit.Cli
 ```
 
 Update an existing installation:
 
 ```powershell
-dotnet tool update --global DynamicsCrm.DevKit.Tool
+dotnet tool update --global DynamicsCrm.DevKit.Cli
 ```

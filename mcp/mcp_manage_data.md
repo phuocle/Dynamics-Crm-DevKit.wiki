@@ -6,37 +6,36 @@
 | MCP title | `Manage Dataverse records, bulk upserts and deletes, record files, deleted records, and demo data` |
 | Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageDataTool.cs` |
-| Estimated token count | `~2067 tokens (tools/list tool JSON, o200k_base, measured 2026-12-10)` |
-| Last verified | `2026-12-10 (offline MCP SDK assembly metadata)` |
+| Estimated token count | `~3754 tokens (tools/list tool JSON, o200k_base, measured 2026-12-25)` |
+| Last verified | `2026-12-25` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Manage Dataverse runtime data: single-record CRUD/associations/solutions/sharing, parallel bulk upsert, synchronous bulk delete (up to 100 explicit GUIDs), asynchronous BulkDelete jobs for large or filtered sets, file/image columns, soft-deleted records (Recycle Bin), and realistic demo data.
-
-RESOURCES & ACTIONS:
-- 'record': create | read | update | delete (supports payload.partition_id for Elastic Tables) | set_state | associate | disassociate | add_to_solution | remove_from_solution | list_solutions | add_solution_component | share | unshare | remove_from_access_team | remove_from_queue
-- 'bulk': upsert (default) — parallel create/update/upsert by GUID or alternate key (up to 5,000 rows). delete — synchronous row-version checked transactions for standard tables or DeleteMultiple for Elastic Tables (optional payload.partition_id), up to 100 explicit GUIDs. delete_job (alias async_delete) — preview or submit a confirmed native asynchronous BulkDeleteRequest for large or filtered sets without sending record GUID arrays. delete_job_status — read job progress and counts.
-- 'file': info | upload | download | delete — Dataverse file and image columns
-- 'deleted': list (default) | detail | undo | status | turn | empty (org-wide EmptyRecycleBin, SysAdmin + 2FA) — Recycle Bin / soft-deleted records
-- 'demo': generate (default) — generate realistic demo records with date distribution
-
+Dataverse records, associations, sharing, bulk operations, files/images, Recycle Bin and demo data. Queries: query_data.
+- 'record': create | read | read_by_key | update | delete (supports payload.partition_id on create/read/delete and ttlinseconds on create for Elastic Tables; blocks partitionid update) | set_state | assign | merge | qualify_lead | win_opportunity | close_incident | send_email | calculate_rollup | add_to_queue | pick_from_queue (pick) | release_to_queue (release) | route_to_queue (route) | add_to_access_team | associate | disassociate | add_to_solution | remove_from_solution | list_solutions | add_solution_component | share | set_share | unshare | remove_from_access_team | remove_from_queue
+- 'connection': list (default) | detail | create | update | delete (Dataverse connection records; distinct from connection_ref)
+- 'import': list_maps | detail_map | create_map | update_map | delete_map | replace_mappings | validate | submit | status | list_dataflows | detail_dataflow (blocks private dataflow mutations)
+- 'bulk': upsert (default, GUID/alternate key, max 5000) | update_only | set_state | assign | associate | disassociate | delete (max 100 GUIDs, row-version checked or elastic DeleteMultiple) | delete_job/async_delete | delete_job_status | count | schedule_delete | list_schedules | cancel_schedule | transaction (bounded atomic, excludes Elastic/Virtual/protected).
+- 'file': info | upload | download | delete | undo. Delete backs up file/full image locally. Restore same record and host.
+- 'deleted': list (default), detail, undo, status, turn, set_retention (ON), empty (org-wide, SysAdmin + 2FA)
+- 'duplicates': retrieve (single record RetrieveDuplicates) | bulk_detect (BulkDetectDuplicates job) | results (paged duplicaterecord pairs; never merges/deletes source records)
+- 'demo': generate (default)
 Optional read_instruction (name | sections):
-- docs://data_operations_guide | sections: record share=record_share; record fields=field_formats; bulk upsert=bulk_upsert; bulk delete=bulk_delete; bulk delete job=bulk_delete_job
-For read-only queries, use query_data.
+- docs://data_operations_guide | sections: record_share; record_extended; field_formats; bulk_upsert; bulk_batch; bulk_delete; bulk_delete_job; bulk_schedule_transaction; duplicates; file delete and undo=file_backup
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `resource` | `string` | Yes | - | Required: 'record', 'bulk', 'file', 'deleted', or 'demo'. |
-| `action` | `string` | No | - | Actions by resource<br>- record — create, read, update, delete, associate, disassociate, share, unshare, set_state, add_to_solution, remove_from_solution, list_solutions, add_solution_component, remove_from_access_team, remove_from_queue<br>- bulk — upsert (default), delete, delete_job (alias async_delete), delete_job_status<br>- file — info, upload, download, delete<br>- deleted — list (default), detail, undo, status, turn, empty<br>- demo — generate (default) |
-| `entity_name` | `string, null` | No | `null` | Table display or logical name. For bulk delete_job and async_delete, supply the exact table logical name here. |
-| `record_id` | `string, null` | No | `null` | Record GUID for record and file actions or deleted detail. For bulk delete_job_status, supply the job GUID here. |
-| `solution_name` | `string, null` | No | `null` | Unmanaged solution Display or unique name (for record solution actions). |
-| `payload` | `object` | No | - | Options for the selected resource and action. Pass a field object in fields_json. For bulk upsert, choose inline rows in records_json or a local JSON or CSV file in records_file_path. For record sharing, provide either user_id or team_id. |
-| `env` | `string, null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
+| `resource` | `string` | Yes | - | - |
+| `action` | `string` | No | - | - |
+| `entity_name` | `string | null` | No | `null` | Display/logical name. delete_job/async_delete: exact logical name. Omit for remove_from_queue or add_solution_component. |
+| `record_id` | `string | null` | No | `null` | Record/file/deleted GUID. remove_from_queue: queueitem. add_solution_component: component. delete_job_status: job. File undo: from backup. |
+| `solution_name` | `string | null` | No | `null` | record: unmanaged display/unique name |
+| `payload` | `object` | No | - | Share: user_id or team_id. File undo: backup_path. |
+| `env` | `string | null` | No | `null` | Env ID/alias (omit=startup) |
 
 ## Input Schema
 
@@ -45,22 +44,24 @@ For read-only queries, use query_data.
   "type": "object",
   "properties": {
     "resource": {
-      "description": "Required: 'record', 'bulk', 'file', 'deleted', or 'demo'.",
       "type": "string",
       "enum": [
         "record",
+        "connection",
+        "import",
         "bulk",
         "file",
         "deleted",
+        "duplicates",
         "demo"
       ]
     },
     "action": {
-      "description": "Actions by resource\n- record — create, read, update, delete, associate, disassociate, share, unshare, set_state, add_to_solution, remove_from_solution, list_solutions, add_solution_component, remove_from_access_team, remove_from_queue\n- bulk — upsert (default), delete, delete_job (alias async_delete), delete_job_status\n- file — info, upload, download, delete\n- deleted — list (default), detail, undo, status, turn, empty\n- demo — generate (default)",
       "type": "string",
       "enum": [
         "create",
         "read",
+        "read_by_key",
         "update",
         "delete",
         "associate",
@@ -70,14 +71,46 @@ For read-only queries, use query_data.
         "list_solutions",
         "add_solution_component",
         "share",
+        "set_share",
         "unshare",
         "set_state",
+        "assign",
+        "merge",
+        "qualify_lead",
+        "win_opportunity",
+        "close_incident",
+        "send_email",
+        "calculate_rollup",
+        "add_to_queue",
+        "pick_from_queue",
+        "pick",
+        "release_to_queue",
+        "release",
+        "route_to_queue",
+        "route",
+        "add_to_access_team",
         "remove_from_access_team",
         "remove_from_queue",
+        "list_maps",
+        "detail_map",
+        "create_map",
+        "update_map",
+        "delete_map",
+        "replace_mappings",
+        "validate",
+        "submit",
+        "list_dataflows",
+        "detail_dataflow",
         "upsert",
+        "update_only",
         "delete_job",
         "async_delete",
         "delete_job_status",
+        "count",
+        "schedule_delete",
+        "list_schedules",
+        "cancel_schedule",
+        "transaction",
         "info",
         "upload",
         "download",
@@ -86,12 +119,16 @@ For read-only queries, use query_data.
         "undo",
         "status",
         "turn",
+        "set_retention",
         "empty",
+        "retrieve",
+        "bulk_detect",
+        "results",
         "generate"
       ]
     },
     "entity_name": {
-      "description": "Table display or logical name. For bulk delete_job and async_delete, supply the exact table logical name here.",
+      "description": "Display/logical name. delete_job/async_delete: exact logical name. Omit for remove_from_queue or add_solution_component.",
       "type": [
         "string",
         "null"
@@ -99,7 +136,7 @@ For read-only queries, use query_data.
       "default": null
     },
     "record_id": {
-      "description": "Record GUID for record and file actions or deleted detail. For bulk delete_job_status, supply the job GUID here.",
+      "description": "Record/file/deleted GUID. remove_from_queue: queueitem. add_solution_component: component. delete_job_status: job. File undo: from backup.",
       "type": [
         "string",
         "null"
@@ -107,7 +144,7 @@ For read-only queries, use query_data.
       "default": null
     },
     "solution_name": {
-      "description": "Unmanaged solution Display or unique name (for record solution actions).",
+      "description": "record: unmanaged display/unique name",
       "type": [
         "string",
         "null"
@@ -115,7 +152,7 @@ For read-only queries, use query_data.
       "default": null
     },
     "payload": {
-      "description": "Options for the selected resource and action. Pass a field object in fields_json. For bulk upsert, choose inline rows in records_json or a local JSON or CSV file in records_file_path. For record sharing, provide either user_id or team_id.",
+      "description": "Share: user_id or team_id. File undo: backup_path.",
       "type": "object",
       "additionalProperties": true,
       "properties": {
@@ -124,251 +161,706 @@ For read-only queries, use query_data.
             "object",
             "string"
           ],
-          "description": "record create or update. Map logical column names to values.",
           "properties": {
             "name": {
-              "description": "Example field. The value type depends on table metadata."
+              "description": "Field"
             },
             "description": {
-              "description": "Example description field."
+              "description": "Field"
             }
           },
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "record create/update by logical name"
+        },
+        "keys": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "description": "Field"
+            },
+            "description": {
+              "description": "Field"
+            }
+          },
+          "additionalProperties": true,
+          "description": "record read_by_key: alternate key map preserving string values (e.g. '001')"
+        },
+        "key_values": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "description": "Field"
+            },
+            "description": {
+              "description": "Field"
+            }
+          },
+          "additionalProperties": true,
+          "description": "record read_by_key: alias for keys"
+        },
+        "owner_id": {
+          "type": "string",
+          "description": "record/bulk assign: systemuser or team GUID"
+        },
+        "owner_type": {
+          "type": "string",
+          "description": "record/bulk assign: owner table",
+          "enum": [
+            "systemuser",
+            "team"
+          ]
+        },
+        "target_id": {
+          "type": "string",
+          "description": "record merge: destination record GUID"
+        },
+        "subordinate_id": {
+          "type": "string",
+          "description": "record merge: subordinate record GUID (must differ from target_id)"
+        },
+        "perform_parenting_checks": {
+          "type": "boolean",
+          "description": "record merge: PerformParentingChecks",
+          "default": true
+        },
+        "update_content": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "description": "Field"
+            },
+            "description": {
+              "description": "Field"
+            }
+          },
+          "additionalProperties": true,
+          "description": "record merge: destination field updates (ignored for incident)"
+        },
+        "create_account": {
+          "type": "boolean",
+          "description": "qualify_lead: create account"
+        },
+        "create_contact": {
+          "type": "boolean",
+          "description": "qualify_lead: create contact"
+        },
+        "create_opportunity": {
+          "type": "boolean",
+          "description": "qualify_lead: create opportunity"
+        },
+        "opportunity_currency_id": {
+          "type": "string",
+          "description": "qualify_lead: transactioncurrency GUID"
+        },
+        "opportunity_customer_id": {
+          "type": "string",
+          "description": "qualify_lead: customer GUID"
+        },
+        "opportunity_customer_type": {
+          "type": "string",
+          "description": "qualify_lead: customer table",
+          "enum": [
+            "account",
+            "contact"
+          ]
+        },
+        "source_campaign_id": {
+          "type": "string",
+          "description": "qualify_lead: campaign GUID"
+        },
+        "subject": {
+          "type": "string",
+          "description": "win_opportunity/close_incident: activity subject"
+        },
+        "actual_revenue": {
+          "type": "number",
+          "description": "win_opportunity: actual revenue"
+        },
+        "actual_end": {
+          "type": "string",
+          "description": "win_opportunity: ISO 8601 actual close date"
+        },
+        "description": {
+          "type": "string",
+          "description": "win_opportunity/close_incident: resolution/close description"
+        },
+        "time_spent": {
+          "type": "integer",
+          "description": "close_incident: billable minutes",
+          "minimum": 0
+        },
+        "email_id": {
+          "type": "string",
+          "description": "send_email: email record GUID (alternative to record_id)"
+        },
+        "field_name": {
+          "type": "string",
+          "description": "record calculate_rollup: rollup column logical name"
+        },
+        "tracking_token": {
+          "type": "string",
+          "description": "send_email: optional tracking token"
         },
         "records_json": {
           "type": "array",
-          "description": "bulk upsert. Inline rows. Supply exactly one of records_json or records_file_path.",
           "items": {
             "type": "object",
-            "description": "Row fields keyed by logical column name.",
             "properties": {
               "name": {
-                "description": "Example field. The value type depends on table metadata."
+                "description": "Field"
               },
               "description": {
-                "description": "Example description field."
+                "description": "Field"
               }
             },
-            "additionalProperties": true
-          }
+            "additionalProperties": true,
+            "description": "Row fields keyed by logical column name."
+          },
+          "description": "bulk upsert/batch: inline XOR records_file_path"
+        },
+        "records": {
+          "type": [
+            "array",
+            "string"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "Field"
+              },
+              "description": {
+                "description": "Field"
+              }
+            },
+            "additionalProperties": true,
+            "description": "Batch item fields."
+          },
+          "description": "bulk update_only/set_state/assign/associate/disassociate: inline rows"
+        },
+        "items": {
+          "type": [
+            "array",
+            "string"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Target record GUID"
+              },
+              "relationship": {
+                "type": "string",
+                "description": "Relationship schema name"
+              },
+              "related_entity": {
+                "type": "string",
+                "description": "Related table logical name"
+              },
+              "related_id": {
+                "type": "string",
+                "description": "Related record GUID"
+              }
+            },
+            "additionalProperties": true,
+            "description": "Association item."
+          },
+          "description": "bulk associate/disassociate: association items"
         },
         "records_file_path": {
           "type": "string",
-          "description": "bulk upsert. Local .json or .csv file path. Supply exactly one of records_file_path or records_json."
+          "description": "bulk upsert: local .json/.csv XOR records_json"
+        },
+        "continue_on_error": {
+          "type": "boolean",
+          "description": "bulk batch: ExecuteMultiple ContinueOnError (non-atomic)",
+          "default": true
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "bulk batch/schedule/transaction: preview without writes",
+          "default": false
+        },
+        "relationship": {
+          "type": "string",
+          "description": "bulk associate/disassociate: default relationship schema name"
+        },
+        "related_entity": {
+          "type": "string",
+          "description": "bulk associate/disassociate: default related table logical name"
+        },
+        "primary_entity_role": {
+          "type": "string",
+          "description": "bulk associate/disassociate: self-referencing role",
+          "enum": [
+            "Referencing",
+            "Referenced"
+          ]
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "bulk count: table logical/display names"
+        },
+        "entity_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "bulk count: alias for entities"
+        },
+        "fetch_xml": {
+          "type": "string",
+          "description": "bulk schedule_delete: filtered FetchXML"
+        },
+        "filter": {
+          "type": "string",
+          "description": "bulk schedule_delete: OData/FetchXML filter condition"
+        },
+        "recurrence_pattern": {
+          "type": "string",
+          "description": "bulk schedule_delete: e.g. FREQ=DAILY;INTERVAL=1;"
+        },
+        "start_date_time": {
+          "type": "string",
+          "description": "bulk schedule_delete: ISO 8601 start time (converted to UTC)"
+        },
+        "time_zone": {
+          "type": "string",
+          "description": "bulk schedule_delete: IANA/Windows timezone ID"
+        },
+        "to_recipients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "bulk schedule_delete: systemuser GUIDs"
+        },
+        "cc_recipients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "bulk schedule_delete: systemuser GUIDs"
+        },
+        "include_completed": {
+          "type": "boolean",
+          "description": "bulk list_schedules: include completed/canceled schedules",
+          "default": false
+        },
+        "async_operation_id": {
+          "type": "string",
+          "description": "bulk cancel_schedule: asyncoperation GUID"
+        },
+        "operations": {
+          "type": [
+            "array",
+            "string"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "create",
+                  "update",
+                  "delete",
+                  "associate",
+                  "disassociate",
+                  "set_state",
+                  "assign"
+                ]
+              },
+              "entity": {
+                "type": "string",
+                "description": "Table logical name"
+              },
+              "id": {
+                "type": "string",
+                "description": "Record GUID"
+              }
+            },
+            "additionalProperties": true,
+            "description": "Transaction item."
+          },
+          "description": "bulk transaction: bounded allowlist atomic operations (max 50)"
+        },
+        "operations_json": {
+          "type": "string",
+          "description": "bulk transaction: JSON array string of operations"
         },
         "columns": {
           "type": "string",
-          "description": "record read. Comma-separated column logical names."
+          "description": "record read: CSV logical names"
         },
         "related_entity_name": {
           "type": "string",
-          "description": "record associate or disassociate. Related table logical name."
+          "description": "associate/disassociate: logical name"
         },
         "related_record_id": {
           "type": "string",
-          "description": "record associate or disassociate. Related record GUID."
+          "description": "associate/disassociate: GUID"
         },
         "relationship_name": {
           "type": "string",
-          "description": "record associate or disassociate. Relationship schema name."
+          "description": "associate/disassociate: schema name"
         },
         "component_type": {
           "type": [
             "string",
             "integer"
           ],
-          "description": "record add_solution_component. Solution component name or code."
+          "description": "add_solution_component: name/code"
         },
         "bypass_custom_logic": {
           "type": "boolean",
-          "description": "Skip custom plug-ins and workflows when supported. Requires System Administrator.",
+          "description": "Skip plugins/workflows. SysAdmin only",
           "default": false
         },
         "partition_id": {
           "type": "string",
-          "description": "record delete or bulk delete. Elastic Table partition key value (partitionId)."
+          "description": "Elastic partitionId for record create/read/delete (and bulk delete); blocked on record update"
         },
         "user_id": {
           "type": "string",
-          "description": "record share, unshare, or remove_from_access_team. Target user GUID."
+          "description": "share/unshare/remove_from_access_team GUID"
         },
         "team_id": {
           "type": "string",
-          "description": "record share or unshare. Target team GUID."
+          "description": "share/unshare GUID"
         },
         "team_template_id": {
           "type": "string",
-          "description": "record remove_from_access_team. Access Team Template GUID."
+          "description": "remove_from_access_team GUID"
         },
         "access_rights": {
           "type": "array",
-          "description": "record share. Access rights such as Read or Write. Defaults to Read.",
           "items": {
-            "type": "string"
-          }
+            "type": "string",
+            "enum": [
+              "Read",
+              "Write",
+              "Append",
+              "AppendTo",
+              "Delete",
+              "Assign",
+              "Share",
+              "None"
+            ]
+          },
+          "description": "share/set_share: default Read for share; [] or ['None'] revokes in set_share"
+        },
+        "replace": {
+          "type": "boolean",
+          "description": "share: true replaces exact direct rights instead of merging",
+          "default": false
         },
         "state": {
           "type": [
             "string",
             "integer"
           ],
-          "description": "record set_state. Desired Dataverse state label or integer code."
+          "description": "set_state: label/code"
         },
         "status": {
           "type": [
             "string",
             "integer"
           ],
-          "description": "record set_state. Desired status reason label or integer code."
+          "description": "set_state: reason label/code"
         },
         "key_fields": {
           "type": "array",
-          "description": "bulk upsert. Logical names of alternate-key columns.",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "bulk upsert: alternate key logical names"
         },
         "record_ids": {
           "type": "array",
-          "description": "bulk delete or deleted undo. Record GUIDs.",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "bulk delete or deleted undo: GUIDs"
         },
         "preview": {
           "type": "boolean",
-          "description": "bulk delete or delete_job. Preview without deleting.",
+          "description": "bulk delete/delete_job",
           "default": true
         },
         "fetchxml": {
           "type": "string",
-          "description": "bulk delete_job. FetchXML selecting the matching rows."
+          "description": "bulk delete_job / duplicates bulk_detect"
         },
         "job_name": {
           "type": "string",
-          "description": "bulk delete_job. Asynchronous bulk delete job name."
+          "description": "bulk delete_job / duplicates bulk_detect"
+        },
+        "matching_entity_name": {
+          "type": "string",
+          "description": "duplicates retrieve: matching table logical name"
+        },
+        "template_id": {
+          "type": "string",
+          "description": "duplicates bulk_detect: email template GUID"
+        },
+        "recurrence_start_time": {
+          "type": "string",
+          "description": "duplicates bulk_detect: ISO 8601 start time"
+        },
+        "page": {
+          "type": "integer",
+          "description": "duplicates retrieve/results: 1-based page number",
+          "minimum": 1
+        },
+        "cursor": {
+          "type": "string",
+          "description": "duplicates retrieve/results: opaque paging cookie"
         },
         "batch_size": {
           "type": "integer",
-          "description": "bulk delete. Rows per batch.",
+          "description": "bulk delete: 1-100",
           "default": 25
         },
         "max_parallelism": {
           "type": "integer",
-          "description": "bulk upsert or delete. Parallelism limit. Bulk delete defaults to 4."
+          "description": "bulk delete 1-4 (default 4), upsert 0 server hint or 1-52"
         },
         "importsequencenumber": {
           "type": "integer",
-          "description": "bulk delete. Positive import sequence number."
+          "description": "bulk delete: positive"
         },
         "send_email": {
           "type": "boolean",
-          "description": "bulk delete_job. Send an email when the job completes.",
+          "description": "delete_job completion",
           "default": false
         },
         "bypass_recycle_bin": {
           "type": "boolean",
-          "description": "bulk delete_job. Permanently bypass Recycle Bin (BulkDeleteOptions.CanRecoverDeletedRecords=false). Requires System Administrator and 2FA.",
+          "description": "delete_job: permanent. SysAdmin + 2FA",
           "default": false
         },
         "column_name": {
           "type": "string",
-          "description": "file. File or image column logical name."
+          "description": "file/image logical name"
         },
         "file_path": {
           "type": "string",
-          "description": "file. Local path for upload."
+          "description": "file upload: local absolute/workspace path or http(s):// URL"
         },
         "content_base64": {
           "type": "string",
-          "description": "file upload. Inline base64-encoded data."
+          "description": "upload < 1 MB, requires file_name"
         },
         "file_name": {
           "type": "string",
-          "description": "file upload. Name for inline data."
+          "description": "Inline upload"
         },
         "full_size": {
           "type": "boolean",
-          "description": "file download. Request the full-size image.",
+          "description": "Image download",
           "default": false
+        },
+        "backup_path": {
+          "type": "string",
+          "description": "file undo: delete .meta.json or companion binary"
         },
         "name_filter": {
           "type": "string",
-          "description": "deleted list. Filter by record name."
+          "description": "deleted list"
         },
         "max_records": {
           "type": "integer",
-          "description": "deleted list. Limit results.",
+          "description": "deleted list",
           "default": 100
         },
         "turn": {
           "type": "string",
-          "description": "deleted turn. Use on or off."
+          "description": "deleted: Recycle Bin",
+          "enum": [
+            "on",
+            "off"
+          ]
         },
         "retention_days": {
           "type": "integer",
-          "description": "deleted turn. Retention in days.",
+          "description": "deleted turn/set_retention: 1-30",
           "default": 30
         },
         "name_prefix": {
           "type": "string",
-          "description": "deleted undo. Prefix for restored record names.",
+          "description": "deleted undo",
           "default": "[RESTORE] "
         },
         "from_date": {
           "type": "string",
-          "description": "demo. ISO 8601 start date."
+          "description": "demo: required ISO 8601, ask if missing"
         },
         "to_date": {
           "type": "string",
-          "description": "demo. ISO 8601 end date."
+          "description": "demo: required ISO 8601, ask if missing"
         },
         "count": {
           "type": "integer",
-          "description": "demo. Number of rows to generate.",
+          "description": "demo: 1-500",
           "default": 10
         },
         "fields": {
           "type": "string",
-          "description": "demo. Comma-separated column logical names."
+          "description": "demo: CSV logical names"
         },
         "seed": {
           "type": "integer",
-          "description": "demo. Seed for reproducible demo data."
+          "description": "demo"
+        },
+        "destination_queue_id": {
+          "type": "string",
+          "description": "add_to_queue/route_to_queue: queue GUID"
+        },
+        "source_queue_id": {
+          "type": "string",
+          "description": "add_to_queue: optional source queue GUID"
+        },
+        "queue_item_id": {
+          "type": "string",
+          "description": "pick/release/route: queueitem GUID"
+        },
+        "worker_id": {
+          "type": "string",
+          "description": "pick_from_queue: systemuser/team GUID"
+        },
+        "remove_queue_item": {
+          "type": "boolean",
+          "description": "pick_from_queue: remove item after pick",
+          "default": false
+        },
+        "endpoint_id": {
+          "type": "string",
+          "description": "route_to_queue: destination queue/user/team GUID"
+        },
+        "connection_id": {
+          "type": "string",
+          "description": "connection GUID"
+        },
+        "record1_entity": {
+          "type": "string",
+          "description": "connection record1 table"
+        },
+        "record1_id": {
+          "type": "string",
+          "description": "connection record1 GUID"
+        },
+        "record1_role_id": {
+          "type": "string",
+          "description": "connection record1 role GUID"
+        },
+        "record2_entity": {
+          "type": "string",
+          "description": "connection record2 table"
+        },
+        "record2_id": {
+          "type": "string",
+          "description": "connection record2 GUID"
+        },
+        "record2_role_id": {
+          "type": "string",
+          "description": "connection record2 role GUID"
+        },
+        "effective_start": {
+          "type": "string",
+          "description": "connection start ISO 8601"
+        },
+        "effective_end": {
+          "type": "string",
+          "description": "connection end ISO 8601"
+        },
+        "import_map_id": {
+          "type": "string",
+          "description": "import: importmap GUID"
+        },
+        "import_id": {
+          "type": "string",
+          "description": "import: import GUID"
+        },
+        "import_file_id": {
+          "type": "string",
+          "description": "import: importfile GUID"
+        },
+        "dataflow_id": {
+          "type": "string",
+          "description": "import: msdyn_dataflow GUID"
+        },
+        "mappings": {
+          "type": [
+            "array",
+            "string"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_attribute_name": {
+                "type": "string"
+              },
+              "target_attribute_name": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "description": "import: columnmapping specs"
+        },
+        "csv_content": {
+          "type": "string",
+          "description": "import: inline CSV text"
+        },
+        "target_entity_name": {
+          "type": "string",
+          "description": "import: target table logical name"
         },
         "field_overrides": {
           "type": [
             "array",
             "string"
           ],
-          "description": "demo. Value-generation rules per column.",
           "items": {
             "type": "object",
-            "description": "Demo field override.",
             "properties": {
               "logicalname": {
                 "type": "string",
-                "description": "Column logical name."
+                "description": "Logical name"
               },
               "operator": {
                 "type": "string",
-                "description": "Generation operator, such as eq or in."
+                "enum": [
+                  "eq",
+                  "in",
+                  "startswith",
+                  "endswith",
+                  "contains",
+                  "regex"
+                ]
               },
               "values": {
                 "type": "array",
-                "description": "Values to use for the selected operator.",
                 "items": {
                   "description": "Value for the target Dataverse field."
-                }
+                },
+                "description": "Operator values"
               }
             },
-            "additionalProperties": true
-          }
+            "additionalProperties": true,
+            "description": "Demo field override."
+          },
+          "description": "demo by column"
         }
       }
     },
     "env": {
-      "description": "Optional .env connection group: numeric id (\"1\"), alias (\"prod\"), or \"default\". Omit for startup connection. Call get_context(action='connections') to list groups.",
+      "description": "Env ID/alias (omit=startup)",
       "type": [
         "string",
         "null"
@@ -384,9 +876,7 @@ For read-only queries, use query_data.
 
 ## Related MCP Resources
 
-| Resource | URI / URI template | MIME type | Reason |
-|---|---|---|---|
-| `fetchxml_schema` | `schema://fetchxml` | `application/xml` | Inferred from source — reference when writing `payload.fetchxml` for `resource='bulk', action='delete_job'`. |
+This tool does not require any MCP resources.
 
 ## When To Use
 

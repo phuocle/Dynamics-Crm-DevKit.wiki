@@ -1,4 +1,4 @@
-DynamicsCrm.DevKit supports six Dataverse connection types. The same connection model is used by the VSIX and the CLI, but each host supplies values differently:
+DynamicsCrm.DevKit supports eleven Dataverse authentication types across CLI/MCP and the VSIX connection model:
 
 * The VSIX stores named connections in `DynamicsCrm.DevKit.json` at the Visual Studio solution root.
 * Normal CLI commands accept `--conn`, explicit `--auth` options, or project `.env` values. `devkit mcp` uses mutually exclusive modes: project `.env` mode (supporting one or more numbered/aliased groups) or args-only mode (complete connection arguments, skipping `.env`). OS environment variables are not read for connection values.
@@ -9,9 +9,14 @@ DynamicsCrm.DevKit supports six Dataverse connection types. The same connection 
 | Type | Required values | Best for |
 |---|---|---|
 | `ClientSecret` | `Url`, `ClientId`, `ClientSecret` | CI/CD, service principals, shared automation, unattended deployment. |
-| `Interactive` | `Url` | Local developer login through the default browser. Supports MFA and Conditional Access. |
-| `DeviceCode` | `Url` | Remote/headless development where the login must be completed in another browser. |
-| `FromPac` | `PacProfile` | Local development that should reuse an existing `pac auth` profile. |
+| `Certificate` | `Url`, `ClientId`, `CertThumbprint` or `CertPath` (optional `TenantId`, `CertPassword`, `CertStore`) | Enterprise unattended automation where client secrets are prohibited (alias: `ClientCertificate`). Generate self-signed certs with `devkit auth cert`. |
+| `DefaultAzure` | `Url` (optional `TenantId`) | Seamless credential discovery across local `az login` / Visual Studio and Azure-hosted environments. |
+| `ManagedIdentity` | `Url` (optional `ClientId`) | Azure VM, Dev Box, container, and self-hosted build agents with System- or User-Assigned Managed Identity (CLI/MCP only). |
+| `WorkloadIdentity` | `Url` (optional `TenantId`, `ClientId`) | Secretless CI/CD via GitHub Actions or Azure DevOps OIDC federated credentials (CLI/MCP only). |
+| `AccessToken` | `Url`, `AccessToken` | External or custom OAuth2 token acquisition pipelines where a bearer token is already obtained. |
+| `Interactive` | `Url` (optional `TenantId`) | Local developer login through the default browser. Supports MFA and Conditional Access. |
+| `DeviceCode` | `Url` (optional `TenantId`) | Remote/headless development where the login must be completed in another browser. |
+| `FromPac` | Optional `PacProfile` (defaults to active PAC profile) | Local development that should reuse an existing `pac auth` profile. |
 | `OAuth` | `Url`, `UserName`, `Password` | Legacy username/password authentication. |
 | `AD` | `Url`, `UserName`, `Password` | On-premises Dynamics CRM with Active Directory credentials. |
 
@@ -97,11 +102,17 @@ See [CLI MCP command](cli-mcp) or run `devkit mcp --setup-guide` for multi-group
 | CLI option | Environment variable | Purpose |
 |---|---|---|
 | `--conn` | `DEVKIT_CONNECTION` | Full Dataverse connection string. |
-| `--auth` | `DEVKIT_AUTH_TYPE` | `Interactive`, `DeviceCode`, `ClientSecret`, `FromPac`, `OAuth`, or `AD`. |
-| `--url` | `DEVKIT_URL` | Dataverse environment URL. Not required for `FromPac`. |
-| `--clientid` | `DEVKIT_CLIENT_ID` | Azure AD application client ID. |
-| `--clientsecret` | `DEVKIT_CLIENT_SECRET` | Azure AD client secret. |
-| `--pacprofile` | `DEVKIT_PAC_PROFILE` | PAC CLI profile name for `FromPac`. |
+| `--auth` | `DEVKIT_AUTH_TYPE` | `Interactive`, `DeviceCode`, `ClientSecret`, `Certificate` (`ClientCertificate`), `DefaultAzure`, `ManagedIdentity`, `WorkloadIdentity`, `AccessToken`, `FromPac`, `OAuth`, or `AD`. |
+| `--url` | `DEVKIT_URL` | Dataverse environment URL (Sovereign Clouds auto-detected). Not required for `FromPac`. |
+| `--clientid` | `DEVKIT_CLIENT_ID` | Microsoft Entra ID application client ID (or User-Assigned Managed Identity client ID). |
+| `--clientsecret` | `DEVKIT_CLIENT_SECRET` | Microsoft Entra ID client secret. |
+| `--accesstoken` | `DEVKIT_ACCESS_TOKEN` | Pre-acquired Dataverse OAuth2 bearer access token for `AccessToken`. |
+| `--tenantid` | `DEVKIT_TENANT_ID` | Optional Microsoft Entra ID tenant ID. |
+| `--certthumbprint` | `DEVKIT_CERT_THUMBPRINT` | X.509 certificate thumbprint in the OS certificate store for `Certificate`. |
+| `--certpath` | `DEVKIT_CERT_PATH` | Path to a `.pfx`/`.p12` or `.pem` certificate file for `Certificate`. |
+| `--certpassword` | `DEVKIT_CERT_PASSWORD` | Optional password for `.pfx`/`.p12` certificate file. |
+| `--certstore` | `DEVKIT_CERT_STORE` | OS certificate store name when using `--certthumbprint` (default: `My`). |
+| `--pacprofile` | `DEVKIT_PAC_PROFILE` | PAC CLI profile name or 1-based index for `FromPac`. |
 | `--username` | `DEVKIT_USERNAME` | Username for `OAuth` or `AD`. |
 | `--password` | `DEVKIT_PASSWORD` | Password for `OAuth` or `AD`. |
 | `--domain` | `DEVKIT_DOMAIN` | On-premises AD domain. |

@@ -5,13 +5,16 @@
 | Command | Status | Purpose | Documentation |
 |---|---|---|---|
 | `generator` | Current | Generate C# late-bound classes, JavaScript form typings, and Web API helper code from Dataverse metadata. | [cli-generator](cli-generator) |
-| `server` | Current | Deploy plugins, workflows, custom actions, custom APIs, and data providers; create data source entities (`--type datasources`). | [cli-server](cli-server) |
+| `server` | Current | Deploy plugins, workflows, custom actions, custom APIs, and data providers; create data source entities (`--type datasources`); unregister components (`--type unregister`); manage plugin managed identities (`--type managedidentity`). | [cli-server](cli-server) |
 | `webresource` | Current | Deploy web resources (default `--type upload`) or download them from a solution (`--type download`). | [cli-webresource](cli-webresource) |
 | `modelbuilder` | Current | Generate early-bound classes through PAC ModelBuilder. | [cli-modelbuilder](cli-modelbuilder) |
 | `solution` | Current | Extract or pack Dataverse solutions through PAC CLI. | [cli-solution](cli-solution) |
+| `pcf` | Current | Build, package, deploy, or safely remove PCF custom controls (`build`, `package`, `deploy`, `remove`; supports `--dry-run`). | [cli-pcf](cli-pcf) |
 | `report` | Current | Report operations selected by `--type`: `dataset` (manage FetchXML datasets in a .rdl), `upload`, `download`. | [cli-report](cli-report) |
 | `new-project` | Current | Scaffold a DevKit project (Shared, Server, DataverseTest, …) in a solution. | [cli-new-project](cli-new-project) |
 | `new-item` | Current | Scaffold a DevKit item (LateBound, Plugin, DataverseTest, …) in a project. | [cli-new-item](cli-new-item) |
+| `auth` | Current | Authentication utilities (`devkit auth cert` generates self-signed `.cer`/`.pfx` certificates for `Certificate` auth). | [Connection](Connection) |
+| `tool` | Current | Utility subcommands (`doc`, `doc-code`, `nuglify`, `coverage-to-xml`, `solution-layer`). | [Tools](Tools) |
 | `downloadreport` | Deprecated | Compatibility alias that redirects to `report --type download`. | [cli-downloadreport-deprecated](cli-downloadreport-deprecated) |
 | `uploadreport` | Deprecated | Compatibility alias that redirects to `report --type upload`. | [cli-uploadreport-deprecated](cli-uploadreport-deprecated) |
 | `downloadwebresource` | Deprecated | Compatibility alias that redirects to `webresource --type download`. | [cli-downloadwebresource-deprecated](cli-downloadwebresource-deprecated) |
@@ -32,10 +35,16 @@ Most commands inherit these options from the shared DevKit command base:
 | `--conn` | Dataverse connection string. |
 | `--json` | Path to `DynamicsCrm.DevKit.Cli.json`. |
 | `--profile` | Profile name inside the JSON section used by the command. |
-| `--auth` | Authentication type: `Interactive`, `DeviceCode`, `ClientSecret`, `FromPac`, `OAuth`, or `AD`. |
-| `--url` | Dataverse environment URL. |
-| `--clientid` | Azure AD application client ID. |
-| `--clientsecret` | Azure AD client secret. |
+| `--auth` | Authentication type: `Interactive`, `DeviceCode`, `ClientSecret`, `Certificate` (alias `ClientCertificate`), `DefaultAzure`, `ManagedIdentity`, `WorkloadIdentity`, `AccessToken`, `FromPac`, `OAuth`, or `AD`. |
+| `--url` | Dataverse environment URL (Sovereign Clouds auto-detected). |
+| `--clientid` | Microsoft Entra ID application client ID (or User-Assigned Managed Identity client ID). |
+| `--clientsecret` | Microsoft Entra ID client secret. |
+| `--accesstoken` | Pre-acquired Dataverse OAuth2 bearer access token (for `AccessToken` auth). |
+| `--tenantid` | Optional Microsoft Entra ID tenant ID. |
+| `--certthumbprint` | X.509 certificate thumbprint in the OS certificate store (for `Certificate` auth). |
+| `--certpath` | Path to a `.pfx`/`.p12` or `.pem` certificate file (for `Certificate` auth). |
+| `--certpassword` | Optional password for `.pfx`/`.p12` certificate file. |
+| `--certstore` | Certificate store name for thumbprint lookup (default: `My`). |
 | `--pacprofile` | PAC CLI authentication profile name or index. |
 | `--username` | Username for OAuth or AD authentication. |
 | `--password` | Password for OAuth or AD authentication. |

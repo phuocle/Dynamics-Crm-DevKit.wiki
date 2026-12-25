@@ -6,13 +6,13 @@
 | MCP title | `Read specific instruction section(s)` |
 | Category | `readonly` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ReadInstructionTool.cs` |
-| Estimated token count | `~326 tokens (tools/list tool JSON, o200k_base, measured 2026-12-10)` |
-| Last verified | `2026-12-10 (offline MCP SDK assembly metadata)` |
+| Estimated token count | `~333 tokens (tools/list tool JSON, o200k_base, measured 2026-12-25)` |
+| Last verified | `2026-12-25` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Read one or more exact H2 sections from a docs:// instruction guide listed in a tool description. Both name and section are required. Separate multiple section keys with space, comma, or semicolon. No full-guide, catalog, or TOC mode; read schema:// XML schemas via resources/read.
+Read one or more exact H2 sections from a docs:// instruction guide listed in a tool description. Both name and section are required. Max 4 sections after deduplication. For multiple sections only, the combined limit is 16 KiB (16,384 UTF-8 bytes). No full-guide, catalog, or TOC mode; read schema:// XML schemas via resources/read.
 ```
 
 ## Parameters
@@ -20,7 +20,7 @@ Read one or more exact H2 sections from a docs:// instruction guide listed in a 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
 | `name` | `string` | Yes | - | Guide URI or name listed in a tool description, e.g. 'docs://data_operations_guide' or 'data_operations_guide'. Required. |
-| `section` | `string` | Yes | - | One or more exact snake_case section keys listed in a tool description (separated by space, comma, or semicolon), e.g. 'bulk_upsert' or 'table, column'. Reserved values (all, null, default, toc) are rejected. Required. |
+| `section` | `string` | Yes | - | Required. Exact snake_case keys separated by space, comma, or semicolon. Example: read_instruction(name='schema_tools_guide', section='dependencies, component_layers'). Reserved: all, null, default, toc. |
 
 ## Input Schema
 
@@ -33,7 +33,7 @@ Read one or more exact H2 sections from a docs:// instruction guide listed in a 
       "type": "string"
     },
     "section": {
-      "description": "One or more exact snake_case section keys listed in a tool description (separated by space, comma, or semicolon), e.g. 'bulk_upsert' or 'table, column'. Reserved values (all, null, default, toc) are rejected. Required.",
+      "description": "Required. Exact snake_case keys separated by space, comma, or semicolon. Example: read_instruction(name='schema_tools_guide', section='dependencies, component_layers'). Reserved: all, null, default, toc.",
       "type": "string"
     }
   },
@@ -48,10 +48,10 @@ Read one or more exact H2 sections from a docs:// instruction guide listed in a 
 
 | Resource | URI / URI template | MIME type | Reason |
 |---|---|---|---|
-| `fetchxml_schema` | `schema://fetchxml` | `application/xml` | XML schema MCP resource — read directly via MCP `resources/read` (`read_instruction` intentionally rejects `schema://` URIs and redirects there). |
-| `formxml_schema` | `schema://formxml` | `application/xml` | XML schema MCP resource — read directly via MCP `resources/read` (`read_instruction` intentionally rejects `schema://` URIs and redirects there). |
-| `layoutxml_schema` | `schema://layoutxml` | `application/xml` | XML schema MCP resource — read directly via MCP `resources/read` (`read_instruction` intentionally rejects `schema://` URIs and redirects there). |
-| `sitemapxml_schema` | `schema://sitemapxml` | `text/markdown` | XML schema MCP resource — read directly via MCP `resources/read` (`read_instruction` intentionally rejects `schema://` URIs and redirects there). |
+| `formxml_schema` | `schema://formxml` | `application/xml` | Listed in full MCP resource catalog (`read_instruction` reads embedded `docs://` sections; use MCP `resources/read` for `schema://` resources). |
+| `layoutxml_schema` | `schema://layoutxml` | `application/xml` | Listed in full MCP resource catalog (`read_instruction` reads embedded `docs://` sections; use MCP `resources/read` for `schema://` resources). |
+| `fetchxml_schema` | `schema://fetchxml` | `application/xml` | Listed in full MCP resource catalog (`read_instruction` reads embedded `docs://` sections; use MCP `resources/read` for `schema://` resources). |
+| `dialogxml_schema` | `schema://dialogxml` | `application/xml` | Listed in full MCP resource catalog (`read_instruction` reads embedded `docs://` sections; use MCP `resources/read` for `schema://` resources). |
 
 ## When To Use
 

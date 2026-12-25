@@ -6,38 +6,32 @@
 | MCP title | `Manage Dataverse classic ribbon buttons and modern command bar actions` |
 | Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageCommandingTool.cs` |
-| Estimated token count | `~1346 tokens (tools/list tool JSON, o200k_base, measured 2026-12-10)` |
-| Last verified | `2026-12-10 (offline MCP SDK assembly metadata)` |
+| Estimated token count | `~1604 tokens (tools/list tool JSON, o200k_base, measured 2026-12-25)` |
+| Last verified | `2026-12-25` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Manage Dataverse command bar buttons via classic RibbonDiffXml ('ribbon') or modern Power Fx appaction ('command').
-
-CRITICAL ROUTING GUARDRAIL:
-- DEFAULT to resource='ribbon' (classic RibbonDiffXml via devkit-ribbon solution) for ANY generic, classic, Ribbon Workbench, or JavaScript button request.
-- Use resource='command' (modern appaction) ONLY when the user EXPLICITLY asks for modern command bar, Power Fx command, appaction, or Command Designer. When in doubt, use 'ribbon'.
-
-RESOURCES & ACTIONS:
-- 'ribbon': list | buttons | detail | update | undo
-- 'command': list | detail | create | update | delete | undo | hide | show | add_flyout | update_flyout | add_flyout_item | remove_flyout_item | add_split_button | update_split_button
-
+Dataverse command bar. DEFAULT to resource='ribbon' (classic RibbonDiffXml) for buttons, Ribbon Workbench and JS. Use resource='command' ONLY for explicit modern appaction, Power Fx command or Command Designer requests.
+Before wiring JS, inspect the web resource and match handler and enable parameters exactly. Map parameters/enable_parameters/javascript_parameters explicitly. Pass [] for zero arguments.
+- 'ribbon': list | buttons | detail | update | undo | rebuild_cache (entity ribbons & global ApplicationRibbon via entity_name='applicationribbon'; buttons, flyouts, tabs/groups/scaling, TabDisplayRules, Url actions, rules)
+- 'command': list | detail | create | update | delete | revert | undo | hide | show | add_flyout | update_flyout | add_flyout_item | remove_flyout_item | add_split_button | update_split_button | set_visibility | create_rule | update_rule | delete_rule | create_group | update_group | reorder_group | delete_group
 Optional read_instruction (name | sections):
-- docs://instructions_for_manage_ribbon | sections: update=operation_contract
-- docs://instructions_for_manage_command | sections: create, update, delete, dependencies_publishing, visibility, flyout_split
+- docs://instructions_for_manage_ribbon | sections: update=operation_contract, ribbon_js; ribbon_rules, ribbon_dependencies; dynamic_flyout
+- docs://instructions_for_manage_command | sections: create, update, revert, delete; dependencies_publishing, visibility, flyout_split
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `resource` | `string` | Yes | - | Required: 'ribbon' (classic RibbonDiffXml — DEFAULT for buttons) or 'command' (modern Power Fx appaction ONLY when explicitly requested). |
-| `action` | `string` | No | - | Action for the selected resource (ribbon: list\|buttons\|detail\|update\|undo; command: list\|detail\|create\|update\|delete\|undo\|hide\|show\|add_flyout\|update_flyout\|add_flyout_item\|remove_flyout_item\|add_split_button\|update_split_button). |
-| `entity_name` | `string, null` | No | `null` | Entity Display or logical name (e.g. 'account'). |
-| `id` | `string, null` | No | `null` | command only: appaction GUID (command_id). |
-| `solution_name` | `string, null` | No | `null` | command only: unmanaged solution Display or unique name. |
-| `payload` | `object` | No | - | Resource-specific JSON object. ribbon: {operations, ribbonxml}. command: {location, app_id, label, onclick_type, javascript_webresource, javascript_function, font_icon, icon_webresource, tooltip_title, tooltip_description, sequence, hidden, app_name, origin, action_type, name_filter, include_rules, include_children, max_records, items, flyout_command_id, scope, uniquename}. |
-| `env` | `string, null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
+| `resource` | `string` | Yes | - | - |
+| `action` | `string` | No | - | - |
+| `entity_name` | `string | null` | No | `null` | Display/logical name. Global ribbon: applicationribbon (alias global) |
+| `id` | `string | null` | No | `null` | command: appaction GUID |
+| `solution_name` | `string | null` | No | `null` | command: unmanaged display/unique name |
+| `payload` | `object` | No | - | - |
+| `env` | `string | null` | No | `null` | Env ID/alias (omit=startup) |
 
 ## Input Schema
 
@@ -46,7 +40,6 @@ Optional read_instruction (name | sections):
   "type": "object",
   "properties": {
     "resource": {
-      "description": "Required: 'ribbon' (classic RibbonDiffXml — DEFAULT for buttons) or 'command' (modern Power Fx appaction ONLY when explicitly requested).",
       "type": "string",
       "enum": [
         "ribbon",
@@ -54,7 +47,6 @@ Optional read_instruction (name | sections):
       ]
     },
     "action": {
-      "description": "Action for the selected resource (ribbon: list|buttons|detail|update|undo; command: list|detail|create|update|delete|undo|hide|show|add_flyout|update_flyout|add_flyout_item|remove_flyout_item|add_split_button|update_split_button).",
       "type": "string",
       "enum": [
         "list",
@@ -62,8 +54,10 @@ Optional read_instruction (name | sections):
         "detail",
         "update",
         "undo",
+        "rebuild_cache",
         "create",
         "delete",
+        "revert",
         "hide",
         "show",
         "add_flyout",
@@ -71,11 +65,19 @@ Optional read_instruction (name | sections):
         "add_flyout_item",
         "remove_flyout_item",
         "add_split_button",
-        "update_split_button"
+        "update_split_button",
+        "set_visibility",
+        "create_rule",
+        "update_rule",
+        "delete_rule",
+        "create_group",
+        "update_group",
+        "reorder_group",
+        "delete_group"
       ]
     },
     "entity_name": {
-      "description": "Entity Display or logical name (e.g. 'account').",
+      "description": "Display/logical name. Global ribbon: applicationribbon (alias global)",
       "type": [
         "string",
         "null"
@@ -83,7 +85,7 @@ Optional read_instruction (name | sections):
       "default": null
     },
     "id": {
-      "description": "command only: appaction GUID (command_id).",
+      "description": "command: appaction GUID",
       "type": [
         "string",
         "null"
@@ -91,7 +93,7 @@ Optional read_instruction (name | sections):
       "default": null
     },
     "solution_name": {
-      "description": "command only: unmanaged solution Display or unique name.",
+      "description": "command: unmanaged display/unique name",
       "type": [
         "string",
         "null"
@@ -99,7 +101,6 @@ Optional read_instruction (name | sections):
       "default": null
     },
     "payload": {
-      "description": "Resource-specific JSON object. ribbon: {operations, ribbonxml}. command: {location, app_id, label, onclick_type, javascript_webresource, javascript_function, font_icon, icon_webresource, tooltip_title, tooltip_description, sequence, hidden, app_name, origin, action_type, name_filter, include_rules, include_children, max_records, items, flyout_command_id, scope, uniquename}.",
       "type": "object",
       "additionalProperties": true,
       "properties": {
@@ -108,104 +109,160 @@ Optional read_instruction (name | sections):
             "array",
             "string"
           ],
-          "description": "ribbon update. RibbonDiffXml operations (optional guide: docs://instructions_for_manage_ribbon section 'operation_contract').",
           "items": {
             "type": "object",
-            "description": "Operation parameters depend on the action.",
             "properties": {
               "action": {
                 "type": "string",
-                "description": "Operation to perform."
+                "enum": [
+                  "add_button",
+                  "update_button",
+                  "hide_button",
+                  "show_button",
+                  "uncustomise_button",
+                  "add_oob_enable_rule",
+                  "remove_oob_enable_rule",
+                  "add_split_button",
+                  "update_split_button",
+                  "add_flyout_static",
+                  "update_flyout_static",
+                  "add_flyout_dynamic",
+                  "update_flyout_dynamic",
+                  "hide_flyout_item",
+                  "show_flyout_item",
+                  "add_tab",
+                  "update_tab",
+                  "remove_tab",
+                  "add_group",
+                  "update_group",
+                  "remove_group",
+                  "set_scaling",
+                  "set_tab_display_rule",
+                  "add_tab_display_rule",
+                  "remove_tab_display_rule"
+                ]
               }
             },
-            "additionalProperties": true
-          }
+            "additionalProperties": true,
+            "description": "Operation parameters depend on the action."
+          },
+          "description": "ribbon update: see operation_contract"
         },
         "ribbonxml": {
           "type": "string",
-          "description": "ribbon update. Inline RibbonDiffXml or file path."
+          "description": "ribbon update: RibbonDiffXml/path"
+        },
+        "publish": {
+          "type": "boolean",
+          "description": "Batch: false then manage_admin publish once",
+          "default": true
         },
         "backup_path": {
           "type": "string",
-          "description": "ribbon or command undo. Path to the Envelope v2 backup file."
+          "description": "undo: v2 file"
+        },
+        "expected_version": {
+          "type": "string",
+          "description": "command update: appaction versionnumber guard"
         },
         "location": {
           "type": "string",
-          "description": "command. Command bar location such as Form, MainGrid, or SubGrid."
+          "description": "command",
+          "enum": [
+            "form",
+            "main_grid",
+            "sub_grid",
+            "associated_grid",
+            "quick_form",
+            "global_header",
+            "dashboard"
+          ]
         },
         "app_id": {
           "type": "string",
-          "description": "command. Model-driven app GUID."
+          "description": "command: app GUID"
         },
         "label": {
           "type": "string",
-          "description": "command. Button label."
+          "description": "command"
         },
         "onclick_type": {
           "type": "string",
-          "description": "command. On-click implementation type."
+          "description": "command",
+          "enum": [
+            "none",
+            "javascript",
+            "formula"
+          ]
         },
         "javascript_webresource": {
-          "type": "string",
-          "description": "command. JavaScript web resource name."
+          "type": "string"
         },
         "javascript_function": {
-          "type": "string",
-          "description": "command. JavaScript function name."
+          "type": "string"
+        },
+        "javascript_parameters": {
+          "type": [
+            "array",
+            "string"
+          ],
+          "items": {
+            "description": "Param"
+          },
+          "description": "CrmParameter names or {type,value}"
         },
         "font_icon": {
-          "type": "string",
-          "description": "command. Font icon name."
+          "type": "string"
         },
         "icon_webresource": {
-          "type": "string",
-          "description": "command. Icon web resource name."
+          "type": "string"
         },
         "tooltip_title": {
-          "type": "string",
-          "description": "command. Tooltip title."
+          "type": "string"
         },
         "tooltip_description": {
-          "type": "string",
-          "description": "command. Tooltip description."
+          "type": "string"
         },
         "sequence": {
-          "type": "integer",
-          "description": "command. Position on the command bar."
+          "type": "integer"
         },
         "hidden": {
-          "type": "boolean",
-          "description": "command. Hide the command."
+          "type": "boolean"
         },
         "app_name": {
           "type": "string",
-          "description": "command. Model-driven app display or unique name."
+          "description": "display/unique name"
         },
         "origin": {
           "type": "string",
-          "description": "command list. Filter by command origin."
+          "enum": [
+            "default",
+            "migrated",
+            "enhanced_migrated",
+            "all"
+          ]
         },
         "action_type": {
           "type": "string",
-          "description": "command list. Filter by action type."
+          "enum": [
+            "none",
+            "formula",
+            "javascript"
+          ]
         },
         "name_filter": {
-          "type": "string",
-          "description": "command list. Filter by command name."
+          "type": "string"
         },
         "include_rules": {
           "type": "boolean",
-          "description": "command. Include command rules.",
           "default": false
         },
         "include_children": {
           "type": "boolean",
-          "description": "command. Include flyout children.",
           "default": false
         },
         "max_records": {
           "type": "integer",
-          "description": "command list. Limit results.",
           "default": 50
         },
         "items": {
@@ -213,47 +270,138 @@ Optional read_instruction (name | sections):
             "array",
             "string"
           ],
-          "description": "command. Flyout and split button items.",
           "items": {
             "type": "object",
-            "description": "Command item.",
             "properties": {
               "label": {
-                "type": "string",
-                "description": "Menu item label."
+                "type": "string"
               },
               "onclick_type": {
                 "type": "string",
-                "description": "On-click implementation type."
+                "enum": [
+                  "none",
+                  "javascript",
+                  "formula"
+                ]
               },
               "javascript_webresource": {
-                "type": "string",
-                "description": "JavaScript web resource name."
+                "type": "string"
               },
               "javascript_function": {
-                "type": "string",
-                "description": "JavaScript function name."
+                "type": "string"
+              },
+              "javascript_parameters": {
+                "type": [
+                  "array",
+                  "string"
+                ],
+                "items": {
+                  "description": "Param"
+                },
+                "description": "CrmParameter names or {type,value}"
+              },
+              "sequence": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "description": "Sequence"
               }
             },
             "additionalProperties": true
-          }
+          },
+          "description": "flyout/split items"
         },
         "flyout_command_id": {
           "type": "string",
-          "description": "command. Parent flyout command GUID."
+          "description": "command parent GUID"
         },
         "scope": {
           "type": "string",
-          "description": "command. Command scope."
+          "description": "command",
+          "enum": [
+            "app",
+            "table",
+            "global"
+          ]
         },
         "uniquename": {
           "type": "string",
-          "description": "command. Command unique name."
+          "description": "command"
+        },
+        "formula_component_library_id": {
+          "type": "string",
+          "description": "command onclick_type='formula': same-app Component Library canvasapp GUID"
+        },
+        "formula_component_name": {
+          "type": "string",
+          "description": "command onclick_type='formula': Component Library component identifier (not raw Power Fx)"
+        },
+        "formula_function_name": {
+          "type": "string",
+          "description": "command onclick_type='formula': Component Library function identifier (not raw Power Fx)"
+        },
+        "powerfx_formula": {
+          "type": "string",
+          "description": "command: rejected if raw Power Fx text is passed (author formula body in Command Designer)"
+        },
+        "visibility_type": {
+          "type": "string",
+          "description": "command visibility",
+          "enum": [
+            "none",
+            "formula",
+            "classic"
+          ]
+        },
+        "visibility_component_library_id": {
+          "type": "string",
+          "description": "command visibility_type='formula': same-app Component Library canvasapp GUID"
+        },
+        "visibility_component_name": {
+          "type": "string",
+          "description": "command visibility_type='formula': Component Library component identifier"
+        },
+        "visibility_function_name": {
+          "type": "string",
+          "description": "command visibility_type='formula': Component Library function identifier"
+        },
+        "visibility_formula": {
+          "type": "string",
+          "description": "command: rejected if raw Power Fx text is passed"
+        },
+        "rule_id": {
+          "type": "string",
+          "description": "command update_rule/delete_rule: appactionrule GUID"
+        },
+        "rule_name": {
+          "type": "string",
+          "description": "command create_rule/update_rule: classic rule name"
+        },
+        "rule_type": {
+          "type": "string",
+          "description": "command create_rule/update_rule",
+          "enum": [
+            "enable",
+            "display"
+          ]
+        },
+        "rule_definition": {
+          "type": "string",
+          "description": "command create_rule/update_rule: classic XML/JSON rule definition (not raw Power Fx)"
+        },
+        "parent_appaction_id": {
+          "type": "string",
+          "description": "command group/child: parent container appaction GUID"
+        },
+        "button_sequence_priority": {
+          "type": "integer",
+          "description": "command group/child: ButtonSequencePriority ordering"
         }
       }
     },
     "env": {
-      "description": "Optional .env connection group: numeric id (\"1\"), alias (\"prod\"), or \"default\". Omit for startup connection. Call get_context(action='connections') to list groups.",
+      "description": "Env ID/alias (omit=startup)",
       "type": [
         "string",
         "null"
@@ -269,9 +417,7 @@ Optional read_instruction (name | sections):
 
 ## Related MCP Resources
 
-```text
 This tool does not require any MCP resources.
-```
 
 ## When To Use
 

@@ -3,47 +3,55 @@
 | Field | Value |
 |---|---|
 | Tool name | `manage_admin` |
-| MCP title | `Manage roles, field security, env vars/settings, publishers, solutions, connection refs, audit, cleanup, teams, search index, and publishing` |
+| MCP title | `Manage roles, field security, env vars/settings, user settings, publishers, solutions, connection refs, audit, cleanup, teams, search index, and publishing` |
 | Category | `mutation` |
 | Implementation | `DynamicsCrm.DevKit.Cli/Mcp/Tools/ManageAdminTool.cs` |
-| Estimated token count | `~2970 tokens (tools/list tool JSON, o200k_base, measured 2026-12-10)` |
-| Last verified | `2026-12-10 (offline MCP SDK assembly metadata)` |
+| Estimated token count | `~4259 tokens (tools/list tool JSON, o200k_base, measured 2026-12-25)` |
+| Last verified | `2026-12-25` |
 
 ## MCP Tool Description (Exact)
 
 ```text
-Manage Dataverse administration, security, and deployment operations: security roles & privileges, field security, environment variables, environment settings, publishers, solutions, and PublishXml / PublishAll.
-
-RESOURCES & ACTIONS:
-- 'role': list | detail | user | effective_privileges | compare | assign | unassign | create | update | delete | copy | undo
-- 'field_security': list (default) | detail (profile GUID in target) | create | update | set_permissions | assign | unassign | delete | undo
-- 'env_var': list | detail | create | update | delete | clear | undo
-- 'env_setting': list (default) | detail (setting key, 'orgdb_raw', or 'setting:<UniqueName>') | set (typed value) | list_definitions (overridable settingdefinition catalog)
-- 'publisher': list (default) | detail | create | update | delete | undo
-- 'solution': list (default) | detail | create | update | export | import (file_path .zip, Elicitation) | clone_patch | clone_solution | delete | undo | remove_active_layer (component GUID in target, Elicitation)
-- 'connection_ref': list (default, optional solution_name/unbound_only) | detail | bind (payload.connection_id) | delete | undo
-- 'audit': status (default) | set_org | set_table | set_column (Elicitation when disabling audit) | delete_record_history (GDPR DeleteRecordChangeHistoryRequest, SysAdmin + 2FA) | purge_logs (BulkDeleteRequest on audit older than cutoff, preview=true default, SysAdmin + 2FA)
-- 'diagnostics': cleanup (BulkDeleteRequest for old plugin_traces, completed system_jobs, completed bulk_delete_jobs, or import_files; preview=true default, SysAdmin + Elicitation)
-- 'team': remove_members (RemoveMembersTeamRequest for non-default owner/AAD teams, Elicitation)
-- 'search_index': status (default) | set_org | set_table | set_find_columns (Dataverse Search org/table index & Quick Find View Find Columns; Elicitation when disabling org search)
-- 'publish': publish (default) — targeted PublishXml or full PublishAll (when no targets are supplied)
-
+Dataverse security, env vars/settings, user settings, solutions, audit, search index and publishing.
+- role: list | detail | user | effective_privileges | compare | list_members | list_bu_roles | get_misc_privileges | set_misc_privileges | assign | unassign | create | update | delete | copy | undo
+- user: list (default) | detail | provision_app_user | enable | disable | move | reassign
+- business_unit: list (default) | detail | create | update | set_parent | enable | disable | delete
+- retention_policy: list (default) | detail | validate | create | update | suspend | resume | delete | status
+- field_security: list (default) | detail | create | update | copy | set_permissions | remove_permissions | assign | unassign | effective_permissions | delete | undo
+- masking_rule: list (default) | detail | create | update | delete | test | bind | unbind | list_bindings | undo
+- env_var: list | detail | create | update | delete | clear | undo | export_batch | validate_batch | apply_batch
+- env_setting: list (default) | detail | set | reset_override | list_definitions | undo
+- currency: list (default) | detail | create | update | set_rate
+- service_endpoint: list (default) | detail | check_steps | register | update | unregister
+- sharepoint_site, document_location: list (default) | detail | validate | create | update | delete
+- user_setting: detail (default), set, copy, compare, list_timezones/currencies/languages/locales, bulk_set/copy/compare, export/import, list/apply/save/delete_preset, reset_regional, preview, list_targets, validate, prepare/apply/resume_batch, batch_status/detail, history, undo (use prepare_batch for all_users or over 100 users)
+- publisher: list (default) | detail | create | update | delete | undo
+- solution: list (default) | detail | create | update | add_component | remove_component | export | import | validate_settings | history | import_log | export_translation | validate_translation | import_translation | update_labels | clone_patch | clone_solution | preflight_upgrade | apply_upgrade | stage_and_upgrade | uninstall | delete | undo | remove_active_layer
+- connection_ref: list (default) | detail | create | update | bind | unbind | delete | undo
+- audit: status (default) | set_org | set_table | set_column | set_retention | list_partitions | delete_record_history | purge_logs
+- diagnostics: cleanup (preview by default) | cancel_job | pause_job | resume_job | retry_job | list_schedules | create_schedule | cancel_schedule
+- team: list | detail | list_members | create | update | delete | add_members | remove_members
+- queue: list (default) | detail | create | update | delete | list_members | add_member | remove_member
+- connection_role: list (default) | detail | create | update | delete | associate_roles | disassociate_roles
+- hierarchy: list_positions (default) | detail_position | create_position | update_position | delete_position | assign_position | inspect_model | configure_model
+- search_index: status (default) | search_status | reindex (read-only guard; no public API) | set_org | set_table | set_find_columns
+- publish: publish (default; PublishXml or PublishAll if no targets)
 Optional read_instruction (name | sections):
-- docs://instructions_for_manage_admin | sections: role, field_security, env_var; env_setting=env_settings; publisher, connection_ref; solution=solution_lifecycle; remove_active_layer, audit, diagnostics, team, publish
-Use get_context(action='whoami') to inspect the current user and direct roles, and inspect_diagnostics(resource='system_jobs') to monitor async publish jobs.
+- docs://instructions_for_manage_admin | sections: role, user, business_unit, retention_policy; field_security, masking_rule, env_var; env_settings, env_apps_teams_ai; env_orgdb, env_overrides, env_mcp_clients; currency, service_endpoint, sharepoint; user_setting, user_setting_regional, user_setting_bulk, user_setting_profiles; user_setting_batches; publisher, connection_ref; solution_lifecycle; remove_active_layer; audit, diagnostics; team, search_index, publish
+Identity: get_context(action='whoami'). Async publish: inspect_diagnostics(resource='system_jobs').
 ```
 
 ## Parameters
 
 | Name | Type | Required | Default | Description |
 |---|---|:---:|---|---|
-| `resource` | `string` | Yes | - | Required: 'role', 'field_security', 'env_var', 'env_setting', 'publisher', 'solution', 'connection_ref', 'audit', 'diagnostics', 'team', 'search_index', or 'publish'. |
-| `action` | `string` | No | - | Action: field_security='list' (default)\|'detail'\|'create'\|'update'\|'set_permissions'\|'assign'\|'unassign'\|'delete'\|'undo'; role='list'\|'detail'\|'user'\|'effective_privileges'\|'compare'\|'assign'\|'unassign'\|'create'\|'update'\|'delete'\|'copy'\|'undo'; env_var='list'\|'detail'\|'create'\|'update'\|'delete'\|'clear'\|'undo'; env_setting='list' (default)\|'detail'\|'set'\|'list_definitions'; publisher='list' (default)\|'detail'\|'create'\|'update'\|'delete'\|'undo'; solution='list' (default)\|'detail'\|'create'\|'update'\|'export'\|'import'\|'clone_patch'\|'clone_solution'\|'delete'\|'undo'\|'remove_active_layer'; connection_ref='list' (default)\|'detail'\|'bind'\|'delete'\|'undo'; audit='status' (default)\|'set_org'\|'set_table'\|'set_column'\|'delete_record_history'\|'purge_logs'; diagnostics='cleanup' (default); team='remove_members' (default); search_index='status' (default)\|'set_org'\|'set_table'\|'set_find_columns'; publish='publish' (default). |
-| `target` | `string, null` | No | `null` | Primary target: field_security profile GUID, role GUID/name, variable_name for env_var, env_setting key ('orgdb_raw', curated key, or 'setting:<UniqueName>'), publisher GUID/name/prefix, solution GUID/name (or component object GUID for solution remove_active_layer), or comma-separated entities for publish. |
-| `entity_name` | `string, null` | No | `null` | role: filter privileges by entity (detail/user); publish: fallback entity list when target is empty. |
-| `solution_name` | `string, null` | No | `null` | Unmanaged solution Display or unique name (role create/update/copy, env_var list/create). |
-| `payload` | `object` | No | - | Resource-specific JSON object. publisher: {unique_name, display_name, description, prefix, option_value_prefix, max_records, include_microsoft}. solution lifecycle: {unique_name, display_name, description, version, publisher, managed, include_managed, max_records, output_path, target_version}. solution remove_active_layer: {component_type}. |
-| `env` | `string, null` | No | `null` | Optional .env connection group: numeric id ("1"), alias ("prod"), or "default". Omit for startup connection. Call get_context(action='connections') to list groups. |
+| `resource` | `string` | Yes | - | - |
+| `action` | `string` | No | - | - |
+| `target` | `string | null` | No | `null` | Target GUID/name/key (role, solution, publisher, profile, user, env_var, env_setting, table, or publish entity CSV) |
+| `entity_name` | `string | null` | No | `null` | Table filter for role/audit/search_index or publish fallback |
+| `solution_name` | `string | null` | No | `null` | Unmanaged solution name |
+| `payload` | `object` | No | - | - |
+| `env` | `string | null` | No | `null` | Env ID/alias (omit=startup) |
 
 ## Input Schema
 
@@ -52,25 +60,35 @@ Use get_context(action='whoami') to inspect the current user and direct roles, a
   "type": "object",
   "properties": {
     "resource": {
-      "description": "Required: 'role', 'field_security', 'env_var', 'env_setting', 'publisher', 'solution', 'connection_ref', 'audit', 'diagnostics', 'team', 'search_index', or 'publish'.",
       "type": "string",
       "enum": [
         "role",
+        "user",
+        "business_unit",
+        "retention_policy",
         "field_security",
+        "masking_rule",
         "env_var",
         "env_setting",
+        "currency",
+        "service_endpoint",
+        "sharepoint_site",
+        "document_location",
+        "user_setting",
         "publisher",
         "solution",
         "connection_ref",
+        "connection_role",
         "audit",
         "diagnostics",
         "team",
+        "queue",
+        "hierarchy",
         "search_index",
         "publish"
       ]
     },
     "action": {
-      "description": "Action: field_security='list' (default)|'detail'|'create'|'update'|'set_permissions'|'assign'|'unassign'|'delete'|'undo'; role='list'|'detail'|'user'|'effective_privileges'|'compare'|'assign'|'unassign'|'create'|'update'|'delete'|'copy'|'undo'; env_var='list'|'detail'|'create'|'update'|'delete'|'clear'|'undo'; env_setting='list' (default)|'detail'|'set'|'list_definitions'; publisher='list' (default)|'detail'|'create'|'update'|'delete'|'undo'; solution='list' (default)|'detail'|'create'|'update'|'export'|'import'|'clone_patch'|'clone_solution'|'delete'|'undo'|'remove_active_layer'; connection_ref='list' (default)|'detail'|'bind'|'delete'|'undo'; audit='status' (default)|'set_org'|'set_table'|'set_column'|'delete_record_history'|'purge_logs'; diagnostics='cleanup' (default); team='remove_members' (default); search_index='status' (default)|'set_org'|'set_table'|'set_find_columns'; publish='publish' (default).",
       "type": "string",
       "enum": [
         "list",
@@ -83,32 +101,115 @@ Use get_context(action='whoami') to inspect the current user and direct roles, a
         "user",
         "effective_privileges",
         "compare",
+        "list_bu_roles",
+        "get_misc_privileges",
+        "set_misc_privileges",
+        "provision_app_user",
+        "enable",
+        "disable",
+        "move",
+        "reassign",
+        "set_parent",
+        "suspend",
+        "resume",
         "delete",
         "copy",
         "undo",
         "clear",
         "set",
+        "reset_override",
+        "set_rate",
+        "check_steps",
+        "register",
+        "unregister",
         "list_definitions",
+        "list_timezones",
+        "list_currencies",
+        "list_languages",
+        "list_locales",
         "export",
+        "bulk_set",
+        "bulk_copy",
+        "list_presets",
+        "apply_preset",
+        "save_preset",
+        "delete_preset",
+        "reset_regional",
+        "preview",
+        "list_targets",
+        "bulk_compare",
+        "validate",
+        "prepare_batch",
+        "apply_batch",
+        "batch_status",
+        "resume_batch",
+        "history",
+        "batch_detail",
         "import",
         "clone_patch",
         "clone_solution",
+        "preflight_upgrade",
+        "apply_upgrade",
+        "stage_and_upgrade",
+        "uninstall",
+        "import_log",
+        "validate_settings",
+        "export_translation",
+        "validate_translation",
+        "import_translation",
+        "update_labels",
+        "add_component",
+        "remove_component",
         "remove_active_layer",
         "bind",
+        "unbind",
+        "assign_column",
+        "unassign_column",
+        "list_bindings",
+        "test",
         "status",
+        "remove_permissions",
+        "effective_permissions",
+        "export_batch",
+        "validate_batch",
         "set_org",
         "set_table",
         "set_column",
+        "set_retention",
+        "list_partitions",
         "delete_record_history",
         "purge_logs",
         "cleanup",
+        "cancel_job",
+        "pause_job",
+        "resume_job",
+        "retry_job",
+        "list_schedules",
+        "create_schedule",
+        "cancel_schedule",
+        "list_members",
+        "add_members",
         "remove_members",
+        "add_member",
+        "remove_member",
+        "associate_roles",
+        "disassociate_roles",
+        "list_positions",
+        "detail_position",
+        "create_position",
+        "update_position",
+        "delete_position",
+        "assign_position",
+        "inspect_model",
+        "configure_model",
+        "search_status",
+        "reindex",
         "set_find_columns",
         "publish"
       ]
     },
     "target": {
-      "description": "Primary target: field_security profile GUID, role GUID/name, variable_name for env_var, env_setting key ('orgdb_raw', curated key, or 'setting:<UniqueName>'), publisher GUID/name/prefix, solution GUID/name (or component object GUID for solution remove_active_layer), or comma-separated entities for publish.",
+      "description": "Target GUID/name/key (role, solution, publisher, profile, user, env_var, env_setting, table, or publish entity CSV)",
       "type": [
         "string",
         "null"
@@ -116,7 +217,7 @@ Use get_context(action='whoami') to inspect the current user and direct roles, a
       "default": null
     },
     "entity_name": {
-      "description": "role: filter privileges by entity (detail/user); publish: fallback entity list when target is empty.",
+      "description": "Table filter for role/audit/search_index or publish fallback",
       "type": [
         "string",
         "null"
@@ -124,7 +225,7 @@ Use get_context(action='whoami') to inspect the current user and direct roles, a
       "default": null
     },
     "solution_name": {
-      "description": "Unmanaged solution Display or unique name (role create/update/copy, env_var list/create).",
+      "description": "Unmanaged solution name",
       "type": [
         "string",
         "null"
@@ -132,334 +233,1010 @@ Use get_context(action='whoami') to inspect the current user and direct roles, a
       "default": null
     },
     "payload": {
-      "description": "Resource-specific JSON object. publisher: {unique_name, display_name, description, prefix, option_value_prefix, max_records, include_microsoft}. solution lifecycle: {unique_name, display_name, description, version, publisher, managed, include_managed, max_records, output_path, target_version}. solution remove_active_layer: {component_type}.",
       "type": "object",
       "additionalProperties": true,
       "properties": {
+        "role_id": {
+          "type": "string"
+        },
+        "role_scope": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "role_family"
+          ]
+        },
+        "role_membership": {
+          "type": "string",
+          "enum": [
+            "direct",
+            "team",
+            "effective"
+          ]
+        },
+        "fetch_xml": {
+          "type": "string"
+        },
+        "all_users": {
+          "type": "boolean",
+          "description": "use prepare_batch"
+        },
+        "exclude_self": {
+          "type": "boolean"
+        },
+        "exclude_admins": {
+          "type": "boolean"
+        },
+        "exclude_user_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "include_excluded": {
+          "type": "boolean"
+        },
+        "include_reason": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "days": {
+          "type": "integer"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "timezone",
+              "language",
+              "currency",
+              "regional",
+              "number",
+              "display",
+              "calendar",
+              "identity",
+              "email",
+              "effective"
+            ]
+          }
+        },
+        "plan_path": {
+          "type": "string"
+        },
+        "batch_id": {
+          "type": "string"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "set",
+            "copy",
+            "bulk_set",
+            "bulk_copy",
+            "import",
+            "apply_preset",
+            "reset_regional",
+            "undo"
+          ]
+        },
+        "locale_id": {
+          "type": "integer"
+        },
+        "preset": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "user_mapping": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "profile": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "continue_on_error": {
+          "type": "boolean",
+          "default": false
+        },
+        "max_parallelism": {
+          "type": "integer",
+          "description": "role batch 1-8",
+          "default": 1
+        },
+        "include_identity": {
+          "type": "boolean",
+          "default": false
+        },
+        "overwrite": {
+          "type": "boolean",
+          "default": false
+        },
+        "overrides": {
+          "type": "object",
+          "properties": {
+            "time_zone": {
+              "type": [
+                "string",
+                "integer"
+              ],
+              "description": "Zone code/name/offset"
+            }
+          },
+          "additionalProperties": true,
+          "description": "apply_preset overrides (no Send As)",
+          "minProperties": 1
+        },
+        "source_user": {
+          "type": "string"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "timezone",
+              "regional",
+              "language",
+              "number",
+              "currency",
+              "calendar",
+              "display"
+            ]
+          }
+        },
+        "setting_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "value": {
-          "description": "env_var or env_setting. Value matching the variable or setting type."
+          "description": "env_var/env_setting/user_setting"
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "time_zone": {
+              "type": [
+                "string",
+                "integer"
+              ],
+              "description": "Zone code/name/offset"
+            }
+          },
+          "additionalProperties": true,
+          "description": "user_setting map (not with setting/value; see detail)",
+          "minProperties": 1
+        },
+        "setting": {
+          "type": "string"
+        },
+        "sync_date_separator": {
+          "type": "boolean"
         },
         "filter": {
-          "type": "string",
-          "description": "env_setting list_definitions. Optional case-insensitive filter on setting definition unique name or display name."
+          "type": "string"
         },
         "privileges": {
           "type": [
             "array",
             "string"
           ],
-          "description": "role update. Security privilege changes.",
           "items": {
             "type": "object",
-            "description": "Security privilege.",
             "properties": {
               "entity": {
-                "type": "string",
-                "description": "Table logical name."
+                "type": "string"
               },
               "right": {
                 "type": "string",
-                "description": "Access right such as Read."
+                "enum": [
+                  "Create",
+                  "Read",
+                  "Write",
+                  "Delete",
+                  "Append",
+                  "AppendTo",
+                  "Assign",
+                  "Share",
+                  "*"
+                ]
               },
               "depth": {
                 "type": "string",
-                "description": "Privilege depth such as User."
+                "enum": [
+                  "User",
+                  "BusinessUnit",
+                  "Parent:ChildBU",
+                  "Organization",
+                  "None"
+                ]
               }
             },
             "additionalProperties": true
-          }
+          },
+          "description": "role update"
         },
         "user_id": {
-          "type": "string",
-          "description": "role or field_security. User GUID."
+          "type": "string"
         },
         "team_id": {
-          "type": "string",
-          "description": "role or field_security. Team GUID."
-        },
-        "role_id": {
-          "type": "string",
-          "description": "role. Legacy security role GUID selector. Use top-level target."
+          "type": "string"
         },
         "role_name": {
-          "type": "string",
-          "description": "role. Name for a new or renamed role, or a name filter. Use top-level target to select an existing role when supported."
+          "type": "string"
         },
         "business_unit_id": {
-          "type": "string",
-          "description": "role. Business unit GUID."
+          "type": "string"
         },
         "backup_path": {
-          "type": "string",
-          "description": "undo. Path to the Envelope v2 backup file."
+          "type": "string"
         },
         "compare_role": {
-          "type": "string",
-          "description": "role compare. Second role GUID or name."
+          "type": "string"
         },
         "only_differences": {
           "type": "boolean",
-          "description": "role compare. Return only differences.",
           "default": true
         },
-        "variable_name": {
-          "type": "string",
-          "description": "env_var. Legacy environment variable schema name. Use top-level target."
-        },
         "display_name": {
-          "type": "string",
-          "description": "Display label for the variable, publisher, or solution."
+          "type": "string"
         },
         "type": {
           "type": "string",
-          "description": "env_var. Environment variable type."
+          "enum": [
+            "string",
+            "number",
+            "boolean",
+            "json",
+            "datasource",
+            "secret",
+            "archival"
+          ]
         },
         "default_value": {
-          "description": "env_var. Default value matching the variable type."
+          "description": "env_var default"
         },
         "description": {
-          "type": "string",
-          "description": "Description of the selected component."
+          "type": "string"
         },
-        "entities": {
+        "is_required": {
+          "type": "boolean",
+          "description": "env_var: require value on import"
+        },
+        "hint": {
           "type": "string",
-          "description": "publish. Legacy comma-separated table selector. Use top-level target."
+          "description": "env_var (string only): placeholder hint text, max 2000 chars"
+        },
+        "learn_more_url": {
+          "type": "string",
+          "description": "env_var: documentation URL (http/https), max 2000 chars"
+        },
+        "input_control_config": {
+          "type": [
+            "object",
+            "string"
+          ],
+          "properties": {
+            "inputcontroltype": {
+              "type": "string",
+              "enum": [
+                "dropdown",
+                "toggle",
+                "textbox",
+                "slider"
+              ]
+            },
+            "control": {
+              "type": "object",
+              "properties": {
+                "minvalue": {
+                  "type": "number"
+                },
+                "maxvalue": {
+                  "type": "number"
+                },
+                "step": {
+                  "type": "number"
+                },
+                "customerrormessage": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            },
+            "validation": {
+              "type": "object",
+              "properties": {
+                "minlength": {
+                  "type": "integer"
+                },
+                "maxlength": {
+                  "type": "integer"
+                },
+                "regex": {
+                  "type": "string"
+                },
+                "minvalue": {
+                  "type": "number"
+                },
+                "maxvalue": {
+                  "type": "number"
+                },
+                "maxdecimalplaces": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true,
+          "description": "env_var: OOB Dataverse inputcontrolconfig JSON ({inputcontroltype, control, validation})"
         },
         "optionset_names": {
           "type": "string",
-          "description": "publish. Comma-separated Global choice unique names."
+          "description": "publish CSV"
         },
         "include_ribbons": {
-          "type": "boolean",
-          "description": "publish. Include ribbons."
+          "type": "boolean"
         },
         "dashboards": {
           "type": "string",
-          "description": "publish. Comma-separated Dashboard GUIDs."
+          "description": "publish CSV"
         },
         "webresources": {
           "type": "string",
-          "description": "publish. Comma-separated Web resource GUIDs."
+          "description": "publish CSV"
         },
         "include_global_optionset": {
-          "type": "boolean",
-          "description": "publish. Include global choices."
+          "type": "boolean"
         },
         "include_sitemap": {
-          "type": "boolean",
-          "description": "publish. Include the sitemap."
+          "type": "boolean"
         },
         "appmodules": {
           "type": "string",
-          "description": "publish. Comma-separated Model-driven app GUIDs."
+          "description": "publish CSV"
+        },
+        "component_id": {
+          "type": "string"
         },
         "component_type": {
-          "type": "integer",
-          "description": "solution remove_active_layer. Solution component type code."
+          "type": "integer"
+        },
+        "add_required_components": {
+          "type": "boolean",
+          "default": false
+        },
+        "do_not_include_subcomponents": {
+          "type": "boolean",
+          "description": "true for component_type 1, else false"
+        },
+        "included_component_settings_values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "unique_name": {
-          "type": "string",
-          "description": "publisher or solution. Unique name when creating. Use top-level target to select an existing publisher or solution."
+          "type": "string"
         },
         "prefix": {
-          "type": "string",
-          "description": "publisher create or update. Customization prefix."
+          "type": "string"
         },
         "option_value_prefix": {
-          "type": "integer",
-          "description": "publisher create or update. Numeric choice value prefix."
+          "type": "integer"
         },
         "max_records": {
-          "type": "integer",
-          "description": "List result limit. Default depends on resource."
+          "type": "integer"
         },
         "include_microsoft": {
           "type": "boolean",
-          "description": "publisher list. Include Microsoft publishers.",
           "default": false
         },
         "version": {
           "type": "string",
-          "description": "solution create or update. Four-part version."
+          "description": "x.x.x.x"
         },
         "publisher": {
-          "type": "string",
-          "description": "solution create. Publisher GUID, unique name, or prefix."
+          "type": "string"
         },
         "managed": {
           "type": "boolean",
-          "description": "solution export. Export as managed.",
           "default": false
         },
         "include_managed": {
           "type": "boolean",
-          "description": "solution list. Include managed solutions.",
           "default": false
         },
         "output_path": {
-          "type": "string",
-          "description": "solution export. Local output path."
+          "type": "string"
         },
         "target_version": {
-          "type": "string",
-          "description": "solution clone. New four-part version."
+          "type": "string"
         },
         "file_path": {
-          "type": "string",
-          "description": "solution import. Local solution ZIP path."
+          "type": "string"
         },
         "overwrite_unmanaged_customizations": {
           "type": "boolean",
-          "description": "solution import. Overwrite unmanaged customizations.",
           "default": true
         },
         "publish_workflows": {
           "type": "boolean",
-          "description": "solution import. Activate imported workflows where applicable.",
           "default": true
         },
         "holding_solution": {
           "type": "boolean",
-          "description": "solution import. Stage a holding solution.",
           "default": false
         },
         "async": {
           "type": "boolean",
-          "description": "solution import. Run asynchronously.",
           "default": false
         },
         "unbound_only": {
           "type": "boolean",
-          "description": "connection_ref list. Include only unbound references.",
           "default": false
         },
         "connection_id": {
-          "type": "string",
-          "description": "connection_ref bind. Connection identifier."
+          "type": "string"
         },
-        "name": {
-          "type": "string",
-          "description": "field_security create or update. Profile name."
+        "connector_id": {
+          "type": "string"
         },
-        "permissions": {
+        "logical_name": {
+          "type": "string"
+        },
+        "include_members": {
+          "type": "boolean",
+          "default": false
+        },
+        "administrator_id": {
+          "type": "string"
+        },
+        "team_type": {
+          "type": "string",
+          "enum": [
+            "owner",
+            "access",
+            "aad_security_group",
+            "aad_office_group"
+          ]
+        },
+        "aad_object_id": {
+          "type": "string"
+        },
+        "membership_type": {
+          "type": "string",
+          "enum": [
+            "members_and_guests",
+            "members",
+            "owners",
+            "guests"
+          ]
+        },
+        "name_filter": {
+          "type": "string"
+        },
+        "secret_store": {
+          "type": "string",
+          "enum": [
+            "azure_key_vault"
+          ]
+        },
+        "connection_reference": {
+          "type": "string"
+        },
+        "parameter_key": {
+          "type": "string"
+        },
+        "variables": {
           "type": "array",
-          "description": "field_security set_permissions. Per-column permissions.",
           "items": {
             "type": "object",
-            "description": "Field security permissions.",
             "properties": {
-              "entity_name": {
-                "type": "string",
-                "description": "Table logical name."
-              },
-              "attribute_name": {
-                "type": "string",
-                "description": "Column logical name."
-              },
-              "can_read": {
-                "type": "boolean",
-                "description": "Allow read."
-              },
-              "can_create": {
-                "type": "boolean",
-                "description": "Allow setting on create."
-              },
-              "can_update": {
-                "type": "boolean",
-                "description": "Allow update."
+              "schema_name": {
+                "type": "string"
               }
             },
             "additionalProperties": true
           }
         },
+        "name": {
+          "type": "string"
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "entity_name": {
+                "type": "string"
+              },
+              "attribute_name": {
+                "type": "string"
+              },
+              "can_read": {
+                "type": "boolean"
+              },
+              "can_create": {
+                "type": "boolean"
+              },
+              "can_update": {
+                "type": "boolean"
+              },
+              "can_read_unmasked": {
+                "description": "0|1|3"
+              }
+            },
+            "additionalProperties": true
+          },
+          "description": "field_security"
+        },
+        "regular_expression": {
+          "type": "string"
+        },
+        "masked_character": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string"
+        },
+        "entity_name": {
+          "type": "string"
+        },
+        "attribute_name": {
+          "type": "string"
+        },
+        "sample_input": {
+          "type": "string"
+        },
+        "sample_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "is_audit_enabled": {
-          "type": "boolean",
-          "description": "audit. Enable auditing for the selected scope."
+          "type": "boolean"
         },
         "is_user_access_audit_enabled": {
-          "type": "boolean",
-          "description": "audit set_org. Enable user access auditing."
+          "type": "boolean"
         },
         "record_id": {
-          "type": "string",
-          "description": "audit delete_record_history. Record GUID whose audit history will be purged."
+          "type": "string"
         },
         "older_than_days": {
           "type": "integer",
-          "description": "audit purge_logs or diagnostics cleanup. Delete rows older than N days (>= 1)."
+          "description": ">=1"
         },
         "before_date": {
           "type": "string",
-          "description": "audit purge_logs. ISO 8601 UTC cutoff date in the past."
+          "description": "ISO UTC"
         },
         "mode": {
           "type": "string",
-          "description": "audit purge_logs. 'bulk_delete' (default, BulkDeleteRequest on audit) or 'partitions' (DeleteAuditDataRequest by EndDate for partition-based/CMK audit purge).",
-          "default": "bulk_delete"
+          "default": "bulk_delete",
+          "enum": [
+            "bulk_delete",
+            "partitions"
+          ]
         },
         "preview": {
           "type": "boolean",
-          "description": "audit purge_logs or diagnostics cleanup. Preview without submitting a BulkDelete job.",
           "default": true
         },
         "job_name": {
-          "type": "string",
-          "description": "audit purge_logs or diagnostics cleanup. Optional asynchronous BulkDelete job name."
+          "type": "string"
         },
         "target_type": {
           "type": "string",
-          "description": "diagnostics cleanup. Target log table: plugin_traces, system_jobs, bulk_delete_jobs, or import_files."
+          "enum": [
+            "plugin_traces",
+            "system_jobs",
+            "bulk_delete_jobs",
+            "import_files"
+          ]
         },
         "status_filter": {
           "type": "string",
-          "description": "diagnostics cleanup (system_jobs/bulk_delete_jobs). completed_all (default), succeeded, failed, or canceled."
+          "enum": [
+            "completed_all",
+            "succeeded",
+            "canceled",
+            "updated",
+            "unchanged",
+            "failed",
+            "pending",
+            "uncertain",
+            "conflict",
+            "restored",
+            "blocked",
+            "skipped"
+          ]
         },
         "user_ids": {
           "type": "array",
-          "description": "team remove_members. Array of SystemUser GUIDs to remove from the team.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "team_ids": {
+          "type": "array",
           "items": {
             "type": "string"
           }
         },
         "columns": {
           "type": "array",
-          "description": "audit set_column or search_index set_find_columns. Column logical names.",
           "items": {
             "type": "string"
           }
         },
         "add_columns": {
           "type": "array",
-          "description": "search_index set_find_columns. Columns to add.",
           "items": {
             "type": "string"
           }
         },
         "remove_columns": {
           "type": "array",
-          "description": "search_index set_find_columns. Columns to remove.",
           "items": {
             "type": "string"
           }
         },
         "custom_only": {
           "type": "boolean",
-          "description": "audit or search_index status. Show only custom tables.",
           "default": false
         },
         "publish": {
           "type": "boolean",
-          "description": "audit or search_index. Publish after a supported change.",
           "default": true
         },
         "enabled": {
-          "type": "boolean",
-          "description": "search_index. Enable or disable search."
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "role_family"
+          ]
+        },
+        "include_disabled": {
+          "type": "boolean"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "privilege_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "misc_privileges": {
+          "type": [
+            "array",
+            "string"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "grant",
+                  "revoke"
+                ]
+              },
+              "depth": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "application_id": {
+          "type": "string"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "reassign_principal_id": {
+          "type": "string"
+        },
+        "reassign_principal_type": {
+          "type": "string",
+          "enum": [
+            "systemuser",
+            "team"
+          ]
+        },
+        "do_not_move_all_records": {
+          "type": "boolean"
+        },
+        "target_owner_id": {
+          "type": "string"
+        },
+        "target_owner_type": {
+          "type": "string",
+          "enum": [
+            "systemuser",
+            "team"
+          ]
+        },
+        "application_users_only": {
+          "type": "boolean"
+        },
+        "parent_id": {
+          "type": "string"
+        },
+        "division_name": {
+          "type": "string"
+        },
+        "cost_center": {
+          "type": "string"
+        },
+        "website_url": {
+          "type": "string"
+        },
+        "criteria": {
+          "type": "string"
+        },
+        "start_time": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "recurrence": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "suspended"
+          ]
+        },
+        "include_operations": {
+          "type": "boolean"
+        },
+        "iso_code": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "precision": {
+          "type": "integer"
+        },
+        "exchange_rate": {
+          "type": "number"
+        },
+        "include_inactive": {
+          "type": "boolean"
+        },
+        "contract": {
+          "description": "2|5|6|7|8|queue|topic|event_hub|webhook"
+        },
+        "url": {
+          "type": "string"
+        },
+        "namespace_address": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "auth_type": {
+          "description": "auth type"
+        },
+        "auth_value": {
+          "type": "string"
+        },
+        "sas_key_name": {
+          "type": "string"
+        },
+        "sas_key": {
+          "type": "string"
+        },
+        "message_format": {
+          "description": "1|2|3"
+        },
+        "namespace_format": {
+          "description": "1|2"
+        },
+        "user_claim": {
+          "description": "1|2|3"
+        },
+        "remove_steps": {
+          "type": "boolean"
+        },
+        "absolute_url": {
+          "type": "string"
+        },
+        "relative_url": {
+          "type": "string"
+        },
+        "parent_type": {
+          "type": "string",
+          "enum": [
+            "sharepointsite",
+            "sharepointdocumentlocation"
+          ]
+        },
+        "regarding_entity": {
+          "type": "string"
+        },
+        "regarding_id": {
+          "type": "string"
+        },
+        "is_default": {
+          "type": "boolean"
+        },
+        "site_type": {
+          "type": "integer"
+        },
+        "location_type": {
+          "type": "integer"
+        },
+        "service_type": {
+          "type": "integer"
+        },
+        "allowed_tenant_host": {
+          "type": "string"
+        },
+        "settings_file": {
+          "type": "string"
+        },
+        "settings_json": {
+          "description": "deployment settings JSON"
+        },
+        "export_settings": {
+          "description": "Export*Settings boolean map"
+        },
+        "import_job_id": {
+          "type": "string"
+        },
+        "async_operation_id": {
+          "type": "string"
+        },
+        "from_date": {
+          "type": "string"
+        },
+        "to_date": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "cursor": {
+          "type": "string"
+        },
+        "is_read_audit_enabled": {
+          "type": "boolean"
+        },
+        "retention_days": {
+          "type": "integer"
+        },
+        "postpone_until": {
+          "type": "string"
+        },
+        "option_value": {
+          "type": "integer"
+        },
+        "labels": {
+          "description": "LCID label map"
+        },
+        "lcids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "queue_id": {
+          "type": "string"
+        },
+        "queue_view_type": {
+          "type": "integer"
+        },
+        "email_address": {
+          "type": "string"
+        },
+        "principal_id": {
+          "type": "string"
+        },
+        "principal_type": {
+          "type": "string"
+        },
+        "category": {
+          "type": "integer"
+        },
+        "object_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "associated_role_id": {
+          "type": "string"
+        },
+        "associated_role_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "phone": {
+          "type": "string"
+        },
+        "address_line1": {
+          "type": "string"
+        },
+        "address_line2": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "state_or_province": {
+          "type": "string"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "position_id": {
+          "type": "string"
+        },
+        "parent_position_id": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "use_position_hierarchy": {
+          "type": "boolean"
+        },
+        "max_depth": {
+          "type": "integer"
         }
       }
     },
     "env": {
-      "description": "Optional .env connection group: numeric id (\"1\"), alias (\"prod\"), or \"default\". Omit for startup connection. Call get_context(action='connections') to list groups.",
+      "description": "Env ID/alias (omit=startup)",
       "type": [
         "string",
         "null"
@@ -475,9 +1252,7 @@ Use get_context(action='whoami') to inspect the current user and direct roles, a
 
 ## Related MCP Resources
 
-```text
 This tool does not require any MCP resources.
-```
 
 ## When To Use
 
